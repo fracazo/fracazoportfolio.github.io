@@ -3548,6 +3548,63 @@
   height: auto;
 }
 
+/* A hosted video as the hero (birthguide.tsx). The box holds the recording's
+   recording is 1024x642 with a 7px light border baked in on every side. The
+   frame takes the shape of the picture 10px inside that edge (1004x622) and
+   the player overshoots it by exactly those 10px a side, so it keeps its own
+   1024:642 shape (no bars) and the hero's clip cuts the border off. */
+.cs-hero > .cs-hero-video {
+  position: relative;
+  aspect-ratio: 1004 / 622;
+}
+.cs-hero > .cs-hero-video iframe {
+  position: absolute;
+  left: calc(-10 / 1004 * 100%);
+  top: calc(-10 / 622 * 100%);
+  width: calc(1024 / 1004 * 100%);
+  height: calc(642 / 622 * 100%);
+  border: 0;
+}
+
+/* A live page as a phone screen in the story (live-plan-embed.tsx). Framed
+   like the hero: same radius, panel and outline. The iframe keeps a real
+   phone width and scales to the frame, and covers the label once it paints. */
+.live-embed {
+  position: relative;
+  width: 100%;
+  margin: 1.5rem auto 24px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--panel);
+}
+.live-embed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  outline: 1px solid var(--img-outline);
+  outline-offset: -1px;
+  pointer-events: none;
+}
+.live-embed iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: 0 0;
+  transform: scale(var(--embed-scale, 1));
+}
+.live-embed-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  max-width: none;
+  font-size: var(--text-meta-size);
+  color: var(--muted);
+}
+
 /* A tall phone screen as the hero: shown whole at a capped height on a
    quiet backdrop, instead of stretched to the column's width. */
 .cs-hero > .cs-hero-phone {

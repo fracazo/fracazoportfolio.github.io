@@ -3,9 +3,9 @@ import { CaseStudyShell } from "@/components/case-study-shell";
 import { BirthguideContent } from "@/components/case-studies/birthguide";
 
 const title =
-  "I built a birth plan generator. My users were using it to learn. - Alex Fracazo";
+  "BirthGuide: a digital birth plan - Alex Fracazo";
 const description =
-  "Shipped in ten days, sold for six months, then the research said the document was not the valuable part. How I inverted the business model in twenty-six days.";
+  "Traditional birth plans are PDFs you download, fill in and print. I built a digital one that lives on your phone.";
 
 export const metadata: Metadata = {
   title,
