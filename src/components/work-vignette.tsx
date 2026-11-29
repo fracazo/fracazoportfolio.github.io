@@ -163,6 +163,8 @@ function Scene({ kind, mode }: { kind: WorkVignetteKind; mode: SceneMode }) {
     <HireupScene mode={mode} />
   ) : kind === "telstra" ? (
     <TelstraScene mode={mode} />
+  ) : kind === "playhq" ? (
+    <PlayhqScene mode={mode} />
   ) : (
     <BirthGuideScene mode={mode} />
   );
@@ -1059,6 +1061,65 @@ const TELSTRA_LIBRARY = { x: 16, w: 68 };
    the screens, down into each. One line, so it reads as one source. */
 const TELSTRA_RAIL_Y = 28;
 const TELSTRA_CORNER = 6;
+
+/* PlayHQ: two sources feed one rebuild, and the views arrive from it. */
+const PLAYHQ_VIEWS = ["78%", "56%", "68%"];
+
+function PlayhqScene({ mode }: { mode: SceneMode }) {
+  const shown = mode === "settled" || mode === "play";
+  const delay = (ms: number) => (mode === "play" ? `${ms}ms` : "0ms");
+
+  return (
+    <div className="absolute inset-x-[7%] inset-y-[12%] flex items-center">
+      {/* Code and spec. */}
+      <div className="flex w-[27%] flex-col gap-2">
+        {["70%", "52%"].map((width, i) => (
+          <div key={i} className="vignette-card rounded-md bg-surface p-2">
+            <span className="block h-1.5 rounded-full bg-border" style={{ width }} />
+            <span className="mt-1.5 block h-1.5 w-[86%] rounded-full bg-border opacity-60" />
+          </div>
+        ))}
+      </div>
+
+      <span className="h-px flex-1 bg-text-tertiary/50" />
+
+      {/* The rebuild: it fills as it runs. */}
+      <span className="relative grid size-7 shrink-0 place-items-center rounded-full border border-accent">
+        <span
+          className="size-3 rounded-full bg-accent"
+          style={{
+            transform: `scale(${shown ? 1 : 0})`,
+            transition: "transform 300ms ease",
+            transitionDelay: delay(150),
+          }}
+        />
+      </span>
+
+      <span className="h-px flex-1 bg-text-tertiary/50" />
+
+      {/* The views, one after another. */}
+      <div className="flex w-[36%] flex-col gap-1.5">
+        {PLAYHQ_VIEWS.map((width, i) => (
+          <div
+            key={i}
+            className="vignette-card flex items-center gap-1.5 rounded-md bg-surface px-2 py-1.5"
+            style={{
+              opacity: shown ? 1 : 0,
+              transform: shown ? "none" : "translateX(-6px)",
+              transition: "opacity 250ms ease, transform 250ms ease",
+              transitionDelay: delay(450 + i * 180),
+            }}
+          >
+            <span
+              className={`size-1.5 shrink-0 rounded-full ${i === 0 ? "bg-accent" : "bg-border"}`}
+            />
+            <span className="block h-1.5 rounded-full bg-border" style={{ width }} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function TelstraScene({ mode }: { mode: SceneMode }) {
   const shown = mode === "settled" || mode === "play";

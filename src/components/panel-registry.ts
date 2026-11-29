@@ -88,6 +88,20 @@ export const panelRegistry: Record<
       ),
     ),
   },
+  /* Draft: dev only, so its text stays out of the production bundle (see
+     docs/playhq-case-study-handoff.md). */
+  ...(process.env.NODE_ENV === "production"
+    ? {}
+    : {
+        "/work/playhq-design-system": {
+          title: "PlayHQ design system",
+          load: dynamic(() =>
+            import("@/components/case-studies/playhq-design-system").then(
+              (m) => m.PlayhqDesignSystemContent,
+            ),
+          ),
+        },
+      }),
   "/work/birthguide": {
     title: "BirthGuide",
     load: dynamic(() =>

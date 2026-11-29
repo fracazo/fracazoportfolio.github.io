@@ -134,6 +134,15 @@ export const work = {
     outcome: "72 combinations · 4 taps",
     vignette: "mymix",
   },
+  playhq: {
+    href: "/work/playhq-design-system",
+    meta: "PlayHQ · 2026",
+    title: "A Design System AI Coding Agents Can Build From",
+    tagline:
+      "One failed run on a real ticket changed how I tested it: a frozen brief, a four-part pass mark and a clean room on the client’s own model.",
+    outcome: "4 of 4 checks on a frozen ticket · Shipped as an org plugin",
+    vignette: "playhq",
+  },
   birthguide: {
     href: "/work/birthguide",
     meta: "Founder · 2026",

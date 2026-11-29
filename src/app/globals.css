@@ -3969,3 +3969,518 @@
     transition: none !important;
   }
 }
+
+/* ---- PlayHQ study: system diagrams (case-studies/playhq-diagrams.tsx) ----
+   Drawn in the site's tokens, so they follow the theme. They answer to
+   their own width: side by side when there is room, stacked when not. The
+   red is the product's own "red box", the one non-token colour here. */
+.pds {
+  container-type: inline-size;
+  margin: 0;
+  --pds-gap: 10px;
+  --pds-line: color-mix(in srgb, var(--text-secondary) 60%, transparent);
+  --pds-red: #ff7a7a;
+  font-family: var(--font-sans);
+  font-size: var(--text-meta-size);
+  line-height: 1.4;
+}
+:root.light .pds {
+  --pds-red: #c4262e;
+}
+.case-study-section .pds {
+  margin: 32px 0;
+}
+.pds :is(p, ol, ul, li) {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  list-style: none;
+  font-size: inherit;
+  line-height: inherit;
+}
+.pds-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta-size);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.pds-node {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  padding: 12px 14px;
+  /* A step up from --border: on the hero's panel the hairline has to read. */
+  border: 1px solid color-mix(in srgb, var(--text-secondary) 26%, transparent);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.pds-node b {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.pds-node span,
+.pds-branch-text span,
+.pds-outcomes span {
+  color: var(--text-secondary);
+}
+.pds-node[data-accent] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+/* One source, many views (the hero). */
+.pds-views {
+  padding: clamp(20px, 5cqi, 44px);
+}
+.pds-views-grid {
+  display: grid;
+  gap: var(--pds-gap);
+}
+.pds-views .pds-node {
+  padding: 14px 16px;
+}
+.pds-views .pds-node b {
+  font-size: clamp(14px, 2cqi, 17px);
+}
+.pds-stack {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--pds-gap);
+}
+.pds-label-out {
+  display: none;
+}
+/* Stacked: each join is a short vertical line with a tip. */
+.pds-join {
+  position: relative;
+  height: 28px;
+}
+.pds-join::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 2px;
+  border-left: 1px solid var(--pds-line);
+}
+.pds-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--pds-line);
+  border-bottom: 1px solid var(--pds-line);
+  translate: -50% 0;
+  rotate: 45deg;
+}
+.pds-join-out .pds-tip:not(:first-child) {
+  display: none;
+}
+@container (min-width: 620px) {
+  .pds-views-grid {
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 0.9fr) 44px minmax(0, 1.15fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 0;
+    row-gap: 14px;
+    min-height: min(38cqi, 330px);
+  }
+  .pds-label-in { grid-area: 1 / 1; }
+  .pds-label-out { display: block; grid-area: 1 / 5; }
+  .pds-in { grid-area: 2 / 1; }
+  .pds-join-in { grid-area: 2 / 2; }
+  .pds-mid { grid-area: 2 / 3; align-self: center; }
+  .pds-join-out { grid-area: 2 / 4; }
+  .pds-out { grid-area: 2 / 5; }
+  .pds-join {
+    height: auto;
+  }
+  /* A bracket gathers the stack's row centres; a line carries on to the
+     middle. Insets are each row's centre: (100% - gaps) / (2 x rows). */
+  .pds-join::before {
+    border: 1px solid var(--pds-line);
+    bottom: auto;
+  }
+  .pds-join::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    border-top: 1px solid var(--pds-line);
+  }
+  .pds-join-in::before {
+    left: 0;
+    width: 50%;
+    top: calc((100% - var(--pds-gap)) / 4);
+    height: calc(100% - (100% - var(--pds-gap)) / 2);
+    border-left: 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .pds-join-in::after {
+    left: 50%;
+    right: 3px;
+  }
+  .pds-join-out::before {
+    left: 50%;
+    width: 50%;
+    top: calc((100% - 2 * var(--pds-gap)) / 6);
+    height: calc(100% - (100% - 2 * var(--pds-gap)) / 3);
+    border-right: 0;
+    border-radius: 8px 0 0 8px;
+  }
+  .pds-join-out::after {
+    left: 0;
+    right: 3px;
+  }
+  .pds-tip,
+  .pds-join-out .pds-tip:not(:first-child) {
+    display: block;
+    left: auto;
+    right: 3px;
+    bottom: auto;
+    top: 50%;
+    translate: 0 -50%;
+    rotate: -45deg;
+  }
+  .pds-join-out .pds-tip:nth-child(1) {
+    top: calc((100% - 2 * var(--pds-gap)) / 6);
+  }
+  .pds-join-out .pds-tip:nth-child(3) {
+    top: calc(100% - (100% - 2 * var(--pds-gap)) / 6);
+  }
+}
+
+/* The red box workflow. */
+.pds-flow {
+  display: grid;
+  gap: 14px;
+  padding: clamp(16px, 4cqi, 28px);
+  border-radius: var(--radius);
+  background: var(--panel);
+  outline: 1px solid var(--img-outline);
+  outline-offset: -1px;
+}
+.pds-steps {
+  display: grid;
+  gap: var(--pds-gap);
+}
+.pds-steps .pds-node {
+  position: relative;
+  /* Restated: the list reset above outranks .pds-node on an li. */
+  padding: 12px 14px;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-content: start;
+}
+.pds-steps .pds-node > span:last-child {
+  grid-column: 2;
+}
+.pds-num {
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+.pds-branch {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px dashed var(--pds-red);
+  border-radius: 10px;
+}
+.pds-branch .pds-label {
+  color: var(--pds-red);
+}
+.pds-branch-grid {
+  display: grid;
+  gap: 14px;
+}
+.pds-redbox {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 7px;
+  min-height: 84px;
+  padding: 22px 12px 12px;
+  border: 1px dashed var(--pds-red);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--pds-red) 8%, transparent);
+}
+.pds-redbox-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 6px;
+  border-radius: 5px 0 6px 0;
+  background: var(--pds-red);
+  color: var(--background);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pds-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-secondary) 45%, transparent);
+}
+.pds-branch-text,
+.pds-outcomes li {
+  display: grid;
+  gap: 2px;
+  align-content: center;
+}
+.pds-branch-text b,
+.pds-outcomes b {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.pds-outcomes {
+  display: grid;
+  gap: 10px;
+}
+.pds-outcomes li {
+  padding-left: 12px;
+  border-left: 2px solid var(--border);
+}
+@container (min-width: 620px) {
+  .pds-steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .pds-steps .pds-node {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+  .pds-steps .pds-node > span:last-child {
+    grid-column: 1;
+  }
+  /* A tip in each gap, pointing at the next step. */
+  .pds-steps .pds-node + .pds-node::before {
+    content: "";
+    position: absolute;
+    left: -13px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-top: 1px solid var(--pds-line);
+    border-right: 1px solid var(--pds-line);
+    translate: 0 -50%;
+    rotate: 45deg;
+  }
+  .pds-branch-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: stretch;
+  }
+}
+
+/* What a prototype is made of. */
+.pds {
+  --pds-blue: #7fb2ff;
+}
+:root.light .pds {
+  --pds-blue: #1d5fd0;
+}
+.pds-anatomy {
+  display: grid;
+  gap: 18px;
+  padding: clamp(16px, 4cqi, 28px);
+  border-radius: var(--radius);
+  background: var(--panel);
+  outline: 1px solid var(--img-outline);
+  outline-offset: -1px;
+}
+.pds-proto {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--text-secondary) 26%, transparent);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.pds-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+.pds-chrome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-secondary) 26%, transparent);
+  background: color-mix(in srgb, var(--text-secondary) 14%, var(--surface));
+  font-size: 12px;
+  white-space: nowrap;
+}
+.pds-chrome b {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.pds-chrome-note {
+  display: none;
+  color: var(--text-secondary);
+}
+.pds-chrome-controls {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+/* Narrow, the second select would clip, so the frame shows one. */
+.pds-chrome-controls .pds-select:last-child {
+  display: none;
+}
+.pds-seg,
+.pds-select {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--text-secondary) 40%, transparent);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  overflow: hidden;
+}
+.pds-seg span {
+  padding: 2px 8px;
+}
+.pds-seg span[data-on] {
+  background: var(--text-primary);
+  color: var(--background);
+}
+.pds-select {
+  gap: 6px;
+  padding: 2px 8px;
+}
+/* The select's chevron. */
+.pds-select::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin-top: -3px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  rotate: 45deg;
+}
+.pds-app {
+  display: grid;
+  grid-template-columns: 18% minmax(0, 1fr);
+}
+.pds-side {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 16px 12px;
+  background: color-mix(in srgb, var(--text-secondary) 10%, var(--surface));
+}
+.pds-main {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+.pds-card,
+.pds-gap {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 8px;
+}
+.pds-card {
+  border: 1px solid color-mix(in srgb, var(--text-secondary) 26%, transparent);
+}
+.pds-card > .pds-mark,
+.pds-gap > .pds-mark {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+}
+/* The card's marker sits on its far corner, clear of the red box beside it. */
+.pds-card > .pds-mark {
+  right: auto;
+  left: -9px;
+}
+.pds-pill {
+  width: 64px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: var(--text-primary);
+}
+.pds-gap {
+  --gap: var(--pds-red);
+  padding-top: 30px;
+  border: 1px dashed var(--gap);
+  background: color-mix(in srgb, var(--gap) 8%, transparent);
+}
+.pds-gap[data-kind="blue"] {
+  --gap: var(--pds-blue);
+}
+.pds-gap-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 6px;
+  border-radius: 7px 0 6px 0;
+  background: var(--gap);
+  color: var(--background);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pds-gap-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.pds-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--gap) 62%, color-mix(in srgb, var(--gap) 22%, transparent) 62%);
+}
+.pds-legend {
+  display: grid;
+  gap: 12px;
+}
+.pds-legend li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 2px;
+}
+.pds-legend .pds-mark {
+  grid-row: span 2;
+}
+.pds-legend b {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.pds-legend li > span:last-child {
+  color: var(--text-secondary);
+}
+@container (min-width: 620px) {
+  .pds-chrome-note {
+    display: inline;
+  }
+  .pds-chrome-controls .pds-select:last-child {
+    display: inline-flex;
+  }
+  .pds-main {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+  .pds-legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+}
