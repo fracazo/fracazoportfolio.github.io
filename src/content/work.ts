@@ -134,6 +134,15 @@ export const work = {
     outcome: "72 combinations · 4 taps",
     vignette: "mymix",
   },
+  playhq: {
+    href: "/work/playhq-design-system",
+    meta: "Agentic design system · 2026",
+    title: "A Design System AI Coding Agents Can Build From",
+    tagline:
+      "AI builds new screens out of the product’s real parts, and marks in red or blue anything it could not build properly.",
+    outcome: "Passed every check on two products · Shipped to the whole organisation",
+    vignette: "playhq",
+  },
   birthguide: {
     href: "/work/birthguide",
     meta: "Founder · 2026",

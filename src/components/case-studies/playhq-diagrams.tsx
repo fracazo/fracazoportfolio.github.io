@@ -1,0 +1,216 @@
+/**
+ * The PlayHQ study's two diagrams, drawn in the site's own tokens so they
+ * read at page width, in both themes, on a phone. Their content follows the
+ * team's FigJam boards (19 Nov 2026), with no names, file names or private
+ * component names. Styles: `.pds-*` in globals.css.
+ */
+
+function Node({
+  title,
+  text,
+  accent = false,
+}: {
+  title: string;
+  text: string;
+  accent?: boolean;
+}) {
+  return (
+    <div className="pds-node" data-accent={accent || undefined}>
+      <b>{title}</b>
+      <span>{text}</span>
+    </div>
+  );
+}
+
+/** Two sources feed one rebuild, which produces every view. */
+export function SourceViewsDiagram() {
+  return (
+    <figure
+      className="pds pds-views"
+      aria-label="Diagram: two sources, the code and a short spec, feed one rebuild that a person runs when a designer approves a change. The rebuild produces three views: design docs in each product repo, the prototype plugin, and the design system guide."
+    >
+      <div className="pds-views-grid">
+        <p className="pds-label pds-label-in">Two sources</p>
+        <p className="pds-label pds-label-out">Every view, generated</p>
+
+        <div className="pds-stack pds-in">
+          <Node title="Code" text="What a part is" />
+          <Node title="Spec" text="How to use it, and what never to do" />
+        </div>
+
+        <div className="pds-join pds-join-in" aria-hidden="true">
+          <span className="pds-tip" />
+        </div>
+
+        <div className="pds-mid">
+          <Node
+            accent
+            title="Rebuild"
+            text="Run when a designer approves a change"
+          />
+        </div>
+
+        <div className="pds-join pds-join-out" aria-hidden="true">
+          <span className="pds-tip" />
+          <span className="pds-tip" />
+          <span className="pds-tip" />
+        </div>
+
+        <div className="pds-stack pds-out">
+          <Node title="Design docs in each repo" text="For AI coding agents" />
+          <Node title="Prototype plugin" text="For anyone building" />
+          <Node title="Design system guide" text="For engineers and PMs" />
+        </div>
+      </div>
+    </figure>
+  );
+}
+
+const STEPS = [
+  { title: "Describe", text: "Anyone, in plain English" },
+  { title: "Build", text: "The agent starts from existing parts" },
+  { title: "Self-check", text: "Rules, accessibility, every width" },
+  { title: "Review", text: "Someone else approves" },
+  { title: "Merge", text: "Docs rebuilt, approved by design" },
+];
+
+/** One lane for everyone, and what happens when the library lacks a part. */
+export function RedBoxFlowDiagram() {
+  return (
+    <figure
+      className="pds pds-flow"
+      aria-label="Diagram: five steps, describe, build, self-check, review and merge. When the build needs a part the library lacks, the part is drawn in a red box and nothing merges until a designer either adds the part to the library or points to an existing one."
+    >
+      <ol className="pds-steps" role="list">
+        {STEPS.map((step, i) => (
+          <li key={step.title} className="pds-node">
+            <span className="pds-num">{i + 1}</span>
+            <b>{step.title}</b>
+            <span>{step.text}</span>
+          </li>
+        ))}
+      </ol>
+
+      <div className="pds-branch">
+        <p className="pds-label">When the library lacks a part</p>
+        <div className="pds-branch-grid">
+          <div className="pds-redbox" aria-hidden="true">
+            <span className="pds-redbox-tag">Not in the design system</span>
+            <span className="pds-bar" style={{ width: "62%" }} />
+            <span className="pds-bar" style={{ width: "84%" }} />
+            <span className="pds-bar" style={{ width: "46%" }} />
+          </div>
+          <div className="pds-branch-text">
+            <b>The part is drawn in a red box.</b>
+            <span>
+              It stays visible in the prototype, and nothing merges while a box
+              remains.
+            </span>
+          </div>
+          <ul className="pds-outcomes" role="list">
+            <li>
+              <b>The designer adds the part.</b>
+              <span>The box comes off.</span>
+            </li>
+            <li>
+              <b>The designer points to an existing part.</b>
+              <span>The agent rebuilds with it.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+  );
+}
+
+function Bars({ widths }: { widths: string[] }) {
+  return (
+    <>
+      {widths.map((width, i) => (
+        <span key={i} className="pds-bar" style={{ width }} />
+      ))}
+    </>
+  );
+}
+
+const ANATOMY = [
+  {
+    title: "The frame",
+    text: "Drawn by the design system, never by the agent. One switch per state, and every state has its own link.",
+  },
+  {
+    title: "Real components",
+    text: "The product\u2019s own page and parts, on mock data through the real queries.",
+  },
+  {
+    title: "Red box",
+    text: "A part the library lacks. A designer decides, so it holds the work.",
+  },
+  {
+    title: "Blue box",
+    text: "Data the back end lacks. It is work to assign, so review can go on while the field is built.",
+  },
+];
+
+/** What a prototype is made of: the frame, real parts, and the two boxes. */
+export function PrototypeAnatomyDiagram() {
+  return (
+    <figure
+      className="pds pds-anatomy"
+      aria-label="Diagram of a prototype. A grey frame along the top holds the switches. Inside it is the product's real page built from its own components, with one part outlined in red because the library lacks it, and one field outlined in blue because the back end lacks the data."
+    >
+      <div className="pds-proto" aria-hidden="true">
+        <div className="pds-chrome">
+          <span className="pds-mark">1</span>
+          <b>Prototype</b>
+          <span className="pds-chrome-note">Mock data. Not the product.</span>
+          <span className="pds-chrome-controls">
+            <span className="pds-seg">
+              <span data-on>New</span>
+              <span>Old</span>
+            </span>
+            <span className="pds-select">Role</span>
+            <span className="pds-select">State</span>
+          </span>
+        </div>
+        <div className="pds-app">
+          <div className="pds-side">
+            <Bars widths={["58%", "74%", "66%", "80%", "52%", "70%"]} />
+          </div>
+          <div className="pds-main">
+            <div className="pds-card">
+              <span className="pds-mark">2</span>
+              <Bars widths={["38%", "86%", "72%"]} />
+              <span className="pds-pill" />
+            </div>
+            <div className="pds-gap" data-kind="red">
+              <span className="pds-mark">3</span>
+              <span className="pds-gap-tag">Not in the design system</span>
+              <span className="pds-gap-name">Progress bar</span>
+              <span className="pds-progress" />
+            </div>
+            <div className="pds-card">
+              <Bars widths={["44%", "90%", "64%", "78%"]} />
+            </div>
+            <div className="pds-gap" data-kind="blue">
+              <span className="pds-mark">4</span>
+              <span className="pds-gap-tag">Data gap</span>
+              <span className="pds-gap-name">A field with no data yet</span>
+              <Bars widths={["60%"]} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ol className="pds-legend" role="list">
+        {ANATOMY.map((item, i) => (
+          <li key={item.title}>
+            <span className="pds-mark">{i + 1}</span>
+            <b>{item.title}</b>
+            <span>{item.text}</span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  );
+}

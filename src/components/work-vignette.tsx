@@ -163,6 +163,8 @@ function Scene({ kind, mode }: { kind: WorkVignetteKind; mode: SceneMode }) {
     <HireupScene mode={mode} />
   ) : kind === "telstra" ? (
     <TelstraScene mode={mode} />
+  ) : kind === "playhq" ? (
+    <PlayhqScene mode={mode} />
   ) : (
     <BirthGuideScene mode={mode} />
   );
@@ -1059,6 +1061,87 @@ const TELSTRA_LIBRARY = { x: 16, w: 68 };
    the screens, down into each. One line, so it reads as one source. */
 const TELSTRA_RAIL_Y = 28;
 const TELSTRA_CORNER = 6;
+
+/* Agentic design system: the screen the AI built, then the two gaps it
+   marks. Red is a part the design system lacks, blue is missing data. On the
+   home stage this project is Featured, so the two box colours are kept. */
+function PlayhqScene({ mode }: { mode: SceneMode }) {
+  const shown = mode === "settled" || mode === "play";
+  const delay = (ms: number) => (mode === "play" ? `${ms}ms` : "0ms");
+  const gap = (color: string, ms: number) => ({
+    borderColor: shown ? color : "transparent",
+    background: shown
+      ? `color-mix(in oklab, ${color} 10%, transparent)`
+      : "transparent",
+    transition: "border-color 300ms ease, background-color 300ms ease",
+    transitionDelay: delay(ms),
+  });
+
+  return (
+    <div className="agentic-scene absolute inset-x-[9%] inset-y-[12%]">
+      <div className="vignette-card flex h-full flex-col overflow-hidden rounded-lg bg-surface">
+        {/* The prototype bar and its Gaps control. */}
+        <div className="flex h-[15%] shrink-0 items-center gap-1.5 bg-panel-2 px-2.5">
+          <span className="h-1.5 w-8 rounded-full bg-text-tertiary" />
+          <span className="h-1.5 w-12 rounded-full bg-border" />
+          <span className="ml-auto size-2 rounded-[2px] border border-dashed border-text-tertiary" />
+        </div>
+        <div className="flex min-h-0 flex-1 gap-2.5 p-2.5">
+          <div className="flex w-[17%] flex-col gap-1.5 pt-0.5">
+            {["80%", "100%", "64%", "88%"].map((width, i) => (
+              <span
+                key={i}
+                className={`block h-1.5 rounded-full ${i === 1 ? "bg-text-tertiary" : "bg-border"}`}
+                style={{ width }}
+              />
+            ))}
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <div className="grid grid-cols-[1.4fr_1fr] gap-2">
+              <div
+                className="rounded-md border border-dashed p-1.5"
+                style={gap("var(--ag-red)", 450)}
+              >
+                <span className="block h-1.5 w-[46%] rounded-full bg-border" />
+                <span className="mt-1.5 block h-2 w-[62%] rounded-full bg-text-tertiary" />
+                <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-panel-2">
+                  <span
+                    className="block h-full rounded-full bg-text-tertiary"
+                    style={{
+                      width: shown ? "78%" : "0%",
+                      transition: "width 500ms ease",
+                      transitionDelay: delay(100),
+                    }}
+                  />
+                </span>
+              </div>
+              <div
+                className="rounded-md border border-dashed p-1.5"
+                style={gap("var(--ag-blue)", 700)}
+              >
+                <span className="block h-1.5 w-[64%] rounded-full bg-border" />
+                <span className="mt-1.5 block h-2 w-[34%] rounded-full bg-text-tertiary" />
+                <span className="mt-1.5 block h-1.5 w-[48%] rounded-full bg-border" />
+              </div>
+            </div>
+            {["92%", "76%", "84%"].map((width, i) => (
+              <span
+                key={i}
+                className="flex items-center gap-2 border-t border-border pt-1.5"
+              >
+                <span
+                  className="block h-1.5 rounded-full bg-border"
+                  style={{ width: `calc(${width} - 30%)` }}
+                />
+                <span className="ml-auto block h-1.5 w-[12%] rounded-full bg-border" />
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function TelstraScene({ mode }: { mode: SceneMode }) {
   const shown = mode === "settled" || mode === "play";

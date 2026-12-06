@@ -10,6 +10,7 @@ import {
 } from "react";
 import { VignetteStage } from "./work-vignette";
 import { GlqlScene, GLQL_CUE, GLQL_LOOP_MS } from "./glql-scene";
+import { AgenticHeroScene, AGENTIC_LOOP_MS } from "./agentic-scene";
 import { HireupMark } from "./scene-marks";
 import {
   cameraAt,
@@ -132,6 +133,7 @@ export const HERO_LOOP_MS: Partial<Record<WorkVignetteKind, number>> = {
   pages: 6800,
   flow: 8400,
   hireup: 8400,
+  playhq: AGENTIC_LOOP_MS,
 };
 
 type HeroScene = (props: { t: number }) => ReactNode;
@@ -141,6 +143,7 @@ const HERO_SCENES: Partial<Record<WorkVignetteKind, HeroScene>> = {
   pages: PagesHeroScene,
   flow: FlowHeroScene,
   hireup: HireupHeroScene,
+  playhq: AgenticHeroScene,
 };
 
 /* 16:10 like the stage, at about its rendered width, so text sits near 1:1. */

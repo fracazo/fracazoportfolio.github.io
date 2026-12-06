@@ -13,7 +13,8 @@ export type WorkVignetteKind =
   | "pages"
   | "flow"
   | "hireup"
-  | "telstra";
+  | "telstra"
+  | "playhq";
 
 /* Standalone scenes ARE the thumbnail: the row renders no screenshot behind
    them, they rest in their settled composition, and hover replays the
@@ -30,4 +31,5 @@ export const VIGNETTE_REPLACES_IMAGE: Record<WorkVignetteKind, boolean> = {
   flow: true,
   hireup: true,
   telstra: true,
+  playhq: true,
 };

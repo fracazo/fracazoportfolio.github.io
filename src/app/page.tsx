@@ -21,11 +21,11 @@ function withoutYears<T extends { meta: string }>(entry: T): T {
   return { ...entry, meta: entry.meta.split(" · ")[0] };
 }
 
-/* The hero's lead work, in stage order: two case studies and a tool. The
+/* The hero's lead work, in stage order: three case studies. The
    meta line names the client, so the stage reads as shipped work. Each
    needs a standalone vignette for the narrow layouts and, ideally, a hero
    scene (hero-scenes.tsx) for the stage. */
-const featuredWork: FeaturedItem[] = [work.glql, work.hireup, work.flow].map(
+const featuredWork: FeaturedItem[] = [work.playhq, work.glql, work.hireup].map(
   withoutYears,
 );
 

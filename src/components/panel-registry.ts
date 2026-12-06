@@ -88,6 +88,14 @@ export const panelRegistry: Record<
       ),
     ),
   },
+  "/work/playhq-design-system": {
+    title: "Agentic design system",
+    load: dynamic(() =>
+      import("@/components/case-studies/playhq-design-system").then(
+        (m) => m.PlayhqDesignSystemContent,
+      ),
+    ),
+  },
   "/work/birthguide": {
     title: "BirthGuide",
     load: dynamic(() =>

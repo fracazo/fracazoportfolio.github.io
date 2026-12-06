@@ -67,6 +67,8 @@ const brands = {
     logo: { src: "/images/brands/gitlab.svg", w: 69, h: 15 },
   },
   birthguide: { name: "BirthGuide" },
+  /* Named for the project, not the client (Alex, 4 Dec 2026). */
+  playhq: { name: "Agentic design system" },
   personal: { name: "Personal", hideMark: true },
 } satisfies Record<string, Brand>;
 
@@ -100,6 +102,8 @@ type Role = {
   /** Short years for the timeline's employer bracket. */
   years: string;
   context?: string;
+  /** Unpublished: kept in the code, left off the site. Remove to publish. */
+  draft?: boolean;
   /** Newest first, as they read in the history. */
   entries: Entry[];
   /** Short trailing lines, e.g. the team work under Arq. */
@@ -111,7 +115,7 @@ type Role = {
 };
 
 /* Newest first. The timeline reads the same list oldest first. */
-const roles: Role[] = [
+const allRoles: Role[] = [
   {
     id: "side-projects",
     company: "Side projects",
@@ -135,6 +139,26 @@ const roles: Role[] = [
         year: "2026",
         title: "BirthGuide",
         work: work.birthguide,
+      },
+    ],
+  },
+  {
+    id: "playhq",
+    company: "Agentic design system",
+    role: "Design System Lead",
+    period: "2026 – Present",
+    location: "Melbourne",
+    years: "2026",
+    context:
+      "A design system that lets AI build new screens out of a product’s real parts. Built for a sports administration platform, across four products.",
+    entries: [
+      {
+        id: "playhq-design-system",
+        brand: brands.playhq,
+        label: "Design system",
+        year: "2026",
+        title: "Design system",
+        work: work.playhq,
       },
     ],
   },
@@ -379,6 +403,9 @@ const roles: Role[] = [
     also: "Also Smartia (2011–2012), Brazil’s first car insurance comparison platform · Artia (2009–2011), front-end engineer on Ruby on Rails · Sitevip (2005–2009), front-end coder at an agency.",
   },
 ];
+
+/* Drafts stay in the code and off the site (see docs/playhq-case-study-handoff.md). */
+const roles = allRoles.filter((role) => !role.draft);
 
 /* Shorter employer names for the brackets under the line, where a
    one-project employer only has two columns. */
