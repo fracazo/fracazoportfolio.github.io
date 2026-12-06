@@ -4759,3 +4759,55 @@
   color: var(--text);
   font-weight: 600;
 }
+
+/* ---- Locked case study (components/study-lock.tsx) ----
+   Opens like a study's own header (icon tile, name, muted line under it) so
+   the lock reads as the study's front door, not an error page. */
+.study-lock,
+.study-lock-pending {
+  width: 100%;
+  max-width: 480px;
+  min-height: 50vh;
+  margin: 0 auto;
+}
+.study-lock {
+  padding-top: 6vh;
+}
+.study-lock-text {
+  margin: 20px 0 0;
+  font-size: var(--text-body-size);
+  line-height: 1.6;
+  color: var(--text-body);
+  text-wrap: pretty;
+}
+.study-lock-form {
+  margin-top: 28px;
+}
+.study-lock-field {
+  display: flex;
+  gap: 8px;
+}
+.study-lock-field .form-input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+}
+.study-lock-field .form-input[aria-invalid="true"] {
+  border-color: var(--accent);
+}
+.study-lock-field .btn {
+  height: 48px;
+  padding-inline: 20px;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.study-lock-field .btn:disabled {
+  cursor: progress;
+}
+.study-lock-error {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  font-size: var(--text-meta-size);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}

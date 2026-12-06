@@ -17,6 +17,8 @@ import { panelRegistry } from "./panel-registry";
 import { BackPill } from "./back-pill";
 import { PeekCursor } from "./peek-cursor";
 import { useSheetDrag } from "./use-sheet-drag";
+import { StudyLock } from "./study-lock";
+import { isLockedStudy } from "@/content/locked-studies";
 
 /**
  * From here up the panel is a sheet laid over the page, with a strip of the
@@ -390,7 +392,13 @@ export function PanelShell({ children }: { children: ReactNode }) {
             <Reveal key={active} enabled={wide}>
               {Content && (
                 <LoadFailover key={active} href={active}>
-                  <Content />
+                  {isLockedStudy(active) ? (
+                    <StudyLock route={active}>
+                      <Content />
+                    </StudyLock>
+                  ) : (
+                    <Content />
+                  )}
                 </LoadFailover>
               )}
             </Reveal>

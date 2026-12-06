@@ -44,7 +44,7 @@ export function PlayhqDesignSystemContent() {
     >
       <section className="section case-study-content">
         <div className="case-study-main">
-          <p className="cs-intro">PlayHQ, a sports administration platform, wanted AI to help its teams build new screens. The trouble is that AI makes things up: its own buttons, its own colours. I rebuilt the design system so the AI builds with PlayHQ&rsquo;s real parts, and shows everyone the places where it could not.</p>
+          <p className="cs-intro">PlayHQ, a sports administration platform, wanted AI to help its teams build new screens. Most AI design tools hand engineers HTML that has to be rebuilt, and the AI makes up its own buttons and colours along the way. I rebuilt the design system so the AI builds with the components already in PlayHQ&rsquo;s code. That way a finished prototype is already real code. Guardrails stop it from faking what it can&rsquo;t do: a red box for a part the system doesn&rsquo;t have yet, a blue box for data an engineer still has to connect.</p>
 
           <div className="case-study-section">
             <h2 id="pds-failure">The first real test failed</h2>

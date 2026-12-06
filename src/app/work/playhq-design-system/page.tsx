@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import { CaseStudyShell } from "@/components/case-study-shell";
+import { StudyLock } from "@/components/study-lock";
 
 /* Published on the home hero since 4 Dec 2026. Set DRAFT to true to hide it
    again: a production build then 404s here and leaves the study's text out
@@ -9,21 +9,14 @@ import { CaseStudyShell } from "@/components/case-study-shell";
    and make its panel-registry entry dev only). */
 const DRAFT = false;
 
-const PlayhqDesignSystemContent =
-  DRAFT && process.env.NODE_ENV === "production"
-    ? null
-    : dynamic(() =>
-        import("@/components/case-studies/playhq-design-system").then(
-          (m) => m.PlayhqDesignSystemContent,
-        ),
-      );
+const HIDDEN = DRAFT && process.env.NODE_ENV === "production";
 
 const title = "PlayHQ: a design system AI coding agents can build from - Alex Fracazo";
 const description =
-  "I rebuilt PlayHQ's design system so AI builds new screens out of the product's real parts, and shows everyone the places where it could not.";
+  "I rebuilt PlayHQ's design system so AI prototypes with the product's real components, not HTML that engineers have to rebuild.";
 
 export const metadata: Metadata =
-  DRAFT && process.env.NODE_ENV === "production"
+  HIDDEN
     ? { robots: { index: false, follow: false } }
     : {
         title,
@@ -44,10 +37,13 @@ export const metadata: Metadata =
       };
 
 export default function PlayhqDesignSystem() {
-  if (!PlayhqDesignSystemContent) notFound();
+  if (HIDDEN) notFound();
   return (
     <CaseStudyShell wide>
-      <PlayhqDesignSystemContent />
+      {/* Password protected (content/locked-studies.ts): the study loads
+          from the panel registry once unlocked, so its text stays out of
+          this page's HTML. */}
+      <StudyLock route="/work/playhq-design-system" />
     </CaseStudyShell>
   );
 }

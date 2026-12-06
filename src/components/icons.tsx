@@ -216,3 +216,19 @@ export function CompassIcon(props: IconProps) {
     </svg>
   );
 }
+
+/* Filled to match the chrome icons: Lucide's lock, the body a solid rounded
+   block with the keyhole cut out, the shackle a stroked loop. */
+export function LockIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+      <path
+        fill="currentColor"
+        stroke="none"
+        fillRule="evenodd"
+        d="M5 10h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm7 4a1.5 1.5 0 0 0-.75 2.8V18.5a.75.75 0 0 0 1.5 0v-1.7A1.5 1.5 0 0 0 12 14z"
+      />
+    </svg>
+  );
+}

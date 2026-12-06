@@ -150,7 +150,7 @@ const allRoles: Role[] = [
     location: "Melbourne",
     years: "2026",
     context:
-      "A design system that lets AI build new screens out of a product’s real parts. Built for a sports administration platform, across four products.",
+      "A design system AI coding agents build from, using the product’s real components. Built for a sports administration platform, across four products.",
     entries: [
       {
         id: "playhq-design-system",
