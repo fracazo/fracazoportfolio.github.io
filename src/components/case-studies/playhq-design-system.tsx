@@ -1,6 +1,9 @@
 import { BeforeAfterToggle } from "@/components/before-after-toggle";
 import { CaseStudyLayout } from "@/components/case-study-layout";
+import { PlayhqFilm } from "@/components/case-studies/playhq-film";
 import {
+  FolderBox,
+  PromptBox,
   RedBoxFlowDiagram,
   SourceViewsDiagram,
 } from "@/components/case-studies/playhq-diagrams";
@@ -40,15 +43,28 @@ export function PlayhqDesignSystemContent() {
         { id: "pds-prototype", label: "A prototype made of the real product" },
         { id: "pds-tokens", label: "One shared set of styles" },
       ]}
-      hero={<SourceViewsDiagram />}
+      hero={<PlayhqFilm />}
     >
       <section className="section case-study-content">
         <div className="case-study-main">
           <p className="cs-intro">PlayHQ, a sports administration platform, wanted AI to help its teams build new screens. Most AI design tools hand engineers HTML that has to be rebuilt, and the AI makes up its own buttons and colours along the way. I rebuilt the design system so the AI builds with the components already in PlayHQ&rsquo;s code. That way a finished prototype is already real code. Guardrails stop it from faking what it can&rsquo;t do: a red box for a part the system doesn&rsquo;t have yet, a blue box for data an engineer still has to connect.</p>
+          <SourceViewsDiagram />
 
           <div className="case-study-section">
             <h2 id="pds-failure">The first real test failed</h2>
-            <p>I gave the AI a real job: add beach volleyball scoring to the e-scoring app, with nothing to go on but the written brief. It reused the right screens and the right colours. It also copied one part&rsquo;s styling into a new part of its own, and on a phone it put the scorecard in the wrong place. Nothing in my process had caught either mistake.</p>
+            <p>I gave the AI a real job: add beach volleyball scoring to the e-scoring app. It had the written brief, the app&rsquo;s code and the design system, and nothing else to go on.</p>
+            <FolderBox
+              place="PlayHQ / E-scoring app"
+              items={[
+                { name: "Beach volleyball brief", kind: "Written brief", glyph: "doc" },
+                { name: "E-scoring app", kind: "Product code", glyph: "code" },
+                { name: "PlayHQ design system", kind: "Parts and rules", glyph: "parts" },
+              ]}
+            />
+            <PromptBox place="PlayHQ / E-scoring app">
+              Add beach volleyball scoring to the <span style={{ whiteSpace: "nowrap" }}>e-scoring</span> app. Everything you need is in the brief.
+            </PromptBox>
+            <p>It reused the right screens and the right colours. It also copied one part&rsquo;s styling into a new part of its own, and on a phone it put the scorecard in the wrong place. Nothing in my process had caught either mistake.</p>
           </div>
 
           <div className="case-study-section">

@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 /**
  * The PlayHQ study's two diagrams, drawn in the site's own tokens so they
  * read at page width, in both themes, on a phone. Their content follows the
@@ -119,6 +121,113 @@ export function RedBoxFlowDiagram() {
           </ul>
         </div>
       </div>
+    </figure>
+  );
+}
+
+/* Line glyphs for the two boxes below, drawn on Lucide's 24 grid like the
+   site's own icons. */
+const GLYPHS = {
+  folder: (
+    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+  ),
+  doc: (
+    <>
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8" />
+    </>
+  ),
+  code: (
+    <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" />
+  ),
+  parts: (
+    <>
+      <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+      <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65M22 17.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+    </>
+  ),
+  send: <path d="M12 19V5M5 12l7-7 7 7" />,
+};
+
+function Glyph({ name }: { name: keyof typeof GLYPHS }) {
+  return (
+    <svg
+      className="pds-glyph"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {GLYPHS[name]}
+    </svg>
+  );
+}
+
+/** Where the AI was working, shown as a chip under a prompt. */
+function PlaceChip({ place }: { place: string }) {
+  return (
+    <span className="pds-chip">
+      <Glyph name="folder" />
+      {place}
+    </span>
+  );
+}
+
+/**
+ * What the AI had to work with: a folder and its contents, each with what
+ * kind of thing it is. Plain names only, never real file names.
+ */
+export function FolderBox({
+  place,
+  items,
+}: {
+  place: string;
+  items: { name: string; kind: string; glyph: "doc" | "code" | "parts" }[];
+}) {
+  return (
+    <figure
+      className="pds pds-folder"
+      aria-label={`The ${place} folder: ${items
+        .map((item) => `${item.name} (${item.kind.toLowerCase()})`)
+        .join(", ")}.`}
+    >
+      <div className="pds-folder-head" aria-hidden="true">
+        <Glyph name="folder" />
+        {place}
+      </div>
+      <ul className="pds-folder-list" role="list" aria-hidden="true">
+        {items.map((item) => (
+          <li key={item.name}>
+            <Glyph name={item.glyph} />
+            <b>{item.name}</b>
+            <span>{item.kind}</span>
+          </li>
+        ))}
+      </ul>
+    </figure>
+  );
+}
+
+/** What someone typed to the AI, in their own words, and where. */
+export function PromptBox({
+  place,
+  children,
+}: {
+  place: string;
+  children: ReactNode;
+}) {
+  return (
+    <figure className="pds pds-ask" aria-label={`Typed to the AI, in ${place}`}>
+      <blockquote className="pds-ask-text">{children}</blockquote>
+      <figcaption className="pds-ask-foot">
+        <PlaceChip place={place} />
+        <span className="pds-ask-send" aria-hidden="true">
+          <Glyph name="send" />
+        </span>
+      </figcaption>
     </figure>
   );
 }
