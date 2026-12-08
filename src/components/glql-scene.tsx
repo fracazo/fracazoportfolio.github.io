@@ -44,14 +44,21 @@ export function GlqlScene({
       {/* The comment editor, cropped: only its top-left corner is inside
           the frame, the rest of the page runs off the edges. */}
       <div
-        className="absolute rounded-tl-[10px] border-t border-l border-[var(--gl-border)] bg-[var(--gl-page)]"
-        style={{
-          left: size.inset,
-          top: size.inset,
-          right: -12,
-          bottom: -12,
-          boxShadow: "var(--gl-page-shadow)",
-        }}
+        className={`absolute border-t border-l border-[var(--gl-border)] bg-[var(--gl-page)] ${
+          compact ? "rounded-tl-[10px]" : "hero-pinned"
+        }`}
+        style={
+          {
+            left: size.inset,
+            top: size.inset,
+            right: -12,
+            bottom: -12,
+            boxShadow: "var(--gl-page-shadow)",
+            // On the featured stage the corner is concentric with the
+            // plate's (.hero-pinned), measured from this inset.
+            "--pinned-inset": `${size.inset}px`,
+          } as CSSProperties
+        }
       >
         {!compact && <Toolbar />}
 

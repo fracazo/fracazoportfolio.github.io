@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { Chip } from "./chip";
 import { PanelLink } from "./panel-link";
 import { WorkRow } from "./work-row";
@@ -32,8 +38,10 @@ export type FeaturedItem = {
    so crossing the list on the way to the stage doesn't flip it. */
 const HOVER_INTENT_MS = 180;
 /* The plate's corner radius, and the concave fillets where the selected
-   row's bar meets the stage. Matches rounded-card. */
-const PLATE_RADIUS = 12;
+   row's bar meets the stage. Concentric with the scenes inside it: their
+   cards sit 16px in with a 16px corner, so the plate is 16 + 16. The scenes
+   read it as --plate-r (see .hero-pinned in globals.css). */
+const PLATE_RADIUS = 32;
 /* How far a scene travels as it leaves or arrives. */
 const SCENE_SHIFT_PX = 24;
 const PLATE_EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
@@ -187,8 +195,9 @@ export function FeaturedWork({ items }: { items: FeaturedItem[] }) {
           <>
             <div
               aria-hidden="true"
-              className="featured-plate-slide pointer-events-none absolute rounded-card bg-panel-2"
+              className="featured-plate-slide pointer-events-none absolute bg-panel-2"
               style={{
+                borderRadius: PLATE_RADIUS,
                 top: bar.top,
                 height: bar.height,
                 left: bar.left,
@@ -245,7 +254,9 @@ export function FeaturedWork({ items }: { items: FeaturedItem[] }) {
                   }
                   onFocus={() => select(index)}
                   data-featured-selected={isSelected ? "" : undefined}
-                  className="group block rounded-card px-5 py-4 no-underline hover:no-underline"
+                  // Flush with the bar, so its focus ring takes the bar's radius.
+                  style={{ borderRadius: PLATE_RADIUS }}
+                  className="group block px-5 py-4 no-underline hover:no-underline"
                 >
                   <p className="m-0 mb-1 text-meta text-muted">{item.meta}</p>
                   <h3
@@ -282,11 +293,13 @@ export function FeaturedWork({ items }: { items: FeaturedItem[] }) {
           onPointerEnter={(event) => {
             if (event.pointerType === "mouse") engage();
           }}
-          className="featured-plate-slide relative aspect-[16/10] overflow-hidden rounded-card bg-panel-2"
+          className="featured-plate-slide relative aspect-[16/10] overflow-hidden bg-panel-2"
           style={{
+            borderRadius: PLATE_RADIUS,
+            "--plate-r": `${PLATE_RADIUS}px`,
             transform: `translateY(${bar?.stageShift ?? 0}px)`,
             transition: `transform ${slide}`,
-          }}
+          } as CSSProperties}
         >
           {items.map((item, index) => {
             // Scenes above the selection sit up, below it sit down, so a

@@ -874,6 +874,20 @@
       inset 0 0 0 1px var(--img-outline),
       var(--thumb-shadow);
   }
+  /* A featured-stage card set --pinned-inset (16px unless it says) in from
+     the plate: concentric with it, so its radius is the plate's less that
+     inset. The camera zooms the scene while pinning a card's corner in
+     place, so the radius divides out the zoom (and the stage's fit-to-width
+     scale) to hold its on-screen size. --plate-r comes from the stage,
+     --hero-scale from HeroCanvas, --cam-zoom from SceneCamera. Keep the
+     calc flat: nested brackets here get the whole rule dropped at build. */
+  .hero-pinned {
+    --pinned-r: calc(
+      var(--plate-r, 32px) / var(--hero-scale, 1) / var(--cam-zoom, 1) -
+        var(--pinned-inset, 16px) / var(--cam-zoom, 1)
+    );
+    border-radius: var(--pinned-r);
+  }
   .vignette-caret {
     animation: vignette-blink 1s step-end infinite;
   }

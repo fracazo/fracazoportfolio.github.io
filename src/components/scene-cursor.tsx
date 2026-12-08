@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /**
  * A pointer and a camera for the hero scenes, so a reader sees where each
@@ -95,7 +95,14 @@ export function SceneCamera({
   return (
     <div
       className="absolute top-0 left-0 origin-top-left"
-      style={{ width: w, height: h, transform: cameraTransform(camera) }}
+      style={{
+        width: w,
+        height: h,
+        transform: cameraTransform(camera),
+        // Lets a card pinned to the frame's corner keep its on-screen
+        // radius while the camera zooms (.hero-pinned).
+        "--cam-zoom": camera.zoom,
+      } as CSSProperties}
     >
       {children}
     </div>

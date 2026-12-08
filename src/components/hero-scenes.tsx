@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type ReactNode,
   type RefObject,
 } from "react";
@@ -208,7 +209,12 @@ function HeroCanvas({
     >
       <div
         className="absolute top-0 left-0 origin-top-left"
-        style={{ width: HERO_W, height: HERO_H, transform: `scale(${scale})` }}
+        style={{
+          width: HERO_W,
+          height: HERO_H,
+          transform: `scale(${scale})`,
+          "--hero-scale": scale,
+        } as CSSProperties}
       >
         <Scene t={t} />
       </div>
@@ -308,7 +314,7 @@ function PagesHeroScene({ t }: { t: number }) {
   const count = live ? 4 : 3;
 
   return (
-    <div className="vignette-card absolute inset-4 rounded-xl bg-surface p-3.5">
+    <div className="vignette-card hero-pinned absolute inset-4 bg-surface p-3.5">
       {/* Overview leads: the redesign's answer to "is my site up?" */}
       <div className="flex gap-5 border-b border-border text-meta">
         {PAGES_TABS.map((tab, i) => (
@@ -491,7 +497,7 @@ function FlowHeroScene({ t }: { t: number }) {
       }px) scale(${FLOW_LIVE_SCALE})`;
 
   return (
-    <div className="vignette-card absolute inset-4 flex flex-col rounded-xl bg-surface p-3">
+    <div className="vignette-card hero-pinned absolute inset-4 flex flex-col bg-surface p-3">
       <div className="flex h-7 items-center justify-between">
         <div className="leading-tight">
           <div className="text-meta text-muted">Flow map</div>
@@ -803,9 +809,9 @@ const HIREUP_CAMERA: CameraKey[] = [
 /* Avatar, toggle, Close, then the client's Message button. */
 const HIREUP_CURSOR: CursorKey[] = [
   { at: 0, ms: 0, x: 330, y: 260 },
-  { at: 300, ms: 800, x: 180, y: 70, hand: true },
-  { at: HIREUP_CUE.sheet + 200, ms: 700, x: 166, y: 204, hand: true },
-  { at: HIREUP_CUE.open + 150, ms: 700, x: 177, y: 72, hand: true },
+  { at: 300, ms: 800, x: 166, y: 56, hand: true },
+  { at: HIREUP_CUE.sheet + 200, ms: 700, x: 152, y: 190, hand: true },
+  { at: HIREUP_CUE.open + 150, ms: 700, x: 163, y: 58, hand: true },
   { at: HIREUP_CUE.close + 100, ms: 900, x: 485, y: 108, hand: true },
   { at: HIREUP_CUE.notify - 100, ms: 700, x: 420, y: 196 },
 ];
@@ -842,9 +848,10 @@ function HireupProduct({ t }: { t: number }) {
   const notified = t >= HIREUP_CUE.notify;
 
   return (
-    <div className="vignette-card absolute inset-4 flex gap-4 rounded-xl bg-surface p-3.5">
-      {/* Worker app */}
-      <div className="relative w-[178px] shrink-0 overflow-hidden rounded-[22px] border-2 border-border bg-panel-2">
+    <div className="absolute inset-4 flex gap-4">
+      {/* Worker app. Phone and client window sit straight on the plate, each
+          16px in, so each corner is concentric with the plate's. */}
+      <div className="hero-pinned relative w-[178px] shrink-0 overflow-hidden border-2 border-border bg-panel-2">
         <span className="absolute top-1.5 left-1/2 z-30 h-[5px] w-[30px] -translate-x-1/2 rounded-full bg-text" />
 
         {/* Home: the avatar carries the status on every page. */}
@@ -939,8 +946,11 @@ function HireupProduct({ t }: { t: number }) {
         {/* The payoff: a client gets in touch. It lands low so the avatar
             badge stays visible in the settled frame. */}
         <div
-          className="absolute inset-x-2 bottom-2 z-20 rounded-lg bg-surface px-2.5 py-2 text-[11px] leading-[14px] shadow-[0_4px_14px_rgb(0_0_0/0.16)]"
+          className="absolute inset-x-2 bottom-2 z-20 bg-surface px-2.5 py-2 text-[11px] leading-[14px] shadow-[0_4px_14px_rgb(0_0_0/0.16)]"
           style={{
+            // Concentric with the phone's inner edge: its radius less the
+            // 2px frame and the 8px inset.
+            borderRadius: "max(0px, calc(var(--pinned-r) - 10px))",
             opacity: notified ? 1 : 0,
             transform: notified ? "none" : "translateY(12px)",
             transition: "opacity 250ms ease, transform 300ms ease",
@@ -952,7 +962,7 @@ function HireupProduct({ t }: { t: number }) {
       </div>
 
       {/* Client search */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="vignette-card hero-pinned flex min-w-0 flex-1 flex-col bg-surface p-3.5">
         {/* Hireup's own mark in the web app's header: the scene is the
             shipped product, not a mock-up. */}
         <div className="flex items-center gap-1.5 text-meta text-muted">

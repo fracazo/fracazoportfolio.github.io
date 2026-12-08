@@ -115,7 +115,7 @@ function Product({ t }: { t: number }) {
   const typing = t >= CUE.type && t < CUE.send;
 
   return (
-    <div className="vignette-card absolute inset-4 overflow-hidden rounded-xl bg-surface">
+    <div className="vignette-card hero-pinned absolute inset-4 overflow-hidden bg-surface">
       {/* The prototype bar: the same on every prototype, never drawn by
           the AI. */}
       <div className="flex h-7 items-center gap-2 bg-panel-2 px-3 text-[11px] leading-none">
