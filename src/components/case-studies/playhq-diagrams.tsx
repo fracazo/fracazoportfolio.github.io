@@ -24,12 +24,17 @@ function Node({
   );
 }
 
-/** Two sources feed one rebuild, which produces every view. */
+/**
+ * The system end to end: two sources feed one rebuild, which produces every
+ * view; on every build the agent reads those views and the guardrails check
+ * its work. Wide, an elbow carries the views back under the rebuild to the
+ * agent; narrow, everything stacks.
+ */
 export function SourceViewsDiagram() {
   return (
     <figure
       className="pds pds-views"
-      aria-label="Diagram: two sources, the code and a short spec, feed one rebuild that a person runs when a designer approves a change. The rebuild produces three views: design docs in each product repo, the prototype plugin, and the design system guide."
+      aria-label="Diagram: two sources, the code and a short spec, feed one rebuild that a person runs when a designer approves a change. The rebuild produces three views: design docs in each product, the prototype plugin, and the design system guide. On every build, the AI coding agent reads those views and builds with the real parts, and the guardrails check its work: a red box for a missing part, a blue box for missing data, and a check that stops red boxes from going any further."
     >
       <div className="pds-views-grid">
         <p className="pds-label pds-label-in">Two sources</p>
@@ -59,9 +64,35 @@ export function SourceViewsDiagram() {
         </div>
 
         <div className="pds-stack pds-out">
-          <Node title="Design docs in each repo" text="For AI coding agents" />
+          <Node title="Design docs in each product" text="For AI coding agents" />
           <Node title="Prototype plugin" text="For anyone building" />
           <Node title="Design system guide" text="For engineers and PMs" />
+        </div>
+      </div>
+
+      <div className="pds-run">
+        <div className="pds-elbow" aria-hidden="true">
+          <span className="pds-elbow-to">
+            <span className="pds-tip" />
+          </span>
+          <span className="pds-elbow-mid" />
+          <span className="pds-elbow-from" />
+        </div>
+        <div className="pds-join pds-join-down" aria-hidden="true">
+          <span className="pds-tip" />
+        </div>
+        <p className="pds-label pds-label-run">Every build</p>
+        <div className="pds-agent">
+          <Node title="AI coding agent" text="Reads the docs, builds with the real parts" />
+        </div>
+        <div className="pds-join pds-join-run" aria-hidden="true">
+          <span className="pds-tip" />
+        </div>
+        <div className="pds-guard">
+          <Node
+            title="Guardrails"
+            text="A red box for a missing part, a blue box for missing data, and a check that stops red boxes"
+          />
         </div>
       </div>
     </figure>
@@ -72,8 +103,8 @@ const STEPS = [
   { title: "Describe", text: "Anyone, in plain English" },
   { title: "Build", text: "The agent starts from existing parts" },
   { title: "Self-check", text: "Rules, accessibility, every width" },
-  { title: "Review", text: "Someone else approves" },
-  { title: "Merge", text: "Docs rebuilt, approved by design" },
+  { title: "Review", text: "Someone else looks it over" },
+  { title: "Share", text: "A private link anyone can open" },
 ];
 
 /** One lane for everyone, and what happens when the library lacks a part. */
@@ -81,7 +112,7 @@ export function RedBoxFlowDiagram() {
   return (
     <figure
       className="pds pds-flow"
-      aria-label="Diagram: five steps, describe, build, self-check, review and merge. When the build needs a part the library lacks, the part is drawn in a red box and nothing merges until a designer either adds the part to the library or points to an existing one."
+      aria-label="Diagram: five steps, describe, build, self-check, review and share. When the build needs a part the library lacks, the part is drawn in a red box, and an automatic check stops any change while a box remains, until a designer either adds the part to the library or points to an existing one."
     >
       <ol className="pds-steps" role="list">
         {STEPS.map((step, i) => (
@@ -105,8 +136,8 @@ export function RedBoxFlowDiagram() {
           <div className="pds-branch-text">
             <b>The part is drawn in a red box.</b>
             <span>
-              It stays visible in the prototype, and nothing merges while a box
-              remains.
+              It stays visible in the prototype, and an automatic check stops any
+              change while a box remains.
             </span>
           </div>
           <ul className="pds-outcomes" role="list">

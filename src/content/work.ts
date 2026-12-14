@@ -139,8 +139,8 @@ export const work = {
     meta: "Agentic design system · 2026",
     title: "A Design System AI Coding Agents Can Build From",
     tagline:
-      "Most AI design tools hand engineers HTML to rebuild. This one prototypes with the product’s real components, so engineers plug in data and ship. Guardrails flag anything the AI can’t build properly in red or blue, so nothing gets faked.",
-    outcome: "Passed every check on two products · Shipped to the whole organisation",
+      "Closing the gap between design and code, so anyone on the team can prototype with the product’s real components.",
+    outcome: "Design engineering · Prototypes built directly from repo",
     vignette: "playhq",
   },
   birthguide: {

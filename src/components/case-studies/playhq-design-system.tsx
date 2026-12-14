@@ -29,25 +29,29 @@ export function PlayhqDesignSystemContent() {
       subtitle="A design system AI coding agents can build from"
       meta={[
         { label: "Role", value: "Design System Lead" },
-        { label: "Project type", value: ["Design system", "AI tooling"] },
+        { label: "Project type", value: ["Design engineering", "AI tooling"] },
         { label: "Platform", value: ["Web", "Mobile apps"] },
       ]}
       stats={[
-        { value: "4 of 4", label: "checks passed when the AI built a real e-scoring feature from the brief alone" },
-        { value: "8 of 8", label: "checks passed on the same kind of test in the admin portal" },
+        { value: "9 to 70", label: "minutes to build each of the four prototypes made for the handover" },
+        { value: "$1 to $4", label: "US dollars per prototype, by size of job. Two measured runs cost $1.22 and $3.12" },
+        { value: "4 of 4", label: "checks passed on a real e-scoring feature built from the brief alone. 8 of 8 in the admin portal" },
+        { value: "0", label: "differences when all 216 style values were rebuilt from the code" },
       ]}
       chapters={[
         { id: "pds-failure", label: "The first real test failed" },
         { id: "pds-method", label: "A test with no shortcuts" },
-        { id: "pds-negatives", label: "A guide was not enough" },
+        { id: "pds-decisions", label: "Four decisions" },
         { id: "pds-prototype", label: "A prototype made of the real product" },
         { id: "pds-tokens", label: "One shared set of styles" },
+        { id: "pds-shipped", label: "What shipped" },
+        { id: "pds-next", label: "What I\u2019d build next" },
       ]}
       hero={<PlayhqFilm />}
     >
       <section className="section case-study-content">
         <div className="case-study-main">
-          <p className="cs-intro">PlayHQ, a sports administration platform, wanted AI to help its teams build new screens. Most AI design tools hand engineers HTML that has to be rebuilt, and the AI makes up its own buttons and colours along the way. I rebuilt the design system so the AI builds with the components already in PlayHQ&rsquo;s code. That way a finished prototype is already real code. Guardrails stop it from faking what it can&rsquo;t do: a red box for a part the system doesn&rsquo;t have yet, a blue box for data an engineer still has to connect.</p>
+          <p className="cs-intro">PlayHQ, a sports administration platform, wanted AI to help its teams build new screens. An AI coding agent copies whatever it finds in the code, and PlayHQ&rsquo;s design lived in three places at once: the Figma files, the Storybook catalogue and the styles in the code. A scan of the three web products found 591 places where the code still used retired parts. I rebuilt the design system around the code itself, so the agent builds with the components PlayHQ already ships, and anyone on the team can prototype inside the real product. Guardrails stop it from faking what it can&rsquo;t do: a red box for a part the system doesn&rsquo;t have yet, a blue box for data an engineer still has to connect.</p>
           <SourceViewsDiagram />
 
           <div className="case-study-section">
@@ -93,9 +97,16 @@ export function PlayhqDesignSystemContent() {
           </div>
 
           <div className="case-study-section">
-            <h2 id="pds-negatives">A guide was not enough</h2>
-            <p>At first the system was a set of instructions the AI had to load. I tried something simpler: a written guide that lives inside each product&rsquo;s code, where every engineer&rsquo;s AI reads it without being asked. It needed no setup and cost less to run, so I switched to it.</p>
-            <p>Then I asked the AI to build a new home page for the admin portal. It invented its own parts, drew its own toolbar and put the page at an address of its own. A guide can tell the AI what to do. It cannot show anyone where the AI ignored it. So I built a tool that does.</p>
+            <h2 id="pds-decisions">Four decisions</h2>
+            <p>Four limits shaped the choices below. The product code was read-only to me. The AI seat had a usage cap. The mobile apps had to run in a web browser, so nobody had to install Apple&rsquo;s tools for building apps. And nothing could be a copy that someone keeps up to date by hand.</p>
+            <h3>The code is the source</h3>
+            <p>PlayHQ&rsquo;s engineering team offered to start a new design system library from scratch. I kept the code as the source instead. The AI copies what it finds in the code anyway, so keeping the code as the source meant a prototype matches what actually ships. A new library would have been one more version of the truth to keep in step.</p>
+            <h3>A guide in every product, not one big set of instructions</h3>
+            <p>At first the system was a set of instructions the AI had to load. I moved it into a written guide that lives inside each product&rsquo;s code, where every engineer&rsquo;s AI reads it without being asked. It needed no setup and cost less to run under the usage cap. The guide is generated from the code, so nobody edits it by hand.</p>
+            <h3>A tool, once the guide was not enough</h3>
+            <p>Then I asked the AI to build a new home page for the admin portal. It invented its own parts, drew its own toolbar and put the page at an address of its own. A guide can tell the AI what to do. It cannot show anyone where the AI ignored it. So I added a prototype tool that checks the AI&rsquo;s work while it builds.</p>
+            <h3>Build inside the real product, not a mock-up</h3>
+            <p>Most AI design tools draw a separate web page that someone has to rebuild. I had the AI build inside the product&rsquo;s own code instead, on mock data, out of the parts PlayHQ already ships. A prototype stays on its own branch and is never merged, so it can show exactly what the real parts can and can&rsquo;t do without touching the product.</p>
           </div>
 
           <div className="case-study-section">
@@ -113,7 +124,8 @@ export function PlayhqDesignSystemContent() {
               }}
               caption={<>A row of summary cards for the admin portal&rsquo;s home page, built by the AI on mock data. Without the toolbar it looks like the product, because it is the product&rsquo;s own page. The toolbar switches between a busy and a quiet week, and shows or hides the gaps.</>}
             />
-            <p>The toolbar at the top is the same in every prototype, so the AI can never draw its own again. When the AI needs a part the design system does not have, it puts a red box around it, and a designer either adds the part or points to one that exists. When a screen needs information the product cannot supply yet, the box is blue, and that becomes a job for an engineer. Nothing is hidden and nothing is quietly made up.</p>
+            <p>The toolbar at the top is the same in every prototype, so the AI can never draw its own again. The boxes are how a prototype owns up to what it can&rsquo;t do.</p>
+            <p>While it builds, the AI checks each part it uses against the design system&rsquo;s own list. A part that isn&rsquo;t on the list gets a red box, and the box stays visible in the prototype. The same check runs again, on its own, on any change headed for the product, and stops it while a red box remains. That&rsquo;s on purpose: a missing part is a design decision, so a designer either adds the part to the system or points to one that already exists. A blue box marks information the product can&rsquo;t supply yet. It stops nothing. It becomes a job for an engineer.</p>
             <BeforeAfterToggle
               labels={["Gaps hidden", "Gaps shown"]}
               before={{
@@ -191,6 +203,22 @@ export function PlayhqDesignSystemContent() {
               }}
               caption={<>The participant portal under the same styles. Two products now share one button, one pill and one border.</>}
             />
+          </div>
+
+          <div className="case-study-section">
+            <h2 id="pds-shipped">What shipped</h2>
+            <p>By the handover, the design docs were merged into the code of all four products, so every engineer&rsquo;s AI reads them without any setup. In the last week I set up the prototype tool on the product managers&rsquo; own machines.</p>
+            <p>Setting those machines up turned up one more gap. A prototype came back with a purple button. The AI had put a real colour on a real button, because no rule said not to. So I added rules for which colours each part may use.</p>
+            <p>One prototype went further than a demo. It was first shown at a company hackathon. Later an engineer and a product manager built it into a real change, and it was merged into the product.</p>
+          </div>
+
+          <div className="case-study-section">
+            <h2 id="pds-next">What I&rsquo;d build next</h2>
+            <ul>
+              <li><strong>Docs that rebuild themselves.</strong> Today a person runs the rebuild when a designer approves a change. An automatic job would run it on every change.</li>
+              <li><strong>Less to choose from.</strong> Fewer styles and fewer components in the code, so the agent has fewer wrong options to pick.</li>
+              <li><strong>One set of styles for all four products.</strong> The shared set shown above, taken from a proposal into the real code.</li>
+            </ul>
           </div>
         </div>
       </section>
