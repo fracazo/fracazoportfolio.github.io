@@ -17,7 +17,6 @@ import {
   SHUT,
   SMILE,
   vars,
-  YAWN,
   type Cell,
 } from "./pixel-face";
 
@@ -52,18 +51,8 @@ const awakeFace = [
   ...draw(SMILE, 320, 45),
 ];
 
-/** Up early: a long yawn with its eyes shut, then the eyes open and it smiles. */
-const yawningFace = [
-  ...draw(SHUT, 0, 0, "avatar-yawn"),
-  ...draw(EYES, 0),
-  ...draw(NOSE, 90, 22),
-  ...draw(YAWN, 320, 0, "avatar-yawn"),
-  ...draw(LIDS, 1250, 0, "avatar-lid"),
-  ...draw(SMILE, 1300, 45),
-];
-
-/** Up late: smiling but nodding off, the eyes only open for a moment. */
-const drowsyFace = [
+/** Up too early or too late: asleep with a smile, the eyes only open for a moment. */
+const sleepyFace = [
   ...draw(SHUT, 0, 0, "avatar-shut"),
   ...draw(LIDS, 0, 0, "avatar-peek"),
   ...draw(EYES, 0),
@@ -74,10 +63,33 @@ const drowsyFace = [
 /* The bands the greeting stamps on <html> (greeting.tsx). The rest of the day
    it is simply awake. */
 const faceByDaypart: Record<string, Part[]> = {
-  early: yawningFace,
-  late: drowsyFace,
-  night: drowsyFace,
+  early: sleepyFace,
+  late: sleepyFace,
+  night: sleepyFace,
 };
+
+/* The Zs drift up and out of the tile, on the same 3px grid: each is a square
+   letter, `size` cells wide, placed in cells from the tile's top right corner
+   (y runs down, so above the tile is negative). */
+const ZS = [
+  { size: 4, x: 1, y: 3 },
+  { size: 5, x: 6, y: -3 },
+  { size: 6, x: 12, y: -10 },
+];
+const zCells = (size: number, dx: number, dy: number): Cell[] =>
+  Array.from({ length: size }, (_, i): Cell[] => [
+    [dx + i, dy],
+    [dx + i, dy + size - 1],
+    ...(i > 0 && i < size - 1 ? [[dx + size - 1 - i, dy + i] as const] : []),
+  ]).flat();
+
+const zzz = (
+  <svg className="avatar-zzz" viewBox="0 -10 18 17" shapeRendering="crispEdges" aria-hidden="true">
+    {ZS.map(({ size, x, y }, i) => (
+      <path key={i} d={cellPath(zCells(size, x, y))} />
+    ))}
+  </svg>
+);
 
 const noSubscription = () => () => {};
 const readDaypart = () => document.documentElement.dataset.daypart ?? "";
@@ -101,8 +113,8 @@ const TAP_STAY = 4000;
 /**
  * The hero avatar: a still photo in a 60px rounded square. On hover, or a tap
  * on touch screens, the old computer in the photo takes over: pixels spread
- * from its screen until the whole avatar is a smiling startup face, as awake
- * as the visitor's clock says. A second tap sends it back early. Styles in
+ * from its screen until the whole avatar is a smiling startup face, asleep if
+ * it is very early or late for the visitor. A second tap sends it back early. Styles in
  * globals.css (.avatar).
  */
 export function Avatar() {
@@ -127,37 +139,40 @@ export function Avatar() {
   };
 
   return (
-    <div
-      className="avatar mt-24 mb-8 max-md:mt-14"
-      data-awake={awake ? "" : undefined}
-      onPointerEnter={hover("hover")}
-      onPointerLeave={hover(false)}
-      onPointerUp={tap}
-    >
-      <img src="/images/avatar.webp" alt="Alex Fracazo" width={60} height={60} />
-      <svg
-        viewBox={`0 0 ${GRID} ${GRID}`}
-        shapeRendering="crispEdges"
-        aria-hidden="true"
-        style={vars({ "--last": STEPS - 1 })}
+    <div className="avatar-slot mt-24 mb-8 max-md:mt-14">
+      <div
+        className="avatar"
+        data-awake={awake ? "" : undefined}
+        onPointerEnter={hover("hover")}
+        onPointerLeave={hover(false)}
+        onPointerUp={tap}
       >
-        {/* Behind the cells once they have all landed, so the photo can't
-            show through as hairlines when the browser is zoomed. */}
-        <path
-          className="avatar-paper"
-          d={`M0 0h${GRID}v${GRID}H0z`}
-          style={vars({ "--step": STEPS - 1 })}
-        />
-        {screen}
-        {face.map(({ cell, at, as = "" }) => (
+        <img src="/images/avatar.webp" alt="Alex Fracazo" width={60} height={60} />
+        <svg
+          viewBox={`0 0 ${GRID} ${GRID}`}
+          shapeRendering="crispEdges"
+          aria-hidden="true"
+          style={vars({ "--last": STEPS - 1 })}
+        >
+          {/* Behind the cells once they have all landed, so the photo can't
+              show through as hairlines when the browser is zoomed. */}
           <path
-            key={`${cell.join()} ${as}`}
-            className={`avatar-face ${as}`}
-            d={cellPath([cell])}
-            style={vars({ "--step": stepOf(cell), "--at": `${at}ms` })}
+            className="avatar-paper"
+            d={`M0 0h${GRID}v${GRID}H0z`}
+            style={vars({ "--step": STEPS - 1 })}
           />
-        ))}
-      </svg>
+          {screen}
+          {face.map(({ cell, at, as = "" }) => (
+            <path
+              key={`${cell.join()} ${as}`}
+              className={`avatar-face ${as}`}
+              d={cellPath([cell])}
+              style={vars({ "--step": stepOf(cell), "--at": `${at}ms` })}
+            />
+          ))}
+        </svg>
+      </div>
+      {face === sleepyFace && zzz}
     </div>
   );
 }

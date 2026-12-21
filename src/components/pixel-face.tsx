@@ -40,11 +40,6 @@ export const NOSE: Cell[] = [[10, 6], [10, 7], [10, 8], [10, 9], [10, 10], [10, 
 export const SMILE: Cell[] = [[7, 13], [8, 14], [9, 14], [10, 14], [11, 14], [12, 13]];
 export const FLAT: Cell[] = [[8, 14], [9, 14], [10, 14], [11, 14]];
 export const FROWN: Cell[] = [[7, 14], [8, 13], [9, 13], [10, 13], [11, 13], [12, 14]];
-export const YAWN: Cell[] = [
-  [8, 13], [9, 13], [10, 13], [11, 13],
-  [8, 14], [11, 14], [8, 15], [11, 15],
-  [8, 16], [9, 16], [10, 16], [11, 16],
-];
 
 const FRAME = cellPath(allCells.filter(isFrame));
 
