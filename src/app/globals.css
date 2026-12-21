@@ -608,6 +608,88 @@
    (long-form content uses descendant selectors; utilities don't fit)
    ======================== */
 @layer components {
+  /* The hero avatar (avatar.tsx). On hover or tap, pixels spread from the computer
+     in the photo until the whole square is its startup smile. Every change is
+     an instant switch on a delay, so it moves in whole pixels like an old
+     screen. Leaving plays it backwards, faster. The colours are fixed: it is
+     a lit screen, the same in both themes. */
+  .avatar {
+    --spread: 22ms;
+    --retreat: 13ms;
+    --glow: 66ms;
+    position: relative;
+    display: block;
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    overflow: hidden;
+    /* Quick taps play the face; they should not zoom the page. */
+    touch-action: manipulation;
+  }
+  .avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .avatar svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .avatar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--img-outline);
+    pointer-events: none;
+  }
+  .avatar path {
+    --back: calc((var(--last) - var(--step)) * var(--retreat));
+    fill: #1c1917;
+    opacity: 0;
+    transition: opacity 0s var(--back);
+  }
+  /* Fresh pixels glow in the monitor's green before they settle to paper. */
+  .avatar .avatar-paper {
+    fill: #2fdcb4;
+    transition: opacity 0s var(--back), fill 0s var(--back);
+  }
+  .avatar[data-awake] path {
+    opacity: 1;
+    transition-delay: calc(var(--step) * var(--spread));
+  }
+  .avatar[data-awake] .avatar-paper {
+    fill: #f5f2ea;
+    transition-delay: calc(var(--step) * var(--spread)),
+      calc(var(--step) * var(--spread) + var(--glow));
+  }
+  .avatar[data-awake] .avatar-face {
+    transition-delay: calc(var(--last) * var(--spread) + var(--glow) + var(--at));
+  }
+  .avatar[data-awake] .avatar-lid {
+    animation: avatar-blink 3.4s step-end 1.7s infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .avatar path,
+    .avatar[data-awake] path {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+  /* Visibility, not opacity, so it can't cut the exit's opacity switch short. */
+  @keyframes avatar-blink {
+    0% {
+      visibility: hidden;
+    }
+    4% {
+      visibility: visible;
+    }
+  }
+
   /* Glass surface for floating controls (Back pill, sheet controls, theme
      toggle, carousel arrows, mobile menu) and tooltips. Translucent and
      blurred, so content scrolling under a sticky control shows through. Pair
