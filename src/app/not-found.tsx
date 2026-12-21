@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PixelFace } from "@/components/pixel-face";
 import { PlainShell } from "@/components/plain-shell";
 import { SiteFooter } from "@/components/site-footer";
 import { BackToSite } from "@/components/back-to-site";
@@ -28,13 +29,7 @@ export default function NotFound() {
     <PlainShell back={<BackToSite home column="var(--container-content)" />}>
       <section className="mx-auto w-full max-w-content">
         <div className="flex min-h-[60vh] flex-col items-center justify-center px-6 py-12 text-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/404.svg"
-            alt="404"
-            loading="lazy"
-            className="mb-8 h-[120px] w-[120px] brightness-0 invert-[0.6]"
-          />
+          <PixelFace mood="lost" className="mb-8 h-[100px] w-[100px]" />
           <h1 className="mb-3 text-[32px] font-bold text-text">
             Page not found
           </h1>

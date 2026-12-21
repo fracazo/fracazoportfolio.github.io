@@ -613,6 +613,11 @@
      an instant switch on a delay, so it moves in whole pixels like an old
      screen. Leaving plays it backwards, faster. The colours are fixed: it is
      a lit screen, the same in both themes. */
+  .avatar,
+  .pixel-face {
+    --pixel-ink: #1c1917;
+    --pixel-paper: #f5f2ea;
+  }
   .avatar {
     --spread: 22ms;
     --retreat: 13ms;
@@ -649,7 +654,7 @@
   }
   .avatar path {
     --back: calc((var(--last) - var(--step)) * var(--retreat));
-    fill: #1c1917;
+    fill: var(--pixel-ink);
     opacity: 0;
     transition: opacity 0s var(--back);
   }
@@ -663,15 +668,36 @@
     transition-delay: calc(var(--step) * var(--spread));
   }
   .avatar[data-awake] .avatar-paper {
-    fill: #f5f2ea;
+    fill: var(--pixel-paper);
     transition-delay: calc(var(--step) * var(--spread)),
       calc(var(--step) * var(--spread) + var(--glow));
   }
   .avatar[data-awake] .avatar-face {
     transition-delay: calc(var(--last) * var(--spread) + var(--glow) + var(--at));
   }
+  /* The face, by time of day. All of these switch visibility, not opacity, so
+     they can't cut the exit's opacity switch short. */
   .avatar[data-awake] .avatar-lid {
-    animation: avatar-blink 3.4s step-end 1.7s infinite;
+    animation: pixel-blink 3.4s step-end 3s infinite;
+  }
+  /* The yawn makes way for the open eyes and the smile, and never comes back
+     on the way out. */
+  .avatar .avatar-yawn {
+    transition-delay: 0s;
+  }
+  .avatar[data-awake] .avatar-yawn {
+    animation: pixel-gone 1ms
+      calc(var(--last) * var(--spread) + var(--glow) + 1250ms) forwards;
+  }
+  /* Nodding off: shut, with a short effort to open them. */
+  .avatar .avatar-peek {
+    visibility: hidden;
+  }
+  .avatar[data-awake] .avatar-peek {
+    animation: pixel-peek 3.2s step-end 1.6s infinite;
+  }
+  .avatar[data-awake] .avatar-shut {
+    animation: pixel-nod 3.2s step-end 1.6s infinite;
   }
   @media (prefers-reduced-motion: reduce) {
     .avatar path,
@@ -679,14 +705,104 @@
       transition: none !important;
       animation: none !important;
     }
+    .avatar .avatar-yawn {
+      display: none;
+    }
   }
-  /* Visibility, not opacity, so it can't cut the exit's opacity switch short. */
-  @keyframes avatar-blink {
+
+  /* The same face on its own, always lit (pixel-face.tsx): the study lock and
+     the 404. Its corner is the avatar's, in proportion. */
+  .pixel-face {
+    display: block;
+    width: 60px;
+    height: 60px;
+    border-radius: 23.333%;
+    background: var(--pixel-paper);
+    fill: var(--pixel-ink);
+    outline: 1px solid var(--img-outline);
+    outline-offset: -1px;
+  }
+  .pixel-lids {
+    animation: pixel-blink 3.8s step-end 2.4s infinite;
+  }
+  .pixel-face[data-mood="yes"] .pixel-mouth,
+  .pixel-face[data-mood="no"] .pixel-mouth {
+    animation: pixel-in 1ms calc(var(--i) * 40ms) backwards;
+  }
+  .pixel-face[data-mood="no"] .pixel-head {
+    animation: pixel-no 0.5s step-end;
+  }
+  .pixel-face[data-mood="lost"] .pixel-eyes {
+    animation: pixel-look 5s step-end 0.8s infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pixel-face * {
+      animation: none !important;
+    }
+  }
+
+  @keyframes pixel-blink {
     0% {
       visibility: hidden;
     }
     4% {
       visibility: visible;
+    }
+  }
+  @keyframes pixel-peek {
+    0% {
+      visibility: visible;
+    }
+    16%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes pixel-nod {
+    0% {
+      visibility: hidden;
+    }
+    16%,
+    100% {
+      visibility: visible;
+    }
+  }
+  @keyframes pixel-gone {
+    to {
+      visibility: hidden;
+    }
+  }
+  @keyframes pixel-in {
+    from {
+      opacity: 0;
+    }
+  }
+  /* In cells, not pixels: these run in the drawing's own 20 x 20 units. */
+  @keyframes pixel-no {
+    0%,
+    40% {
+      transform: translateX(-1px);
+    }
+    20%,
+    60% {
+      transform: translateX(1px);
+    }
+    80%,
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes pixel-look {
+    0%,
+    50% {
+      transform: translateX(-1px);
+    }
+    24% {
+      transform: translateX(1px);
+    }
+    64%,
+    100% {
+      transform: none;
     }
   }
 
@@ -5095,8 +5211,9 @@
 }
 
 /* ---- Locked case study (components/study-lock.tsx) ----
-   Opens like a study's own header (icon tile, name, muted line under it) so
-   the lock reads as the study's front door, not an error page. */
+   Opens like a study's own header (tile, name, muted line under it) so the
+   lock reads as the study's front door, not an error page. The tile is the
+   pixel face (pixel-face.tsx), which answers the password. */
 .study-lock,
 .study-lock-pending {
   width: 100%;
@@ -5138,7 +5255,7 @@
 .study-lock-field .btn:disabled {
   cursor: progress;
 }
-.study-lock-error {
+.study-lock-status {
   min-height: 1.5em;
   margin: 10px 0 0;
   font-size: var(--text-meta-size);

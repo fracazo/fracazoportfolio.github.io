@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useEffect,
   useId,
   useRef,
   useState,
@@ -12,8 +13,8 @@ import {
   studyPasswordHash,
   studyPasswordSalt,
 } from "@/content/locked-studies";
-import { LockIcon } from "./icons";
 import { panelRegistry } from "./panel-registry";
+import { PixelFace, type Mood } from "./pixel-face";
 import { TextLink } from "./text-link";
 
 /* ---- Unlock state, shared by every lock on the page and across tabs ---- */
@@ -89,28 +90,48 @@ export function StudyLock({
   return <LockForm title={entry?.title ?? "Case study"} />;
 }
 
+/** How long the frown lasts before the face goes back to waiting. */
+const FROWN_FOR = 1600;
+/** Time for the smile to draw and be seen before the study takes over. */
+const SMILE_FOR = 900;
+
 function LockForm({ title }: { title: string }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
+  const [mood, setMood] = useState<Mood>("waiting");
+  /* Counts wrong tries, so each one gets its own frown. */
+  const [tries, setTries] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const id = useId();
+
+  useEffect(() => {
+    if (mood !== "no") return;
+    const timer = setTimeout(() => setMood("waiting"), FROWN_FOR);
+    return () => clearTimeout(timer);
+  }, [mood, tries]);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!password || checking) return;
     setChecking(true);
     const digest = await hash(password);
+    if (digest === studyPasswordHash) {
+      /* Still "checking", so nothing can be sent again. The timer is not
+         tied to this form: closing the sheet mid-smile still unlocks. */
+      setError(null);
+      setMood("yes");
+      setTimeout(markUnlocked, SMILE_FOR);
+      return;
+    }
     setChecking(false);
     if (digest === null) {
-      setError("This browser can't check the password. Try another browser.");
+      setError("This browser can’t check the password. Try another browser.");
       return;
     }
-    if (digest === studyPasswordHash) {
-      markUnlocked();
-      return;
-    }
-    setError("That password didn't work. Check it and try again.");
+    setMood("no");
+    setTries((n) => n + 1);
+    setError("That password didn’t work. Check it and try again.");
     const input = inputRef.current;
     input?.select();
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -123,9 +144,7 @@ function LockForm({ title }: { title: string }) {
 
   return (
     <section className="study-lock" aria-labelledby={`${id}-title`}>
-      <div className="cs-icon study-lock-icon">
-        <LockIcon />
-      </div>
+      <PixelFace key={tries} mood={mood} />
       <h1 id={`${id}-title`} className="cs-title">
         {title}
       </h1>
@@ -149,9 +168,11 @@ function LockForm({ title }: { title: string }) {
             autoComplete="current-password"
             placeholder="Password"
             value={password}
+            readOnly={mood === "yes"}
             onChange={(e) => {
               setPassword(e.target.value);
               if (error) setError(null);
+              if (mood === "no") setMood("waiting");
             }}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? `${id}-error` : undefined}
@@ -160,8 +181,8 @@ function LockForm({ title }: { title: string }) {
             Unlock
           </button>
         </div>
-        <p id={`${id}-error`} className="study-lock-error" aria-live="polite">
-          {error}
+        <p id={`${id}-error`} className="study-lock-status" aria-live="polite">
+          {mood === "yes" ? "That’s it. Opening the case study." : error}
         </p>
       </form>
     </section>
