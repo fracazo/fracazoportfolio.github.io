@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function VodafoneMymix() {
   return (
-    <CaseStudyShell wide>
+    <CaseStudyShell wide study="/work/vodafone-mymix">
       <VodafoneMymixContent />
     </CaseStudyShell>
   );

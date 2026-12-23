@@ -55,12 +55,11 @@ export const metadata: Metadata = {
    page never flashes the wrong background. Mirrors the old inline script. */
 const themeInit = `(function(){try{var s=localStorage.getItem('theme');var l=window.matchMedia('(prefers-color-scheme: light)').matches;var m=s||(l?'light':'dark');document.documentElement.classList.toggle('light',m==='light');}catch(e){}})();`;
 
-/* Drives the landing-page intro reveal (see globals.css). Runs before first
-   paint so the hero can start hidden without a flash. Plays on every full load
-   of the home route (like Linear's landing page). `.intro` is removed once the
-   reveal has played so client-side navigation back to the home page doesn't
-   replay it — only an actual page load does. */
-const introInit = `(function(){try{if(location.pathname==='/'){var h=document.documentElement;h.classList.add('intro');addEventListener('load',function(){setTimeout(function(){h.classList.remove('intro');},3000);});}}catch(e){}})();`;
+/* Lets a page's first sections arrive one after another on a full load (see
+   [data-enter] in globals.css). Runs before first paint so they start hidden
+   without a flash, and lifts once they have played. Moving between pages is
+   components/enter.tsx. */
+const introInit = `(function(){try{var h=document.documentElement;h.classList.add('intro');addEventListener('load',function(){window.__intro=setTimeout(function(){h.classList.remove('intro');},2000);});}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -70,6 +69,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} ${youngSerif.variable}`}
       suppressHydrationWarning
     >

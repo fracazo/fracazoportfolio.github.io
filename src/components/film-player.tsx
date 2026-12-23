@@ -44,6 +44,7 @@ export function FilmPlayer({
   duration,
   chapters,
   poster,
+  hold = 0,
   label,
   description,
   caption,
@@ -53,6 +54,8 @@ export function FilmPlayer({
   chapters: FilmChapter[];
   /** The frame shown before it plays, and with reduced motion. */
   poster: number;
+  /** How long it waits on the poster before it plays by itself. */
+  hold?: number;
   label: string;
   description: string;
   caption?: ReactNode;
@@ -102,6 +105,7 @@ export function FilmPlayer({
   useEffect(() => {
     const frame = frameRef.current;
     if (!frame || typeof IntersectionObserver === "undefined") return;
+    let timer = 0;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -109,13 +113,19 @@ export function FilmPlayer({
             started.current = true;
             if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
               return;
-            setT(0);
-            setPlaying(true);
+            timer = window.setTimeout(() => {
+              // The reader got there first.
+              if (tRef.current !== poster) return;
+              setT(0);
+              setPlaying(true);
+            }, hold);
           } else if (parked.current) {
             parked.current = false;
             setPlaying(true);
           }
         } else {
+          clearTimeout(timer);
+          if (tRef.current === poster) started.current = false;
           setPlaying((was) => {
             if (was) parked.current = true;
             return false;
@@ -125,8 +135,11 @@ export function FilmPlayer({
       { threshold: 0.6 },
     );
     observer.observe(frame);
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      observer.disconnect();
+      clearTimeout(timer);
+    };
+  }, [hold, poster]);
 
   const ended = t >= duration;
   const toggle = useCallback(() => {

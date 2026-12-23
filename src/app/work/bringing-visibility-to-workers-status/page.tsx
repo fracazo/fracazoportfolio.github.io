@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function BringingVisibilityToWorkersStatus() {
   return (
-    <CaseStudyShell wide>
+    <CaseStudyShell wide study="/work/bringing-visibility-to-workers-status">
       <BringingVisibilityToWorkersStatusContent />
     </CaseStudyShell>
   );

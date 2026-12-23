@@ -1,0 +1,831 @@
+/* The home and work pages: white or near-black, Geist only, real product beside each
+   story. The rest of the site keeps the warm theme, so the colours live on
+   these pages' shell (and the tab bar while it is on screen), not on :root.
+   The side sheet stays warm, like the pages it shows. */
+
+.shell,
+:root:has(.shell) :global(.tab-bar) {
+  --ink: #f2f2f2;
+  --soft: #9b9b9b;
+  --line: #2a2a2a;
+  --good: #2fdcb4;
+  --glow: #2fdcb4;
+  --bad: #ff8a75;
+  /* The shared controls (theme toggle, tab bar) read the site's names. */
+  --text: var(--ink);
+  --muted: var(--soft);
+  --brand: var(--ink);
+  --ring: var(--ink);
+  --panel-2: #1c1c1c;
+  --glass-fill: rgb(32 32 32 / 0.6);
+}
+:global(:root.light) .shell,
+:global(:root.light):has(.shell) :global(.tab-bar) {
+  --ink: #111;
+  --soft: #666;
+  --line: #e6e6e6;
+  --good: #0b8a6c;
+  --glow: #12b892;
+  --bad: #c0341d;
+  --panel-2: #f7f7f7;
+  --glass-fill: rgb(255 255 255 / 0.7);
+}
+:root:has(.shell) {
+  background: #0e0e0e;
+}
+:global(:root.light):has(.shell) {
+  background: #fff;
+}
+
+.home {
+  width: 100%;
+  max-width: 1392px;
+  margin: 0 auto;
+  padding: 0 72px;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.55;
+}
+.home a {
+  color: inherit;
+  text-decoration: none;
+}
+.home button {
+  cursor: pointer;
+  text-align: inherit;
+}
+.home :is(h1, h2, h3, p, blockquote, ul) {
+  margin: 0;
+}
+.home :is(h1, h2, h3) {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.home :is(p, blockquote) {
+  text-wrap: pretty;
+}
+.home :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.quiet {
+  color: var(--soft);
+}
+
+/* ---- Top bar ---- */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 0;
+  font-size: 16px;
+}
+.top a {
+  padding: 8px 0;
+  transition: color 0.15s;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  color: var(--soft);
+}
+.nav [aria-current] {
+  color: var(--ink);
+}
+/* The icon sits in a 40px target; pull the target's empty sides out so the
+   gap before the icon and the page edge after it match the text links. */
+.toggle {
+  margin: 0 -11px;
+}
+.home .toggle button:focus-visible {
+  outline-offset: -2px;
+  border-radius: 50%;
+}
+
+/* ---- Hero ---- */
+.hero {
+  display: grid;
+  grid-template-columns: 800px 396px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 104px 0 96px;
+}
+.home .hero h1 {
+  font-size: 84px;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.hero h1 span {
+  display: block;
+}
+.home .hero p {
+  max-width: 640px;
+  margin-top: 36px;
+  color: var(--soft);
+  font-size: 22px;
+  line-height: 1.45;
+}
+.face {
+  position: relative;
+  display: block;
+  width: 396px;
+  height: 396px;
+  padding: 0;
+  border: 0;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+/* A mouse has nothing to press: hovering does it. */
+.home .face {
+  cursor: default;
+}
+.face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--ink);
+}
+/* The photo, over the face; its colour is the green the pixels light up in,
+   the old computer's screen in the photo. */
+.face canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--glow);
+  pointer-events: none;
+}
+/* Blinks: the lids go and the eyes widen into a dash, together. */
+.lids {
+  animation: lids 4.6s step-end 4.6s infinite;
+}
+.shut {
+  visibility: hidden;
+  animation: shut 4.6s step-end 4.6s infinite;
+}
+@keyframes lids {
+  0% {
+    visibility: hidden;
+  }
+  3%,
+  100% {
+    visibility: visible;
+  }
+}
+@keyframes shut {
+  0% {
+    visibility: visible;
+  }
+  3%,
+  100% {
+    visibility: hidden;
+  }
+}
+/* The smile draws left to right, each pixel lit green before it settles. */
+.smile {
+  animation: smile 0.5s step-end calc(350ms + var(--i) * 70ms) backwards;
+}
+/* On arrival it waits for the face to come into focus. */
+:global(.intro) .smile {
+  animation-delay: calc(900ms + var(--i) * 70ms);
+}
+.face svg[data-away] .smile {
+  visibility: hidden;
+  animation: none;
+}
+@keyframes smile {
+  0% {
+    fill: transparent;
+  }
+  1% {
+    fill: var(--glow);
+  }
+  100% {
+    fill: var(--ink);
+  }
+}
+
+/* ---- Clients ---- */
+.clients {
+  padding-bottom: 200px;
+  color: var(--soft);
+  font-size: 16px;
+}
+.home .clients ul {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 24px;
+  padding: 0;
+  list-style: none;
+}
+.clients li {
+  flex: none;
+  background: var(--ink);
+  mask: var(--mark) center / contain no-repeat;
+}
+
+/* ---- Projects ---- */
+.project {
+  position: relative;
+  display: grid;
+  grid-template-columns: 320px 816px;
+  align-items: start;
+  justify-content: space-between;
+  margin-bottom: 200px;
+}
+.project > * {
+  min-width: 0;
+}
+.client {
+  color: var(--soft);
+  font-size: 16px;
+}
+.home .project h2 {
+  margin: 8px 0 16px;
+  font-size: 32px;
+  line-height: 1.15;
+}
+.facts {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.facts b {
+  display: block;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 500;
+}
+/* What opens a case study: its title, with an arrow. The whole story or row is
+   the target, as on the work page. */
+.titleEnd {
+  white-space: nowrap;
+}
+.titleEnd svg {
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--soft);
+  vertical-align: -2px;
+  transition: color 0.15s, transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* In step with the bigger title. */
+.project .titleEnd svg {
+  width: 24px;
+  height: 24px;
+  margin-left: 10px;
+}
+.target::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+.home .target:focus-visible {
+  outline: 0;
+}
+.target:focus-visible::after {
+  border-radius: 12px;
+  outline: 2px solid var(--ink);
+  outline-offset: 8px;
+}
+.item .target:focus-visible::after {
+  inset: 0 -16px;
+  border-radius: 4px;
+  outline-offset: -2px;
+}
+/* The demos' controls sit above the story's link, their whole line included, so
+   a near miss does not open the case study. The picture or table under them is
+   part of the link. */
+.project :is(.views, .code) {
+  position: relative;
+  z-index: 2;
+}
+.hint {
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 16px;
+}
+.home .hint {
+  margin-top: 12px;
+}
+/* The first screen of a taller screenshot, cut where that screen ends, so it
+   stands as high as the other stories. */
+.shot {
+  width: 100%;
+  aspect-ratio: 1183 / 764;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 12px;
+  outline: 1px solid var(--img-outline);
+  outline-offset: -1px;
+}
+.crop {
+  overflow: hidden;
+  padding: 24px;
+  border-radius: 12px;
+  outline: 1px solid var(--img-outline);
+  outline-offset: -1px;
+  background: #fff;
+}
+.crop img {
+  width: 100%;
+}
+
+/* What the AI built, then what it made up */
+.views {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+.views button {
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--soft);
+  transition: color 0.15s;
+}
+.views [aria-pressed="true"] {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.screen {
+  display: grid;
+  overflow: hidden;
+  padding: 24px;
+  border-radius: 12px;
+  outline: 1px solid var(--img-outline);
+  outline-offset: -1px;
+  /* The product's own page grey, in both modes: it is a screenshot. */
+  background: #dfe3e8;
+}
+.screen img {
+  grid-area: 1 / 1;
+  width: 100%;
+  visibility: hidden;
+}
+/* A straight cut: the boxes move the cards a little, so a fade would ghost. */
+.screen [data-shown] {
+  visibility: visible;
+}
+
+/* GLQL query and table */
+.code {
+  font: 400 18px/1.75 var(--font-mono);
+}
+.field {
+  border-radius: 2px;
+  text-decoration: underline dotted var(--soft) 1.5px;
+  text-underline-offset: 6px;
+  transition: color 0.15s;
+}
+.field[aria-pressed="false"] {
+  color: var(--soft);
+  text-decoration: line-through 1.5px;
+}
+.table {
+  margin-top: 40px;
+  border-top: 1px solid var(--ink);
+}
+.row {
+  --state: 130px;
+  --health: 184px;
+  --updated: 182px;
+  display: grid;
+  grid-template-columns: 1fr var(--state) var(--health) var(--updated);
+  align-items: center;
+  height: 60px;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  transition: grid-template-columns 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rowHead {
+  height: 48px;
+  color: var(--soft);
+  font-size: 14px;
+}
+.row > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+.risk {
+  color: var(--bad);
+}
+.table[data-off~="state"] .row {
+  --state: 0px;
+}
+.table[data-off~="health"] .row {
+  --health: 0px;
+}
+.table[data-off~="updated"] .row {
+  --updated: 0px;
+}
+.table[data-off~="state"] .state,
+.table[data-off~="health"] .health,
+.table[data-off~="updated"] .updated {
+  visibility: hidden;
+  opacity: 0;
+}
+/* Green means: this just changed. */
+.fresh {
+  animation: fresh 0.9s ease-out;
+}
+@keyframes fresh {
+  0%,
+  40% {
+    color: var(--good);
+  }
+}
+
+/* ---- Lists: strengths, more work, tools ---- */
+.section {
+  margin-bottom: 200px;
+}
+.home :is(.section, .contact) > h2 {
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.home .section > h2 {
+  margin-bottom: 56px;
+}
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 432px 416px 400px;
+  align-items: baseline;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+}
+.item > * {
+  min-width: 0;
+}
+.home .item h3 {
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.item p {
+  padding-right: 16px;
+  color: var(--soft);
+}
+.strength {
+  grid-template-columns: 432px 560px 256px;
+}
+.strength blockquote {
+  padding-right: 64px;
+  font-size: 20px;
+  line-height: 1.45;
+}
+.strength p {
+  padding: 0;
+  font-size: 16px;
+}
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  font: 400 15px/1.5 var(--font-mono);
+  transition: color 0.15s;
+}
+.home .result {
+  padding: 0;
+  color: var(--ink);
+  font-size: 16px;
+}
+/* The whole row is the target. */
+.action::after {
+  content: "";
+  position: absolute;
+  inset: 0 -16px;
+}
+.home .action:focus-visible {
+  outline: 0;
+}
+.action:focus-visible::after {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+.action svg {
+  flex: none;
+  color: var(--soft);
+  transition: color 0.15s, transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.action[data-done],
+.action[data-done] svg {
+  color: var(--good);
+}
+
+/* ---- Quote ---- */
+.quote {
+  max-width: 960px;
+}
+.quote blockquote {
+  font-size: 36px;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 36px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.person img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  outline: 1px solid var(--img-outline);
+  outline-offset: -1px;
+}
+.person span {
+  display: block;
+  color: var(--soft);
+}
+
+/* ---- Contact ---- */
+.contact {
+  padding-bottom: 40px;
+}
+.home .contact p {
+  margin-top: 16px;
+  color: var(--soft);
+}
+.links {
+  display: flex;
+  gap: 32px;
+  margin-top: 24px;
+}
+.links a {
+  padding: 8px 0;
+  transition: color 0.15s;
+}
+
+@media (hover: hover) {
+  .home .nav a:hover {
+    color: var(--ink);
+  }
+  .home :is(.links a, .top > a):hover {
+    color: var(--soft);
+  }
+  .views button:hover {
+    color: var(--ink);
+  }
+  .project:has(.target:hover) .titleEnd svg,
+  .work:hover .titleEnd svg {
+    color: var(--ink);
+    transform: translateX(4px);
+  }
+  .field:hover {
+    text-decoration-color: currentColor;
+    text-decoration-style: solid;
+  }
+  .item:hover .action:not([data-done]) svg {
+    color: var(--ink);
+  }
+  .item:hover .out {
+    transform: translate(2px, -2px);
+  }
+}
+.home :is(.target, .action, .nav a, .links a):active {
+  opacity: 0.6;
+}
+
+@media (max-width: 1391px) {
+  .home {
+    padding: 0 24px;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 288px;
+    gap: 48px;
+  }
+  .face {
+    width: 288px;
+    height: 288px;
+  }
+  .home .hero h1 {
+    font-size: clamp(46px, 6.2vw, 84px);
+  }
+  .project {
+    grid-template-columns: minmax(220px, 320px) minmax(0, 816px);
+    gap: 56px;
+  }
+  .item {
+    grid-template-columns: 1fr 1.25fr 1.5fr;
+    gap: 24px;
+  }
+  .item p,
+  .strength blockquote {
+    padding: 0;
+  }
+  .strength {
+    grid-template-columns: 1fr 1.6fr 0.8fr;
+  }
+  .action {
+    font-size: 14px;
+  }
+  .code {
+    font-size: 15px;
+  }
+  .row {
+    --state: 92px;
+    --health: 132px;
+    --updated: 98px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 900px) {
+  .home {
+    padding: 0;
+    font-size: 17px;
+  }
+  .top {
+    padding: 16px 0;
+  }
+  .nav {
+    gap: 24px;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 48px 0;
+  }
+  .face {
+    order: -1;
+    width: 126px;
+    height: 126px;
+    margin-bottom: 40px;
+  }
+  .home .hero h1 {
+    font-size: 46px;
+  }
+  .home .hero p {
+    margin-top: 24px;
+    font-size: 19px;
+  }
+  .clients {
+    padding-bottom: 120px;
+  }
+  .home .clients ul {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 32px 16px;
+  }
+  .clients li {
+    zoom: 0.8;
+  }
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    margin-bottom: 120px;
+  }
+  .home .project h2 {
+    font-size: 28px;
+  }
+  .facts {
+    margin-top: 24px;
+  }
+  .code {
+    font-size: 13px;
+    line-height: 2.1;
+  }
+  .field {
+    padding: 6px 0;
+  }
+  .table {
+    margin-top: 24px;
+  }
+  .section {
+    margin-bottom: 120px;
+  }
+  .home :is(.section, .contact) > h2 {
+    font-size: 34px;
+  }
+  .home .section > h2 {
+    margin-bottom: 36px;
+  }
+  .item,
+  .strength {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 24px 0;
+  }
+  .strength blockquote {
+    font-size: 18px;
+  }
+  .action {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .quote blockquote {
+    font-size: 24px;
+    line-height: 1.4;
+  }
+  .person {
+    margin-top: 28px;
+  }
+  .contact {
+    padding-bottom: 0;
+  }
+  .links {
+    flex-wrap: wrap;
+    gap: 4px 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .home .phoneLink {
+    display: none;
+  }
+}
+
+/* Phones: the tab bar already has Work, and GitHub sits with the contact links
+   rather than alone at the top. Wide screenshots show one
+   readable part instead of shrinking whole. */
+@media (max-width: 767px) {
+  .navLink {
+    display: none;
+  }
+  .screen {
+    padding: 16px 0 16px 16px;
+    border-radius: 8px;
+  }
+  .screen img {
+    width: 190%;
+    max-width: none;
+  }
+  .crop {
+    position: relative;
+    height: 222px;
+    padding: 0;
+    border-radius: 8px;
+  }
+  .crop img {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    width: 250%;
+    max-width: none;
+  }
+  .shot {
+    border-radius: 8px;
+  }
+  .rowHead {
+    display: none;
+  }
+  .row {
+    height: auto;
+    padding: 14px 0;
+    grid-template-columns: auto auto 1fr;
+    grid-template-areas: "title title state" "health updated updated";
+    gap: 4px 12px;
+    transition: none;
+  }
+  .title {
+    grid-area: title;
+  }
+  .row > .title {
+    white-space: normal;
+  }
+  .state {
+    grid-area: state;
+    justify-self: end;
+  }
+  .health {
+    grid-area: health;
+    font-size: 14px;
+  }
+  .updated {
+    grid-area: updated;
+    font-size: 14px;
+  }
+  .table[data-off~="state"] .state,
+  .table[data-off~="health"] .health,
+  .table[data-off~="updated"] .updated {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home *,
+  .home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CaseStudyLayout } from "@/components/case-study-layout";
+import { OpeningVideo } from "@/components/opening-video";
 import { ExternalLinkIcon } from "@/components/icons";
 import { TanukiMark } from "@/components/scene-marks";
 
@@ -34,9 +35,13 @@ export function MrSummaryAiContent({
         { id: "mr-success", label: "What success meant" },
       ]}
       hero={
-        <video autoPlay muted loop playsInline preload="metadata" poster="/images/mr-summary-author-poster.jpg" aria-label="The final design: on the new merge request form, the author selects Summarize my code changes, AI writes a summary into the description, and the author can regenerate or save it">
-          <source src="/images/mr-summary-author.mp4" type="video/mp4" />
-        </video>
+        <OpeningVideo
+          src="/images/mr-summary-author.mp4"
+          poster="/images/mr-summary-author-poster.jpg"
+          width={1600}
+          height={800}
+          label="The final design: on the new merge request form, the author selects Summarize my code changes, AI writes a summary into the description, and the author can regenerate or save it"
+        />
       }
     >
       <section className="section case-study-content">

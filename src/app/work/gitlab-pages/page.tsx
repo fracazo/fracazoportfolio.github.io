@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function GitlabPages() {
   return (
-    <CaseStudyShell wide>
+    <CaseStudyShell wide study="/work/gitlab-pages">
       <GitlabPagesContent />
     </CaseStudyShell>
   );

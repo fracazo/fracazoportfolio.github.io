@@ -18,7 +18,7 @@ export function MoreWork({ anchors }: { anchors: Record<string, string> }) {
     <nav aria-label="More work" className="border-t border-border pt-10">
       <Link
         href={entry ? `/work#${entry}` : "/work"}
-        className="btn btn-ghost inline-flex items-center gap-2 px-4 py-2.5 no-underline hover:no-underline"
+        className="btn btn-ghost inline-flex items-center gap-2 px-[17px] py-[11px] no-underline hover:no-underline"
       >
         More work
         <ArrowRightIcon size={16} />

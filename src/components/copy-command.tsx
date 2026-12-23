@@ -39,10 +39,10 @@ export function CopyCommand({ command }: { command: string }) {
   };
 
   return (
-    <div className="flex w-full min-w-0 items-center gap-3 rounded-card border border-border bg-panel-2 py-2 pr-2 pl-4">
+    <div className="flex w-full min-w-0 items-center gap-3 rounded-2xl bg-panel-2 shadow-(--shadow-border) py-2 pr-2 pl-4">
       <code
         ref={codeRef}
-        className="min-w-0 flex-1 overflow-x-auto font-mono text-meta whitespace-nowrap text-text"
+        className="min-w-0 flex-1 overflow-x-auto border-0 bg-transparent p-0 font-mono text-meta whitespace-nowrap text-text"
       >
         <span className="text-muted select-none">$ </span>
         <span data-command>{command}</span>
@@ -50,7 +50,7 @@ export function CopyCommand({ command }: { command: string }) {
       <button
         type="button"
         onClick={copy}
-        className="btn shrink-0 px-3 py-1.5 whitespace-nowrap"
+        className="btn shrink-0 px-[13px] py-[7px] whitespace-nowrap"
       >
         {status === "copied"
           ? "Copied"

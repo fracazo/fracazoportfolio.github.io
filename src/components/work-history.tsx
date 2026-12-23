@@ -1,164 +1,74 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
-import {
-  stubs,
-  sideProjects,
-  work,
-  type StubEntry,
-  type WorkEntry,
-} from "@/content/work";
-import { CompassIcon, DownloadIcon, LightbulbIcon, UsersIcon } from "./icons";
-import { LinkedInButton } from "./linkedin-button";
-import { SideProjectList } from "./side-project-list";
-import { WorkRow } from "./work-row";
-import { WorkRail } from "./work-rail";
-import { WorkRowCompact } from "./work-row-compact";
-import { WorkVignette } from "./work-vignette";
-import type { WorkVignetteKind } from "./work-vignette-kinds";
-import {
-  WorkTimeline,
-  type Brand,
-  type TimelineEmployer,
-  type TimelineStop,
-} from "./work-timeline";
+import { Arrow } from "./home/arrow";
+import { TitleWithArrow } from "./home/title-with-arrow";
+import { PanelButton } from "./panel-button";
+import { PanelLink } from "./panel-link";
+import { vars } from "./pixel-face";
+import { WorkTimeline } from "./work-timeline";
+import { LandOnEntry } from "./work/land-on-entry";
+import s from "./work/work.module.css";
 
 const RESUME_PDF = "/files/Alex Fracazo - Resume.pdf";
 
-/* Brands on the timeline. Logos are monochrome masks sized by optical
-   weight at roughly one cap height; brands with no clean mark are set as
-   text instead of a blurry raster. */
-const brands = {
-  brazil: { name: "Brazil" },
-  b2w: { name: "B2W Digital" },
-  vodafone: {
-    name: "Vodafone",
-    logo: { src: "/images/brands/vodafone.png", w: 69, h: 17 },
-  },
-  qantas: {
-    name: "Qantas",
-    logo: { src: "/images/brands/qantas.svg", w: 66, h: 14 },
-  },
-  telstra: {
-    name: "Telstra",
-    logo: { src: "/images/brands/telstra.svg", w: 62, h: 17 },
-  },
-  isentia: {
-    name: "Isentia",
-    logo: { src: "/images/brands/isentia.png", w: 62, h: 17 },
-  },
-  homeAffairs: {
-    name: "Home Affairs",
-    logo: { src: "/images/brands/home-affairs.svg", w: 32, h: 24 },
-  },
-  beatCovid: {
-    name: "Beat Covid-19 Now",
-    logo: { src: "/images/brands/beat-covid.png", w: 36, h: 24 },
-  },
-  yarraTrams: {
-    name: "Yarra Trams",
-    logo: { src: "/images/brands/yarra-trams.png", w: 71, h: 13 },
-  },
-  hireup: {
-    name: "Hireup",
-    logo: { src: "/images/brands/hireup.svg", w: 62, h: 16 },
-  },
-  gitlab: {
-    name: "GitLab",
-    logo: { src: "/images/brands/gitlab.svg", w: 69, h: 15 },
-  },
-  birthguide: { name: "BirthGuide" },
-  /* Named for the project, not the client (Alex, 4 Dec 2026). */
-  playhq: { name: "Agentic design system" },
-  personal: { name: "Personal", hideMark: true },
-} satisfies Record<string, Brand>;
-
-/* One thing I worked on. It is a stop on the timeline (when `label` is set)
-   and an entry in the history, which is what the stop jumps to. */
-type Entry = {
+/* One project: a tile in the history and a dot on the timeline, which jumps
+   to it. */
+type Project = {
   id: string;
-  brand: Brand;
-  /** Short timeline label; omit to keep the entry off the line. */
-  label?: string;
-  /** Year as shown in the meta line. Case studies and stubs show the date
-      from their own card instead (see yearsOf). */
-  year: string;
   title: string;
-  text?: string;
-  /** Screen from the old portfolio decks. `contain` shows a wide one whole;
-      the default fills the frame. */
-  image?: { src: string; alt: string; fit?: "contain" };
-  /** Animated scene in place of an image (see WorkVignette). */
-  vignette?: WorkVignetteKind;
-  work?: WorkEntry;
-  stub?: StubEntry;
+  /** Shorter name for the timeline. */
+  dot?: string;
+  text: string;
+  result?: string;
+  /** A real screen in /images/work/tiles, 784 x 524. Without one, the logo. */
+  image?: string;
+  alt: string;
+  /** Case study page. */
+  href?: string;
+  /** Short write-up with no page of its own (see panel-registry). */
+  stub?: string;
+  /** Client logo on the timeline, once per client. */
+  logo?: { file: string; w: number; h: number };
 };
+
+type Row = { title: string; note?: string; text: string; href?: string };
 
 type Role = {
   id: string;
   company: string;
-  role: string;
-  period: string;
-  location: string;
-  /** Short years for the timeline's employer bracket. */
+  role: ReactNode;
+  dates: string;
+  context?: ReactNode;
+  /** Name and years under the timeline. */
+  short: string;
   years: string;
-  context?: string;
-  /** Unpublished: kept in the code, left off the site. Remove to publish. */
+  /** Kept in the code, left off the site. */
   draft?: boolean;
-  /** Newest first, as they read in the history. */
-  entries: Entry[];
-  /** Short trailing lines, e.g. the team work under Arq. */
-  closing?: {
-    title: string;
-    lines: { icon: keyof typeof closingIcons; text: string }[];
-  };
-  also?: string;
+  /** Newest first, except where a stronger one leads. */
+  projects: Project[];
+  /** Project ids oldest first, where the timeline can't just reverse them. */
+  oldestFirst?: string[];
+  rows?: Row[];
 };
 
-/* Newest first. The timeline reads the same list oldest first. */
+/* In page order: jobs newest first, then my own products. */
 const allRoles: Role[] = [
-  {
-    id: "side-projects",
-    company: "Side projects",
-    role: "Founder and solo builder",
-    period: "2026",
-    location: "Melbourne",
-    years: "2026",
-    entries: [
-      {
-        id: "flow-prototype",
-        brand: brands.personal,
-        label: "Flow prototype",
-        year: "2026",
-        title: "Flow prototype",
-        work: work.flow,
-      },
-      {
-        id: "birthguide",
-        brand: brands.birthguide,
-        label: "Consumer app",
-        year: "2026",
-        title: "BirthGuide",
-        work: work.birthguide,
-      },
-    ],
-  },
   {
     id: "playhq",
     company: "Agentic design system",
     role: "Design System Lead",
-    period: "2026 – Present",
-    location: "Melbourne",
+    dates: "2026 to now",
+    context: "Built for a sports administration platform, across four products.",
+    short: "Agentic",
     years: "2026",
-    context:
-      "A design system AI coding agents build from, using the product’s real components. Built for a sports administration platform, across four products.",
-    entries: [
+    projects: [
       {
         id: "playhq-design-system",
-        brand: brands.playhq,
-        label: "Design system",
-        year: "2026",
-        title: "Design system",
-        work: work.playhq,
+        title: "A design system AI agents can build from",
+        dot: "Agentic system",
+        text: "Teams prototype their own specs with the product’s real parts, and the system flags what the AI made up.",
+        result: "9 to 70 minutes to build each of four prototypes",
+        alt: "Two dashboard cards an AI agent built from the design system",
+        href: "/work/playhq-design-system",
       },
     ],
   },
@@ -166,43 +76,50 @@ const allRoles: Role[] = [
     id: "gitlab",
     company: "GitLab",
     role: "Senior Product Designer",
-    period: "Nov 2022 – Jul 2026",
-    location: "Remote",
-    years: "2022–26",
+    dates: "Nov 2022 to Jul 2026",
     context:
       "Took GLQL from research to general availability, shipped production code, and mentored designers across the design org.",
-    entries: [
+    short: "GitLab",
+    years: "2022–26",
+    projects: [
       {
         id: "gitlab-wiki",
-        brand: brands.gitlab,
-        label: "Wiki comments",
-        year: "2025",
-        title: "Wiki contextual comments",
-        work: work.wiki,
+        title: "Wiki comments",
+        text: "Tied each discussion to the exact line it’s about.",
+        image: "wiki",
+        alt: "A wiki page with comments beside the highlighted text",
+        href: "/work/wiki-contextual-comments",
       },
       {
         id: "gitlab-pages",
-        brand: brands.gitlab,
-        label: "Pages",
-        year: "2025",
         title: "GitLab Pages",
-        work: work.pages,
+        dot: "Pages",
+        text: "Turned scattered settings into one clear status page.",
+        result: "Built in ten days",
+        image: "pages",
+        alt: "GitLab Pages showing the live site and its recent deployments",
+        href: "/work/gitlab-pages",
       },
       {
         id: "glql",
-        brand: brands.gitlab,
-        label: "GLQL",
-        year: "2024",
-        title: "GLQL",
-        work: work.glql,
+        title: "GitLab Query Language",
+        dot: "GLQL",
+        text: "Made the case for plain language, so anyone can read a query and fix it.",
+        result: "+33% adoption after general availability",
+        image: "glql",
+        alt: "A table of issues made from a GLQL query",
+        href: "/work/glql",
       },
       {
         id: "mr-summary",
-        brand: brands.gitlab,
-        label: "AI summaries",
-        year: "2023",
-        title: "Merge request summaries",
-        work: work.mrSummary,
+        title: "AI merge request summaries",
+        dot: "AI summaries",
+        text: "Moved the summary to the author, who can edit it, redo it or delete it.",
+        result: "3 shipped versions",
+        image: "mr",
+        alt: "A new merge request with an AI summary the author can redo or save",
+        href: "/work/mr-summary-ai",
+        logo: { file: "gitlab.svg", w: 78, h: 17 },
       },
     ],
   },
@@ -210,19 +127,21 @@ const allRoles: Role[] = [
     id: "hireup",
     company: "Hireup",
     role: "Principal Product Designer",
-    period: "Mar 2021 – Oct 2022",
-    location: "Sydney",
-    years: "2021–22",
+    dates: "Mar 2021 to Oct 2022",
     context:
-      "Australia’s largest disability support marketplace. Led design for the iOS and Android apps.",
-    entries: [
+      "Australia’s largest disability support marketplace. I led design for the iOS and Android apps.",
+    short: "Hireup",
+    years: "2021–22",
+    projects: [
       {
         id: "hireup-worker-status",
-        brand: brands.hireup,
-        label: "Worker status",
-        year: "2022",
         title: "Worker status",
-        work: work.hireup,
+        text: "Made it clear which support workers are open for work.",
+        result: "46% of inactive workers logged back in",
+        image: "hireup",
+        alt: "A support worker’s account with the open for work switch on",
+        href: "/work/bringing-visibility-to-workers-status",
+        logo: { file: "hireup.svg", w: 69, h: 18 },
       },
     ],
   },
@@ -230,128 +149,131 @@ const allRoles: Role[] = [
     id: "arq",
     company: "Arq Group and Outware Mobile",
     role: "Forward Deployed Product Designer (Team Lead)",
-    period: "Jul 2016 – Jun 2020",
-    location: "Sydney",
+    dates: "Jul 2016 to Jun 2020",
+    context: "Worked inside client product teams, from discovery through to launch.",
+    short: "Arq Group",
     years: "2016–20",
-    context:
-      "Embedded with client product teams to take work from discovery through to launch.",
-    entries: [
+    oldestFirst: [
+      "qantas-app",
+      "qantas-entertainment",
+      "qantas-chatbot",
+      "telstra",
+      "isentia",
+      "eta",
+      "beat-covid",
+      "yarra-trams",
+    ],
+    projects: [
+      {
+        id: "eta",
+        title: "Australian visa app",
+        dot: "Visa app",
+        text: "Replaced a long visa form with a passport scan.",
+        result: "Sydney Design Awards Gold 2021",
+        image: "eta",
+        alt: "The visa app matching a traveller’s face",
+        href: "/work/eta-app",
+        logo: { file: "home-affairs.svg", w: 42, h: 31 },
+      },
       {
         id: "yarra-trams",
-        brand: brands.yarraTrams,
-        label: "Tram displays",
-        year: "2020",
-        title: "Tram Tracker displays",
-        image: {
-          src: "/images/work/yarra-trams-display.jpg",
-          alt: "A Yarra Trams stop display showing routes and a Grand Prix shuttle notice, beside a tram in Melbourne",
-        },
-        text: "Service standards for disruption and special-event messages, so people on unfamiliar journeys know what is happening.",
+        title: "Tram stop displays",
+        dot: "Tram displays",
+        text: "Clear messages for disruptions and special events, so people on unfamiliar trips know what’s happening.",
+        image: "tram",
+        alt: "A Yarra Trams stop display beside a tram in Melbourne",
+        logo: { file: "yarra-trams.png", w: 82, h: 15 },
       },
       {
         id: "beat-covid",
-        brand: brands.beatCovid,
-        label: "Symptom tracker",
-        year: "2020",
         title: "Beat Covid-19 Now",
-        image: {
-          src: "/images/work/beat-covid-screens.jpg",
-          alt: "Beat Covid-19 Now app screens: a daily check-in and a live map",
-        },
-        text: "A daily symptom tracker that maps emerging COVID-19 hotspots for health authorities, designed with a Swinburne professor of global health.",
-      },
-      {
-        id: "eta",
-        brand: brands.homeAffairs,
-        label: "ETA app",
-        year: "2020",
-        title: "Electronic Travel Authority app",
-        work: work.eta,
+        dot: "Symptom tracker",
+        text: "A daily symptom tracker that maps new hotspots for health authorities, designed with a Swinburne professor.",
+        image: "covid",
+        alt: "Beat Covid-19 Now, with a daily check-in and a live map",
+        logo: { file: "beat-covid.png", w: 45, h: 30 },
       },
       {
         id: "isentia",
-        brand: brands.isentia,
-        label: "Media app",
-        year: "2019",
-        title: "Isentia media monitoring app",
-        image: {
-          src: "/images/work/isentia-app.jpg",
-          alt: "Two Isentia app screens: the feeds list, and a Telstra news item with its video",
-        },
-        text: "Discovery to launch on iOS and Android in four months, so client teams can act together as a story breaks.",
+        title: "Isentia news app",
+        dot: "Media app",
+        text: "Helps client teams act together as a story breaks.",
+        result: "Discovery to launch in four months",
+        image: "isentia",
+        alt: "The Isentia app, with a list of feeds and a news story",
+        logo: { file: "isentia.png", w: 69, h: 19 },
       },
       {
         id: "telstra",
-        brand: brands.telstra,
-        label: "Design system",
-        year: "2018–2019",
-        title: "Telstra design language system",
-        vignette: "telstra",
-        text: "The design system was a core pillar of Telstra’s Vision 2022: one visual language across every Telstra app and site. I ran workshops on best practices and team alignment, so distributed teams could adopt the system in their own products.",
+        title: "Telstra design system",
+        dot: "Design system",
+        text: "One visual language across every Telstra app and site. I ran the workshops that helped teams take it up.",
+        alt: "Telstra",
+        logo: { file: "telstra.svg", w: 69, h: 19 },
       },
       {
         id: "qantas-chatbot",
-        brand: brands.qantas,
-        label: "Chatbot",
-        year: "2018",
-        title: "Qantas concierge chatbot",
-        image: {
-          src: "/images/work/qantas-chatbot.png",
-          alt: "Qantas concierge chatbot conversation screens",
-          fit: "contain",
-        },
-        text: "Resolved 60% of queries on its own and cut live chat waits from 2 hours to 45 minutes.",
+        title: "Qantas chatbot",
+        dot: "Chatbot",
+        text: "Cut live chat waits from 2 hours to 45 minutes.",
+        result: "60% of questions answered on its own",
+        image: "bot",
+        alt: "A conversation with the Qantas chatbot",
       },
       {
         id: "qantas-entertainment",
-        brand: brands.qantas,
-        label: "Entertainment",
-        year: "2017",
         title: "Qantas Entertainment",
-        work: work.qantasEntertainment,
+        dot: "Entertainment",
+        text: "Made the app useful before and after the flight.",
+        result: "Ad revenue from $225k to $675k a year",
+        image: "qent",
+        alt: "The Qantas Entertainment app greeting a traveller before a flight",
+        href: "/work/qantas-entertainment-app",
       },
       {
         id: "qantas-app",
-        brand: brands.qantas,
-        label: "Flagship app",
-        year: "2016",
         title: "Qantas app",
-        work: work.qantasApp,
+        dot: "Flagship app",
+        text: "Used entertainment to bring travellers into the main app.",
+        result: "+70% downloads",
+        image: "qapp",
+        alt: "The Qantas app home screen with a trip to Brisbane",
+        href: "/work/qantas-app",
+        logo: { file: "qantas.svg", w: 78, h: 16 },
       },
     ],
-    closing: {
-      title: "Leading teams",
-      lines: [
-        {
-          icon: "idea",
-          text: "Quarterly hackathons with Qantas from 2017: 120 ideas explored, more than 20 concepts in production.",
-        },
-        {
-          icon: "people",
-          text: "Skill Share, a platform that connects designers with experienced colleagues for advice outside formal mentoring.",
-        },
-        {
-          icon: "direction",
-          text: "A career planning tool designers use to assess their skills against their peers and plan their next goals.",
-        },
-      ],
-    },
+    rows: [
+      {
+        title: "Hackathons with Qantas",
+        text: "120 ideas explored, more than 20 in production.",
+      },
+      {
+        title: "Skill Share",
+        text: "Connects designers with experienced colleagues for advice.",
+      },
+      {
+        title: "Career planning tool",
+        text: "Designers check their skills and plan their next goals.",
+      },
+    ],
   },
   {
     id: "vodafone",
     company: "Vodafone",
     role: "Senior Product Designer",
-    period: "Jun 2015 – Aug 2016",
-    location: "Sydney",
+    dates: "Jun 2015 to Aug 2016",
+    short: "Vodafone",
     years: "2015–16",
-    entries: [
+    projects: [
       {
         id: "mymix",
-        brand: brands.vodafone,
-        label: "MyMix",
-        year: "2015",
         title: "MyMix",
-        work: work.mymix,
+        text: "Prepaid customers build their own recharge.",
+        result: "72 combinations in four taps",
+        image: "mymix",
+        alt: "Vodafone’s recharge screen, with choices for expiry and data",
+        href: "/work/vodafone-mymix",
+        logo: { file: "vodafone.png", w: 76, h: 20 },
       },
     ],
   },
@@ -359,324 +281,364 @@ const allRoles: Role[] = [
     id: "b2w",
     company: "B2W Digital",
     role: "Senior Product Designer",
-    period: "Jun 2013 – May 2015",
-    location: "Rio de Janeiro",
+    dates: "Jun 2013 to May 2015",
+    context: (
+      <>
+        Latin America’s largest <span className={s.together}>e-commerce</span>{" "}
+        company.
+      </>
+    ),
+    short: "B2W",
     years: "2013–15",
-    context:
-      "Latin America’s largest e-commerce company. Rebuilt the app for iOS 7; Apple featured it and mobile revenue grew ten times the following year.",
-    entries: [
+    projects: [
       {
         id: "b2w-mobile",
-        brand: brands.b2w,
-        label: "Mobile apps",
-        year: "2013",
-        title: "Mobile apps",
-        stub: stubs.b2w,
+        title: "Americanas, Submarino and Shoptime",
+        dot: "Mobile apps",
+        text: "Rebuilt mobile shopping for three of Brazil’s largest brands. Apple featured the iOS 7 app.",
+        result: "Mobile revenue grew ten times in a year",
+        image: "b2w",
+        alt: "A hand holding an iPhone with the Americanas shopping app",
+        stub: "stub:b2w",
       },
     ],
   },
   {
     id: "brazil",
     company: "Startups in Brazil",
-    role: "First designer, co-founder, front-end engineer",
-    period: "2005 – 2013",
-    location: "Brazil",
+    role: (
+      <>
+        First designer, co-founder,{" "}
+        <span className={s.together}>front-end</span> engineer
+      </>
+    ),
+    dates: "2005 to 2013",
+    short: "Brazil",
     years: "2005–13",
-    entries: [
+    projects: [
       {
         id: "coursify",
-        brand: brands.brazil,
-        label: "Coursify.me",
-        year: "2012",
         title: "Coursify.me",
-        stub: stubs.coursify,
+        text: "A platform to create online courses and sell them.",
+        result: "50,000 students",
+        image: "coursify",
+        alt: "Coursify.me, setting up an online school",
+        stub: "stub:coursify",
       },
       {
         id: "bem-direto",
-        brand: brands.brazil,
-        label: "Bem Direto",
-        year: "2012",
         title: "Bem Direto",
-        stub: stubs.bemDireto,
+        text: "Brazil’s first real estate marketplace for agents, designed from scratch.",
+        image: "bem",
+        alt: "The Bem Direto home page",
+        stub: "stub:bem-direto",
       },
     ],
-    also: "Also Smartia (2011–2012), Brazil’s first car insurance comparison platform · Artia (2009–2011), front-end engineer on Ruby on Rails · Sitevip (2005–2009), front-end coder at an agency.",
+    rows: [
+      {
+        title: "Smartia",
+        note: "2011 to 2012",
+        text: "Brazil’s first car insurance comparison platform.",
+      },
+      {
+        title: "Artia",
+        note: "2009 to 2011",
+        text: "Front-end engineer on Ruby on Rails.",
+      },
+      {
+        title: "Sitevip",
+        note: "2005 to 2009",
+        text: "Front-end coder at an agency.",
+      },
+    ],
+  },
+  {
+    id: "side-projects",
+    company: "My own products",
+    role: "Founder and solo builder",
+    dates: "2026",
+    short: "My own",
+    years: "2026",
+    projects: [
+      {
+        id: "birthguide",
+        title: "BirthGuide",
+        text: "A birth plan that lives online and goes to the hospital on your phone.",
+        result: "Live with paying users",
+        image: "bg",
+        alt: "The BirthGuide home page",
+        href: "/work/birthguide",
+      },
+      {
+        id: "flow-prototype",
+        title: "Flow prototype",
+        dot: "Flow",
+        text: "Every screen your coding agent builds, on one canvas you can zoom.",
+        image: "flow",
+        alt: "Every screen of an app on one canvas",
+        href: "/tools/flow-prototype",
+      },
+    ],
+    rows: [
+      {
+        title: "Jacaranda",
+        text: "A design system with its rules in the linter.",
+        href: "https://github.com/fracazo/design-system",
+      },
+      {
+        title: "Birth Plans",
+        text: "A birth plan builder for anywhere in the world.",
+        href: "https://birthplans.app",
+      },
+      {
+        title: "Triage Agent",
+        text: "The model suggests and the code decides.",
+        href: "https://github.com/fracazo/triage-agent",
+      },
+      {
+        title: "Contrast Lab",
+        text: "Colour contrast checks inside Raycast.",
+        href: "https://www.raycast.com/fracazo/contrast-lab",
+      },
+      {
+        title: "Don Draper",
+        text: "A creative director’s read on your pitch.",
+        href: "https://github.com/fracazo/don-draper-skill",
+      },
+    ],
   },
 ];
 
-/* Drafts stay in the code and off the site (see docs/playhq-case-study-handoff.md). */
 const roles = allRoles.filter((role) => !role.draft);
 
-/* Shorter employer names for the brackets under the line, where a
-   one-project employer only has two columns. */
-const timelineNames: Record<string, string> = {
-  arq: "Arq Group",
-  brazil: "Brazil",
-  b2w: "B2W",
-  "side-projects": "Own work",
-};
+const writing: Row[] = [
+  {
+    title: "Titles are a trap",
+    text: "Essay",
+    href: "/writing/titles-are-a-trap",
+  },
+  {
+    title: "Effort and impact are not the same thing",
+    text: "Essay",
+    href: "/writing/effort-and-impact-are-not-the-same-thing",
+  },
+  {
+    title: "Building BirthGuide with AI",
+    text: "Essay",
+    href: "/writing/building-birthguide-with-ai",
+  },
+  {
+    title: "UX Forum: Rich Links",
+    text: "Video, GitLab, 2026",
+    href: "https://www.youtube.com/watch?v=wuM58BBGSg0",
+  },
+  {
+    title: "The future of work tracking in GitLab",
+    text: "Blog post, GitLab, 2025",
+    href: "https://about.gitlab.com/blog/embedded-views-the-future-of-work-tracking-in-gitlab/",
+  },
+];
 
-/* The years an entry shows. Case studies and stubs carry their own date
-   line ("Qantas · 2017–2018"), so read it from there: one source, so the
-   card and the order can never disagree. */
-function yearsOf(entry: Entry) {
-  const meta = entry.work?.meta ?? entry.stub?.meta;
-  return meta ? meta.split("·").pop()!.trim() : entry.year;
-}
-
-/* Newest first by the last year shown, then by the later start. Ties keep
-   their written order, which follows the month the work happened. */
-function sortKey(entry: Entry) {
-  const years = yearsOf(entry).match(/\d{4}/g)!.map(Number);
-  return [years[years.length - 1], years[0]] as const;
-}
-for (const role of roles) {
-  role.entries.sort((a, b) => {
-    const [aEnd, aStart] = sortKey(a);
-    const [bEnd, bStart] = sortKey(b);
-    return bEnd - aEnd || bStart - aStart;
-  });
-}
-
-/* Oldest first for the line. Employers bracket their own run of stops.
-   `only` limits the line to some roles (the home page's earlier years). */
-function timelineFor(only?: string[]) {
-  const chronological = [...roles]
-    .reverse()
-    .filter((role) => !only || only.includes(role.id));
-  const stops: TimelineStop[] = chronological.flatMap((role) => {
-    const onLine = [...role.entries].reverse().filter((entry) => entry.label);
-    return onLine.map((entry) => ({
-      weight: onLine.length === 1 ? 2 : 1,
-      id: entry.id,
-      brand: entry.brand,
-      label: entry.label!,
-      name: `${entry.title}, ${entry.brand.name}, ${yearsOf(entry)}`,
-    }));
-  });
-  const employers: TimelineEmployer[] = chronological.map((role) => ({
-    name: timelineNames[role.id] ?? role.company,
-    years: role.years,
-    span: role.entries.filter((entry) => entry.label).length,
-  }));
-  return { stops, employers };
-}
-const { stops, employers } = timelineFor();
-
-/** The years before Hireup, for the home page's Earlier work. */
-export const earlierTimeline = timelineFor([
-  "brazil",
-  "b2w",
-  "vodafone",
-  "arq",
-]);
-
-/* Icons for the short team lines under a role, in place of bullets. */
 /** Each case study's route mapped to its entry here, so a case study can
     link back to its own place in the history (/work#entry). */
 export const caseStudyAnchors: Record<string, string> = Object.fromEntries(
   roles.flatMap((role) =>
-    role.entries.flatMap((entry) =>
-      entry.work ? [[entry.work.href, entry.id]] : [],
-    ),
+    role.projects.flatMap(({ href, id }) => (href ? [[href, id]] : [])),
   ),
 );
 
-const closingIcons = {
-  idea: LightbulbIcon,
-  people: UsersIcon,
-  direction: CompassIcon,
-};
+const timelineOrder = ({ projects, oldestFirst }: Role) =>
+  oldestFirst
+    ? oldestFirst.map((id) => projects.find((project) => project.id === id)!)
+    : [...projects].reverse();
 
-/* Same small-caps label the home page uses over its sections. */
-const sectionLabel =
-  "m-0 mb-3 text-meta font-medium leading-none tracking-[0.06em] text-muted uppercase";
+const mark = (file: string) => vars({ "--mark": `url(/images/brands/${file})` });
 
-function EntryItem({ entry }: { entry: Entry }) {
-  if (entry.work) return <WorkRow {...entry.work} />;
-  if (entry.stub) return <WorkRowCompact {...entry.stub} />;
-  /* Same grid as WorkRow (text leading, framed 280px thumb trailing) so
-     these sit in one rhythm with the case study rows, minus the hover pill:
-     there is nowhere further to go. */
-  const thumb = entry.vignette ? (
-    <WorkVignette kind={entry.vignette} />
-  ) : entry.image ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={entry.image.src}
-      alt={entry.image.alt}
-      loading="lazy"
-      className={`h-full w-full ${
-        entry.image.fit === "contain"
-          ? "object-contain p-1 @min-[600px]:p-3"
-          : "object-cover"
-      }`}
-    />
-  ) : null;
+/* Oldest first, with my own products at the end. */
+const [own, ...jobs] = [...roles].reverse();
+const line = [...jobs, own];
 
-  /* Phones: a 136px thumb floated top right, with the date, title and
-     description wrapping around it, so the text keeps most of the column
-     and the list stays short. From 600px: the WorkRow grid, text leading and a 280px thumb
-     trailing, so these sit in one rhythm with the case study rows. The
-     thumb spans both rows there; `auto 1fr` keeps the first row to the
-     title's height and gives the thumb's extra height to the second, so
-     the description sits right under the title. */
+const employers = line.map(({ short, years, projects }) => ({
+  name: short,
+  years,
+  span: projects.length,
+}));
+
+const stops = line.flatMap((role) =>
+  timelineOrder(role).map(({ id, title, dot, logo }) => ({
+    id,
+    // A single project still needs room for its name and years.
+    weight: role.projects.length === 1 ? 2 : 1,
+    // The mark shows once per client, on the project that carries it.
+    brand: logo
+      ? { name: id, logo: { ...logo, src: `/images/brands/${logo.file}` } }
+      : { name: id, hideMark: true },
+    label: dot ?? title,
+    name: `${title}, ${role.company}, ${role.years}`,
+  })),
+);
+
+function Tile({
+  project: { id, title, text, result, image, alt, href, stub, logo },
+  alone,
+}: {
+  project: Project;
+  alone: boolean;
+}) {
+  const lead = id === "playhq-design-system";
   return (
-    /* work-row-compact: the hook WorkVignette listens on for row hover.
-       flow-root contains the phone layout's float. */
-    <div className="work-row-compact flow-root py-5 @min-[600px]:grid @min-[600px]:grid-cols-[1fr_280px] @min-[600px]:grid-rows-[auto_1fr] @min-[600px]:gap-x-8">
-      {thumb && (
-        /* Phones: floated top right, so the date, title and the start of
-           the description run beside it and the rest wraps underneath.
-           A float means nothing to a grid item, so from 600px the same
-           box simply takes the trailing column. */
-        <div className="thumb-frame float-right mb-2 ml-4 w-[136px] overflow-hidden rounded-[10px] bg-panel-2 @min-[600px]:float-none @min-[600px]:col-start-2 @min-[600px]:row-span-2 @min-[600px]:row-start-1 @min-[600px]:m-0 @min-[600px]:w-auto @min-[600px]:self-start @min-[600px]:rounded-card">
-          <div className="relative aspect-[16/10] overflow-hidden">{thumb}</div>
+    <article
+      id={id}
+      className={[
+        s.tile,
+        lead ? s.lead : alone ? s.alone : "",
+        href || stub ? "" : s.still,
+      ].join(" ")}
+    >
+      {!image && !lead && logo ? (
+        <div className={`${s.picture} ${s.brand}`} role="img" aria-label={alt}>
+          <span style={mark(logo.file)} />
+        </div>
+      ) : (
+        <div className={s.picture} data-study-picture={href}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={
+              lead
+                ? "/images/home-agentic-built.png"
+                : `/images/work/tiles/${image}.jpg`
+            }
+            alt={alt}
+            // The size holds its place, so coming back lands on the same spot.
+            width={lead ? 1107 : 784}
+            height={lead ? 444 : 524}
+            loading={lead ? "eager" : "lazy"}
+          />
         </div>
       )}
-      <div className="min-w-0 @min-[600px]:col-start-1 @min-[600px]:row-start-1">
-        <p className="m-0 mb-1 text-meta text-muted">
-          {entry.brand.name} · {yearsOf(entry)}
-        </p>
-        <h3 className="m-0 text-subhead-sm font-semibold text-text">
-          {entry.title}
+      <div>
+        <h3>
+          {href ? (
+            <PanelLink href={href} className={s.target}>
+              <TitleWithArrow>{title}</TitleWithArrow>
+            </PanelLink>
+          ) : stub ? (
+            <PanelButton panelKey={stub} className={s.target}>
+              <TitleWithArrow>{title}</TitleWithArrow>
+            </PanelButton>
+          ) : (
+            title
+          )}
         </h3>
+        <p>{text}</p>
+        {result && <p className={s.result}>{result}</p>}
       </div>
-      {entry.text && (
-        <p className="m-0 mt-2 text-body leading-[1.3] text-text-body @min-[600px]:col-start-1 @min-[600px]:row-start-2 @min-[600px]:mt-1">
-          {entry.text}
-        </p>
-      )}
-    </div>
+    </article>
   );
 }
 
-function RoleSection({ role }: { role: Role }) {
+function Rows({ rows }: { rows: Row[] }) {
   return (
-    <section
-      id={role.id}
-      aria-labelledby={`${role.id}-title`}
-      className="@container scroll-mt-6"
-    >
-      <p className="m-0 mb-1 text-meta text-muted">
-        {role.period} · {role.location}
-      </p>
-      <h2 id={`${role.id}-title`} className="h2 m-0">
-        {role.company}
-      </h2>
-      <p className="m-0 mt-1 text-body text-text-body">{role.role}</p>
-      {role.context && (
-        <p className="m-0 mt-3 max-w-[620px] text-body text-text-body">
-          {role.context}
-        </p>
-      )}
-
-      <ul role="list" className="m-0 mt-5 flex list-none flex-col gap-1 p-0">
-        {role.entries.map((entry) => (
-          /* The anchor sits on a wrapper that bleeds like the rows' hover
-             pill, so the arrival flash frames the whole entry. */
-          <li key={entry.id} id={entry.id} className="work-entry -mx-5 px-5">
-            <EntryItem entry={entry} />
+    <ul role="list" className={s.rows}>
+      {rows.map(({ title, note, text, href }) => {
+        const out = href?.startsWith("http");
+        return (
+          <li key={title}>
+            <h3>
+              {!href ? (
+                title
+              ) : out ? (
+                <a href={href} className={s.target}>
+                  {title}
+                </a>
+              ) : (
+                <PanelLink href={href} className={s.target}>
+                  {title}
+                </PanelLink>
+              )}
+              {note && <small>{note}</small>}
+            </h3>
+            <p>
+              {text}
+              {href && (
+                <Arrow
+                  to={out ? "out" : "right"}
+                  className={out ? s.out : undefined}
+                />
+              )}
+            </p>
           </li>
-        ))}
-      </ul>
-
-      {role.closing && (
-        <div className="mt-6">
-          <h3 className={sectionLabel}>{role.closing.title}</h3>
-          <ul
-            role="list"
-            className="m-0 flex max-w-[620px] list-none flex-col gap-4 p-0"
-          >
-            {role.closing.lines.map((line) => {
-              const Icon = closingIcons[line.icon];
-              return (
-                <li key={line.text} className="flex items-start gap-3.5">
-                  {/* The text's leading above the cap height is trimmed, so
-                      the tops of its capitals sit level with the tile's top
-                      edge: tile and text start on one line. */}
-                  <span className="flex size-8 flex-none items-center justify-center rounded-lg bg-panel-2 text-brand">
-                    <Icon size={16} />
-                  </span>
-                  <span className="block text-body text-text-body [text-box:trim-start_cap_alphabetic]">
-                    {line.text}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
-
-      {role.also && (
-        /* Its own anchor, so links to roles named only here (Smartia,
-           Sitevip) land on this line, not the top of the section. */
-        <p
-          id={`${role.id}-also`}
-          className="work-entry m-0 mt-4 -mx-5 max-w-[660px] px-5 py-2 text-meta text-muted"
-        >
-          {role.also}
-        </p>
-      )}
-
-      {role.id === "side-projects" && (
-        <div className="mt-8">
-          <h3 className={sectionLabel}>Also built</h3>
-          <SideProjectList items={sideProjects} />
-        </div>
-      )}
-    </section>
+        );
+      })}
+    </ul>
   );
 }
 
 /**
- * The work history: a timeline of every project across the top, then each
- * role, newest first, with its work inline. A stop on the line jumps to its
- * entry. Laid out on the home page's column and type, not as a résumé; the
- * PDF carries the full résumé.
+ * The work history: a timeline of every project, then each role with its
+ * work beside it. The role stays in view while its projects scroll. Not a
+ * résumé; the PDF carries that.
  */
-export function WorkHistory({ footer }: { footer?: ReactNode }) {
+export function WorkHistory() {
   return (
     <>
-      <header className="mx-auto w-full max-w-home pt-24 max-md:pt-10">
-        <h1 className="h1">Work history</h1>
-        {/* Same 12px under the title as the home hero: pull against .h1's
-            32px bottom margin. */}
-        <p className="-mt-5 mb-0 max-w-[620px] text-body text-text-body">
-          Taking new ideas from zero to one: Brazil&rsquo;s first real estate
-          marketplace, a Qantas app featured at Apple&rsquo;s WWDC, a government
-          visa app built during COVID, and AI features at GitLab.
+      <LandOnEntry />
+      <section className={s.intro} aria-labelledby="work-title">
+        <h1 id="work-title" data-enter="0">Work history</h1>
+        <p data-enter="1">
+          From Brazil’s first real estate marketplace to AI features at GitLab,
+          with a Qantas app featured at Apple’s WWDC and a government visa app in
+          between.
         </p>
-        <div className="mt-6 flex flex-wrap items-center gap-2.5">
-          <a
-            href={RESUME_PDF}
-            download
-            className="btn btn-primary inline-flex items-center justify-center gap-2 px-4 py-2.5 whitespace-nowrap no-underline hover:no-underline max-sm:w-full"
-          >
-            <DownloadIcon size={16} />
-            Download résumé (PDF)
+        <div className={s.actions} data-enter="2">
+          <a href={RESUME_PDF} download>
+            Download résumé
+            <Arrow to="down" />
           </a>
-          <LinkedInButton secondary />
+          <a href="https://www.linkedin.com/in/fracazo">
+            LinkedIn
+            <Arrow to="out" className={s.out} />
+          </a>
         </div>
-      </header>
+      </section>
 
-      {/* Phones leave the timeline out (it needs the width); hiding the
-          wrapper too keeps the page's section gap from doubling. */}
-      <div className="mx-auto w-full max-w-home max-md:hidden" data-work-line>
-        <WorkTimeline stops={stops} employers={employers} />
+      <div className={s.line} data-enter="3">
+        <WorkTimeline
+          stops={stops}
+          employers={employers}
+          label="Jump to a project"
+        />
       </div>
 
-      {/* Once you jump to a job point, the same line stands upright in the
-          margin and keeps your place (wide screens only). */}
-      <WorkRail stops={stops} lineSelector="[data-work-line]" />
+      {roles.map(({ id, company, role, dates, context, projects, rows }) => (
+        <section key={id} id={id} className={s.role} aria-labelledby={`${id}-title`}>
+          <div className={s.about}>
+            <p className={s.dates}>{dates}</p>
+            <h2 id={`${id}-title`}>{company}</h2>
+            <p>{role}</p>
+            {context && <p className={s.context}>{context}</p>}
+          </div>
+          <div>
+            <div className={s.grid}>
+              {projects.map((project) => (
+                <Tile
+                  key={project.id}
+                  project={project}
+                  alone={projects.length === 1}
+                />
+              ))}
+            </div>
+            {rows && <Rows rows={rows} />}
+          </div>
+        </section>
+      ))}
 
-      <div className="mx-auto flex w-full max-w-home flex-col gap-22">
-        {roles.map((role) => (
-          <RoleSection key={role.id} role={role} />
-        ))}
-      </div>
-
-      {footer}
+      <section className={s.role} aria-labelledby="writing-title">
+        <div className={s.about}>
+          <h2 id="writing-title">Writing and talks</h2>
+        </div>
+        <Rows rows={writing} />
+      </section>
     </>
   );
 }

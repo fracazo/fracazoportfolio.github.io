@@ -49,7 +49,7 @@ const LINE_Y = 118;
 const STEM = 26;
 /* How far the magnification reaches either side of the pointer: about one
    and a half stops, so the neighbours swell too, as in the Dock. */
-const FALLOFF_PX = 72;
+const FALLOFF_PX = 88;
 
 export function Mark({ brand }: { brand: Brand }) {
   if (brand.hideMark) return null;
@@ -104,34 +104,6 @@ export function WorkTimeline({
   sweep?: boolean;
   label?: string;
 }) {
-  /* Arriving from another page with a #entry (the home page's Earlier work
-     rows) lands at the top: the router does not scroll to the hash after a
-     page change, and its own scroll reset cancels a smooth one. Jump there
-     instantly once the router is done. */
-  useEffect(() => {
-    if (hrefBase) return;
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    if (!id) return;
-    const jump = () => {
-      const entry = document.getElementById(id);
-      if (!entry) return;
-      entry.scrollIntoView({ block: "start", behavior: "instant" });
-      // :target does not update on a router navigation, so flash by class.
-      entry.classList.add("is-arrived");
-    };
-    // On a fresh load something resets the scroll after the first jump, so
-    // check again shortly and repeat if it was undone.
-    const timer = window.setTimeout(jump, 50);
-    const retry = window.setTimeout(() => {
-      const entry = document.getElementById(id);
-      if (entry && Math.abs(entry.getBoundingClientRect().top) > 120) jump();
-    }, 450);
-    return () => {
-      clearTimeout(timer);
-      clearTimeout(retry);
-    };
-  }, [hrefBase]);
-
   return (
     <nav aria-label={label} className="@container">
       {/* The whole career on one line, magnified by the pointer. Below
@@ -232,7 +204,6 @@ function Track({
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sweep]);
 
   const line = (

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import s from "@/components/home/home.module.css";
+import { TopBar } from "@/components/home/top-bar";
 import { PanelShell } from "@/components/panel-shell";
 import { PlainShell } from "@/components/plain-shell";
-import { SiteFooter } from "@/components/site-footer";
 import { WorkHistory } from "@/components/work-history";
-import { BackToSite } from "@/components/back-to-site";
+import w from "@/components/work/work.module.css";
 
 const title = "Work history - Alex Fracazo";
 const description =
@@ -29,14 +30,20 @@ export const metadata: Metadata = {
 export default function Work() {
   return (
     <PanelShell>
-      <PlainShell wide back={<BackToSite home />}>
-        <WorkHistory
-          footer={
-            <div className="mx-auto w-full max-w-home">
-              <SiteFooter className="!ml-0" />
+      <PlainShell wide className={s.shell}>
+        <div className={`${s.home} ${w.work}`}>
+          <TopBar onWork />
+          <WorkHistory />
+          <footer className={s.contact}>
+            <h2>Get in touch</h2>
+            <p>Hybrid or remote, on Australian east coast time.</p>
+            <div className={s.links}>
+              <a href="mailto:fracazo@duck.com">Email</a>
+              <a href="https://www.linkedin.com/in/fracazo">LinkedIn</a>
+              <a href="https://github.com/fracazo">GitHub</a>
             </div>
-          }
-        />
+          </footer>
+        </div>
       </PlainShell>
     </PanelShell>
   );

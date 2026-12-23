@@ -56,8 +56,12 @@
   --brand: var(--accent);
   --ring: var(--accent);
   /* Subtle image edge — warm light in dark mode so it never reads as a tint */
-  --img-outline: rgba(236, 231, 223, 0.1);
+  --img-outline: rgb(255 255 255 / 0.1);
   --footage-shadow: 0 2px 10px rgb(0 0 0 / 0.35);
+  /* The edge of a raised surface, in place of a border: it is see-through, so
+     it suits any ground. Dividers and form fields keep real borders. */
+  --shadow-border: 0 0 0 1px rgb(255 255 255 / 0.1);
+  --shadow-border-hover: 0 0 0 1px rgb(255 255 255 / 0.16);
 
   /* Young Serif display face (page titles + section headings), Geist for UI */
   --font-display: var(--font-young-serif), "Young Serif", Georgia, serif;
@@ -129,8 +133,14 @@
   --panel: #f4f1ea;
   --panel-2: #efebe2;
   --text-body: #3d362f;
-  --img-outline: rgba(28, 25, 23, 0.14);
+  --img-outline: rgb(0 0 0 / 0.1);
   --footage-shadow: 0 2px 10px rgb(40 39 45 / 0.08);
+  --shadow-border:
+    0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06),
+    0 2px 4px 0 rgb(0 0 0 / 0.04);
+  --shadow-border-hover:
+    0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08),
+    0 2px 4px 0 rgb(0 0 0 / 0.06);
   /* Near-flat warm shadow for light mode */
   --shadow:
     0px 0px 0px 1px rgba(28, 25, 23, 0.05),
@@ -275,8 +285,14 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  p {
+  :is(h1, h2, h3, h4) {
+    text-wrap: balance;
+  }
+  :is(p, li, dd, blockquote) {
     text-wrap: pretty;
+  }
+  figcaption {
+    text-wrap: balance;
   }
   img {
     max-width: 100%;
@@ -509,20 +525,16 @@
 }
 
 /* ========================
-   Landing-page intro reveal (Linear-style)
-   The home hero's elements (avatar, status line, headline, subhead, buttons)
-   sharpen from a blur and fade in with only a touch of movement, arriving one
-   after another.
-   Plays on every full load of the landing page (/) — there is no scroll
-   animation and no navigation transition anywhere else. An inline <head>
-   script (see layout.tsx) adds `.intro` to <html> before first paint, then
-   removes it once the reveal has played so client-side navigation back to home
-   doesn't replay it.
+   Arriving on a page
+   Its first sections sharpen from a blur one after another, once: on a full
+   load (the script in layout.tsx puts `.intro` on <html> before first paint)
+   and on moving forward to it (enter.tsx). Going back plays nothing, and
+   nothing animates on scroll.
    ======================== */
 @keyframes reveal-in {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(8px);
     filter: blur(8px);
   }
   to {
@@ -549,57 +561,34 @@
   display: inline;
 }
 
-/* The avatar develops into focus from a heavier blur, reading as the deliberate
-   first beat before the text lines arrive. Movement is kept minimal. */
-@keyframes reveal-avatar {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-    filter: blur(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
+/* The page's first sections arrive one after another: [data-enter] says which
+   beat each lands on. A case study's parts are named here instead. Its picture
+   is left alone when it is growing into place (study-travel.tsx). */
+.intro [data-enter],
+.intro .cs-id,
+.intro:not([data-picture-grows]) .cs-hero,
+.intro :is(.cs-lead, .cs-nav, .cs-link),
+.intro .cs-story .case-study-main > :nth-child(-n + 2),
+.intro :is(.study-lock-text, .study-lock-form) {
+  animation: reveal-in 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  animation-delay: calc(var(--beat, 0) * 120ms);
 }
-
-.intro .reveal-group > * {
-  opacity: 0;
-  animation: reveal-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-  will-change: opacity, transform, filter;
+.intro :is([data-enter="1"], .cs-hero, .study-lock-form) {
+  --beat: 1;
 }
-
-/* One thing at a time: the avatar leads, then each line follows on an evenly
-   spaced beat (~0.22s) rather than everything arriving at once. */
-.intro .reveal-group > *:nth-child(1) {
-  animation-name: reveal-avatar;
-  animation-duration: 0.95s;
-  animation-delay: 0.15s;
+.intro :is([data-enter="2"], .cs-lead, .cs-nav, .cs-link) {
+  --beat: 2;
 }
-.intro .reveal-group > *:nth-child(2) { animation-delay: 0.7s; }
-.intro .reveal-group > *:nth-child(3) { animation-delay: 0.92s; }
-.intro .reveal-group > *:nth-child(4) { animation-delay: 1.14s; }
-.intro .reveal-group > *:nth-child(5) { animation-delay: 1.36s; }
-.intro .reveal-group > *:nth-child(n + 6) { animation-delay: 1.5s; }
-
-/* The Selected projects section is the final beat: it arrives as one block once
-   the hero has landed, so the top of the page settles before it appears. */
-.intro .reveal-after {
-  opacity: 0;
-  animation: reveal-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 1.7s;
-  will-change: opacity, transform, filter;
+.intro :is([data-enter="3"], .case-study-main > :first-child) {
+  --beat: 3;
 }
-
-/* Respect reduced-motion: show everything immediately, no transform/blur */
+.intro :is([data-enter="4"], .case-study-main > :nth-child(2)) {
+  --beat: 4;
+}
 @media (prefers-reduced-motion: reduce) {
-  .intro .reveal-group > *,
-  .intro .reveal-after {
-    opacity: 1 !important;
+  .intro :is([data-enter], [class*="cs-"], [class^="study-lock-"]),
+  .intro .case-study-main > * {
     animation: none !important;
-    transform: none !important;
-    filter: none !important;
   }
 }
 
@@ -1305,7 +1294,7 @@
 
   /* Work timeline, Dock-style. Each stop carries --m, its magnification
      (0 at rest, 1 under the pointer), set from JS on pointer move. At rest
-     the marks sit at half size and the labels are hidden, so the line stays
+     the marks sit at 70% and the labels are hidden, so the line stays
      calm; magnified stops grow from the line outward and show their label.
      Without JS, :hover magnifies the one stop under the pointer. */
   .timeline-stop {
@@ -1316,11 +1305,11 @@
     --m: 1;
   }
   .timeline-label {
-    transform: scale(calc(0.5 + 0.5 * var(--m)));
+    transform: scale(calc(0.7 + 0.3 * var(--m)));
     transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .timeline-stem {
-    transform: scaleY(calc(0.55 + 0.45 * var(--m)));
+    transform: scaleY(calc(0.7 + 0.3 * var(--m)));
     transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .timeline-dot {
@@ -1546,18 +1535,19 @@
     gap: 6px;
     background: var(--btn-surface);
     color: var(--text-secondary);
-    border: 1px solid var(--border);
+    border: 0;
+    box-shadow: var(--shadow-border);
     border-radius: 8px;
-    padding: 10px 18px;
+    padding: 11px 19px;
     font-family: var(--font-mono);
     font-size: var(--text-meta-size);
     font-weight: 500;
     cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease,
+    transition: box-shadow 0.2s ease, color 0.2s ease,
       background-color 0.2s ease, transform 0.1s ease;
   }
   .btn:hover {
-    border-color: var(--accent);
+    box-shadow: var(--shadow-border-hover);
     color: var(--text-primary);
     background: color-mix(in srgb, var(--accent) 12%, var(--btn-surface));
     text-decoration: none;
@@ -1577,7 +1567,7 @@
      end of the hover/press accent ramp so "open" survives the pointer leaving.
      PanelLink sets data-selected while its target is the active panel. */
   .btn[data-selected] {
-    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
     background: color-mix(in srgb, var(--accent) 20%, var(--btn-surface));
     color: var(--text-primary);
   }
@@ -2255,7 +2245,7 @@
   }
   .glql-syntax-card {
     background: var(--panel);
-    border: 1px solid var(--border);
+    box-shadow: var(--shadow-border);
     border-radius: var(--radius);
     padding: 20px;
   }
@@ -2326,6 +2316,8 @@
     border-radius: var(--radius);
     display: block;
     background: #000;
+    outline: 1px solid var(--img-outline);
+    outline-offset: -1px;
   }
   .glql-video-caption {
     margin-top: 10px;
@@ -2343,8 +2335,9 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto auto auto;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    box-shadow: var(--shadow-border);
+    /* The screenshots' 4px plus their 18px inset. */
+    border-radius: 22px;
     overflow: hidden;
     background: var(--panel);
   }
@@ -2368,6 +2361,7 @@
   .glql-ba-desc {
     color: var(--text-body);
     line-height: 1.5;
+    text-wrap: pretty;
     padding: 14px 18px;
     border-bottom: 1px solid var(--border);
   }
@@ -2383,7 +2377,7 @@
     margin: 0;
     padding: 0;
     background: transparent;
-    border-radius: calc(var(--radius) - 4px);
+    border-radius: 4px;
     display: block;
   }
   .glql-beforeafter-figure figcaption {
@@ -2450,7 +2444,7 @@
     margin: 0 auto 12px;
     padding: 3px;
     gap: 2px;
-    border: 1px solid var(--border);
+    box-shadow: var(--shadow-border);
     border-radius: 10px;
     background: var(--surface);
   }
@@ -2951,8 +2945,8 @@
   }
 }
 
-/* Panel motion. The wide sheet enters from the right edge and leaves the way
-   it came; the phone sheet rises from the bottom (see "Phone sheet"). Real
+/* Panel motion. The wide sheet enters from the right edge and leaves with
+   a short step back that way, fading; the phone sheet rises from the bottom (see "Phone sheet"). Real
    classes rather than Tailwind arbitrary values: the commas inside
    cubic-bezier() break that parser, which silently dropped the curve and left
    the motion linear. */
@@ -2965,11 +2959,9 @@
   }
 }
 @keyframes panel-sheet-out {
-  from {
-    transform: none;
-  }
   to {
-    transform: translateX(100%);
+    opacity: 0;
+    transform: translateX(10%);
   }
 }
 
@@ -3052,7 +3044,7 @@
   pointer-events: none;
 }
 .panel-sheet.panel-sheet-exit {
-  animation: panel-sheet-out 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  animation: panel-sheet-out 200ms ease-in both;
 }
 /* The scroller, not the frame, clips to the rounded corners, for the same
    reason the glass is a separate layer. The sheet's own scrollbar would draw a hard rail down the glass, so it is hidden; the
@@ -3373,8 +3365,9 @@
    are no per-mode overrides here. */
 .mymix-embed {
   position: relative;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  box-shadow: var(--shadow-border);
+  /* The controls' 8px plus the 20px inset. */
+  border-radius: 28px;
   background: var(--panel);
   padding: 20px;
   margin-block: 8px;
@@ -3388,7 +3381,7 @@
 }
 .mymix-seg {
   display: inline-flex;
-  border: 1px solid var(--border);
+  box-shadow: var(--shadow-border);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -3422,16 +3415,17 @@
 }
 .mymix-opt {
   font-size: var(--text-meta-size);
-  padding: 8px 14px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  padding: 9px 15px;
+  border: 0;
+  box-shadow: var(--shadow-border);
+  border-radius: 8px;
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+  transition: box-shadow 0.15s, background 0.15s, opacity 0.15s;
 }
 .mymix-opt[data-state="selected"] {
-  border-color: var(--brand);
+  box-shadow: 0 0 0 1px var(--brand);
   background: color-mix(in srgb, var(--brand) 16%, var(--surface));
   color: var(--text);
 }
@@ -3492,7 +3486,9 @@
   margin-top: 6px;
 }
 .mymix-price-value {
-  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
   font-size: calc(var(--text-body-size) * 1.7);
   color: var(--text);
 }
@@ -3588,7 +3584,7 @@
 
 /* Page transitions (components/page-transition.tsx). Pages are places, so
    moving between them swaps in place: the old page fades out, the new one
-   fades in with a short rise. No direction and no stacking, the same both
+   fades in while its first sections rise ([data-enter]). No direction and no stacking, the same both
    ways; sliding over the page belongs to the sheet alone. The rest of the
    document (background) swaps without a crossfade. */
 ::view-transition-old(root),
@@ -3609,7 +3605,6 @@
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3618,6 +3613,141 @@
   ::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/* A case study opening as a page (components/study-travel.tsx): the screen
+   crossfades while the project's picture grows into the study's, or shrinks
+   back into the list. */
+:root[data-travel]::view-transition {
+  background: var(--page-colour);
+}
+:root[data-travel]::view-transition-old(root) {
+  animation: page-out 160ms ease-out both;
+}
+:root[data-travel]::view-transition-new(root) {
+  animation: travel-in 280ms ease-out 100ms both;
+}
+/* Leaving is quieter than arriving: the story sinks a little and blurs away,
+   and the list is simply there. */
+:root[data-travel="back"]::view-transition-old(root) {
+  animation: travel-out 160ms ease-in both;
+}
+:root[data-travel="back"]::view-transition-new(root) {
+  animation: travel-in 220ms ease-out 80ms both;
+}
+@keyframes travel-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+}
+@keyframes travel-in {
+  from {
+    opacity: 0;
+  }
+}
+::view-transition-group(study-picture) {
+  z-index: 1;
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+::view-transition-image-pair(study-picture) {
+  overflow: clip;
+  border-radius: 20px;
+}
+/* It has to read as one picture changing size, though the list often shows a
+   close-up and the study the whole screen. So the study's picture does the
+   moving, solid all the way, and the list's lies over it only while it is
+   small: gone early on the way in, back late on the way out. Both fill the
+   frame from the top, so neither leaves a gap. */
+::view-transition-old(study-picture),
+::view-transition-new(study-picture) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  mix-blend-mode: normal;
+}
+::view-transition-old(study-picture) {
+  z-index: 1;
+  /* Some have no ground of their own (the home page's table). */
+  background: var(--page-colour);
+  animation: page-out 120ms ease-out both;
+}
+::view-transition-new(study-picture) {
+  animation: none;
+}
+:root[data-travel="back"]::view-transition-group(study-picture) {
+  animation-duration: 360ms;
+}
+:root[data-travel="back"]::view-transition-old(study-picture) {
+  animation: page-out 160ms ease-in-out 140ms both;
+}
+/* The tab bar stays put above it all. */
+::view-transition-group(tab-bar) {
+  z-index: 2;
+}
+/* Its labels may be tucked on one page and not the other: a clean swap, not
+   two sizes blended. */
+:root[data-travel]::view-transition-old(tab-bar) {
+  display: none;
+}
+:root[data-travel]::view-transition-new(tab-bar) {
+  animation: none;
+}
+/* Reduced motion: a plain fade, nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-travel]::view-transition-new(root),
+  ::view-transition-new(study-picture) {
+    animation: travel-in 200ms ease-out both !important;
+  }
+  ::view-transition-old(study-picture) {
+    display: none;
+  }
+}
+
+/* The home page's colours on case studies and the side sheet. On :root, so
+   every name built on these follows. */
+:root {
+  --page-colour: #0e0e0e;
+}
+:root.light {
+  --page-colour: #fff;
+}
+:root:has(.plain-colors) {
+  --background: var(--page-colour);
+  --surface: #181818;
+  --panel-2: #1c1c1c;
+  --text-primary: #f2f2f2;
+  --text-secondary: #9b9b9b;
+  --text-tertiary: #9b9b9b;
+  --text-body: #cfcfcf;
+  --border: #2a2a2a;
+  --border-muted: #1f1f1f;
+  --accent: #f2f2f2;
+  --on-accent: #0e0e0e;
+  --link-underline: #9b9b9b;
+  --marker: #2a2a2a;
+  --on-marker: #f2f2f2;
+  --glass-fill: rgb(32 32 32 / 0.6);
+  --glass-fill-hover: rgb(44 44 44 / 0.75);
+}
+:root.light:has(.plain-colors) {
+  --surface: #fff;
+  --panel: #f7f7f7;
+  --panel-2: #f3f3f3;
+  --text-primary: #111;
+  --text-secondary: #666;
+  --text-tertiary: #666;
+  --text-body: #333;
+  --border: #e6e6e6;
+  --border-muted: #f0f0f0;
+  --accent: #111;
+  --on-accent: #fff;
+  --marker: #ececec;
+  --on-marker: #111;
+  --glass-fill: rgb(255 255 255 / 0.7);
+  --glass-fill-hover: rgb(255 255 255 / 0.9);
 }
 
 /* ========================
@@ -3812,30 +3942,12 @@
   margin: 0;
 }
 .cs-hero > .film .film-frame {
-  border-radius: 20px;
+  --film-radius: 20px;
 }
 .cs-hero :is(img, video) {
   display: block;
   width: 100%;
   height: auto;
-}
-
-/* A hosted video as the hero (birthguide.tsx). The box holds the recording's
-   recording is 1024x642 with a 7px light border baked in on every side. The
-   frame takes the shape of the picture 10px inside that edge (1004x622) and
-   the player overshoots it by exactly those 10px a side, so it keeps its own
-   1024:642 shape (no bars) and the hero's clip cuts the border off. */
-.cs-hero > .cs-hero-video {
-  position: relative;
-  aspect-ratio: 1004 / 622;
-}
-.cs-hero > .cs-hero-video iframe {
-  position: absolute;
-  left: calc(-10 / 1004 * 100%);
-  top: calc(-10 / 622 * 100%);
-  width: calc(1024 / 1004 * 100%);
-  height: calc(642 / 622 * 100%);
-  border: 0;
 }
 
 /* A live page as a phone screen in the story (live-plan-embed.tsx). Framed
@@ -4056,10 +4168,12 @@
   color: var(--text);
   max-width: 60ch;
   margin: 0;
-  text-wrap: pretty;
+  /* Large and short: even lines, no stranded last words. */
+  text-wrap: balance;
 }
 .cs-intro p {
   margin: 0;
+  text-wrap: balance;
 }
 .cs-intro p + p {
   margin-top: 1em;
@@ -4174,7 +4288,7 @@
     border-radius: 24px;
   }
   .cs-hero > .film .film-frame {
-    border-radius: 24px;
+    --film-radius: 24px;
   }
   /* Closing credits: a hairline, the numbers, then the facts as wrapping
      groups of chips. */
@@ -4233,7 +4347,8 @@
     transform: translateY(var(--drag-y, 0px));
   }
   to {
-    transform: translateY(100%);
+    opacity: 0;
+    transform: translateY(calc(var(--drag-y, 0px) + 20%));
   }
 }
 .panel-phone-scrim {
@@ -4259,7 +4374,7 @@
   animation: panel-phone-in 420ms cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 .panel-phone-sheet.panel-phone-sheet-exit {
-  animation: panel-phone-out 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  animation: panel-phone-out 200ms ease-in both;
 }
 /* Inside the sheet the top band only has to cover the handle's strip, not a
    status bar, and it follows the rounded corners. */
@@ -4722,7 +4837,7 @@
 .pds-folder,
 .pds-ask {
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--text-secondary) 26%, transparent);
+  box-shadow: var(--shadow-border);
   border-radius: 14px;
   background: var(--surface);
 }
@@ -5318,7 +5433,9 @@
 .film-frame {
   container-type: inline-size;
   overflow: hidden;
-  border-radius: var(--radius);
+  /* Its buttons sit 8px in, so their corners are 8px tighter. */
+  --film-radius: 16px;
+  border-radius: var(--film-radius);
   background: var(--surface);
   outline: 1px solid var(--img-outline);
   outline-offset: -1px;
@@ -5359,7 +5476,7 @@
   height: 36px;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: calc(var(--film-radius) - 8px);
   background: transparent;
   color: var(--text-primary);
   font: 500 var(--text-meta-size) / 1 var(--font-mono);

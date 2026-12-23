@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function MrSummaryAi() {
   return (
-    <CaseStudyShell wide>
+    <CaseStudyShell wide study="/work/mr-summary-ai">
       <MrSummaryAiContent />
     </CaseStudyShell>
   );

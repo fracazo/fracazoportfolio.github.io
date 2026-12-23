@@ -1,4 +1,5 @@
 import { CaseStudyLayout } from "@/components/case-study-layout";
+import { OpeningVideo } from "@/components/opening-video";
 import { CopyCommand } from "@/components/copy-command";
 
 /**
@@ -35,17 +36,13 @@ export function FlowPrototypeContent() {
         label: "github.com/fracazo/flow-prototype",
       }}
       hero={
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
+        <OpeningVideo
+          src="/videos/flow-demo.mp4"
           poster="/images/flow-demo-poster.jpg"
-          aria-label="Flow prototype at work: the map of every flow, one screen opened, the Live view stepping through screens, then the canvas zoomed out to every screen and path"
-        >
-          <source src="/videos/flow-demo.mp4" type="video/mp4" />
-        </video>
+          width={1920}
+          height={1080}
+          label="Flow prototype at work: the map of every flow, one screen opened, the Live view stepping through screens, then the canvas zoomed out to every screen and path"
+        />
       }
     >
       <section className="section case-study-content">

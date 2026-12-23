@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import { START_AFTER } from "@/components/opening-video";
 import { FilmPlayer, type FilmChapter } from "@/components/film-player";
 import { SceneCursor, type CursorKey } from "@/components/scene-cursor";
 
@@ -856,6 +857,7 @@ export function PlayhqFilm() {
       duration={PHF_DURATION}
       chapters={CHAPTERS}
       poster={3400}
+      hold={START_AFTER}
       label="Film: how a PlayHQ prototype is made"
       description="Film. Someone starts a chat with Claude and calls the prototype skill, asking for a row of summary cards on the admin home page. The screen is built piece by piece from PlayHQ's own parts: the side navigation, the tabs, four cards and the assistant panel. The camera moves in on the prototype's control bar, which every prototype shares. Switching from a busy week to a quiet week changes the numbers on the cards. Closing the bar leaves a screen that looks like the product, because it is the product's own page."
       render={(t) => <Frame t={t} />}

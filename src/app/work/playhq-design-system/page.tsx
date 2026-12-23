@@ -39,9 +39,9 @@ export const metadata: Metadata =
 export default function PlayhqDesignSystem() {
   if (HIDDEN) notFound();
   return (
-    <CaseStudyShell wide>
+    <CaseStudyShell wide study="/work/playhq-design-system">
       {/* Password protected (content/locked-studies.ts): the study loads
-          from the panel registry once unlocked, so its text stays out of
+          from study-lock.tsx once unlocked, so its text stays out of
           this page's HTML. */}
       <StudyLock route="/work/playhq-design-system" />
     </CaseStudyShell>

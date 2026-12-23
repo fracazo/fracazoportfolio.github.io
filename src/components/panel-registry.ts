@@ -4,8 +4,8 @@ import dynamic from "next/dynamic";
  * Everything that can open in the side panel, keyed by the route it mirrors.
  *
  * Each entry is a lazy import, so a click pulls only the content it needs
- * rather than shipping every case study in the home page bundle. Content
- * components render the body alone: no shell, no breadcrumb, no footer, since
+ * rather than shipping it all in the home page bundle. Case studies are not
+ * here: they open as pages (`studyPages`, below). Content components render the body alone: no shell, no breadcrumb, no footer, since
  * the panel supplies its own chrome.
  */
 export const panelRegistry: Record<
@@ -58,98 +58,33 @@ export const panelRegistry: Record<
       ),
     ),
   },
-  "/work/vodafone-mymix": {
-    title: "MyMix",
-    load: dynamic(() =>
-      import("@/components/case-studies/vodafone-mymix").then(
-        (m) => m.VodafoneMymixContent,
-      ),
-    ),
+};
+
+/**
+ * Case studies. They open as a page, the project's picture growing into place
+ * (study-travel.tsx), instead of in the sheet. `poster` is the picture that
+ * opens the study, loaded ahead of the click; a study without one opens on
+ * something drawn or hosted elsewhere.
+ */
+export const studyPages: Record<string, { poster?: string }> = {
+  "/work/playhq-design-system": {},
+  "/work/glql": { poster: "/images/glql-duo-result.png" },
+  "/work/mr-summary-ai": { poster: "/images/mr-summary-author-poster.jpg" },
+  "/work/gitlab-pages": { poster: "/images/gitlab-pages-hero.webp" },
+  "/work/wiki-contextual-comments": { poster: "/images/wiki-comments-sidebar.png" },
+  "/work/bringing-visibility-to-workers-status": {
+    poster: "/images/hireup-status-badge.webp",
   },
-  "/work/glql": {
-    title: "GLQL (GitLab Query Language): Embedded Views for Work Tracking",
-    load: dynamic(() =>
-      import("@/components/case-studies/glql").then((m) => m.GlqlContent),
-    ),
-  },
-  "/work/wiki-contextual-comments": {
-    title: "Wiki Contextual Comments",
-    load: dynamic(() =>
-      import("@/components/case-studies/wiki-contextual-comments").then(
-        (m) => m.WikiContextualCommentsContent,
-      ),
-    ),
-  },
-  "/work/gitlab-pages": {
-    title: "Making Site Status Visible in GitLab Pages",
-    load: dynamic(() =>
-      import("@/components/case-studies/gitlab-pages").then(
-        (m) => m.GitlabPagesContent,
-      ),
-    ),
-  },
-  "/work/playhq-design-system": {
-    title: "Agentic design system",
-    load: dynamic(() =>
-      import("@/components/case-studies/playhq-design-system").then(
-        (m) => m.PlayhqDesignSystemContent,
-      ),
-    ),
-  },
-  "/work/birthguide": {
-    title: "BirthGuide",
-    load: dynamic(() =>
-      import("@/components/case-studies/birthguide").then(
-        (m) => m.BirthguideContent,
-      ),
-    ),
-  },
-  "/work/mr-summary-ai": {
-    title: "Summarize Merge Requests with AI",
-    load: dynamic(() =>
-      import("@/components/case-studies/mr-summary-ai").then(
-        (m) => m.MrSummaryAiContent,
-      ),
-    ),
-  },
-  "/work/eta-app": {
-    title: "Replacing a visa form with a passport scan",
-    load: dynamic(() =>
-      import("@/components/case-studies/eta-app").then((m) => m.EtaAppContent),
-    ),
+  "/work/eta-app": { poster: "/images/62dc274f132cbe543717e126_work1-p-2000.jpg" },
+  "/work/qantas-entertainment-app": {
+    poster: "/images/62dbf18c99bfd636c45d7ceb_Experience-2.webp",
   },
   "/work/qantas-app": {
-    title: "Increasing App Adoption Through Entertainment",
-    load: dynamic(() =>
-      import("@/components/case-studies/qantas-app").then(
-        (m) => m.QantasAppContent,
-      ),
-    ),
+    poster: "/images/62db651e9b61420fa9ab20ce_formfactor.webp",
   },
-  "/work/qantas-entertainment-app": {
-    title: "A Unified In-flight Entertainment Experience",
-    load: dynamic(() =>
-      import("@/components/case-studies/qantas-entertainment-app").then(
-        (m) => m.QantasEntertainmentAppContent,
-      ),
-    ),
-  },
-  "/tools/flow-prototype": {
-    title: "Flow prototype",
-    load: dynamic(() =>
-      import("@/components/tools/flow-prototype").then(
-        (m) => m.FlowPrototypeContent,
-      ),
-    ),
-  },
-  "/work/bringing-visibility-to-workers-status": {
-    title: "Worker Status Visibility",
-    load: dynamic(() =>
-      import("@/components/case-studies/bringing-visibility-to-workers-status").then(
-        (m) => m.BringingVisibilityToWorkersStatusContent,
-      ),
-    ),
-  },
+  "/work/vodafone-mymix": { poster: "/images/vodafone/mymix-hero-phone.webp" },
+  "/work/birthguide": { poster: "/images/home-birthguide.jpg" },
+  "/tools/flow-prototype": { poster: "/images/flow-demo-poster.jpg" },
 };
 
 export function isPanelTarget(href: string) {

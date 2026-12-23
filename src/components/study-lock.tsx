@@ -1,21 +1,38 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import {
   useEffect,
   useId,
   useRef,
   useState,
   useSyncExternalStore,
+  type ComponentType,
   type FormEvent,
-  type ReactNode,
 } from "react";
 import {
   studyPasswordHash,
   studyPasswordSalt,
 } from "@/content/locked-studies";
-import { panelRegistry } from "./panel-registry";
 import { PixelFace, type Mood } from "./pixel-face";
 import { TextLink } from "./text-link";
+
+/** Holds the page's height. The page change waits for it to go. */
+const Pending = () => <div className="study-lock-pending" data-study-loading />;
+
+/** The locked studies themselves, loaded only once unlocked. */
+const locked: Record<string, { title: string; Content: ComponentType }> = {
+  "/work/playhq-design-system": {
+    title: "Agentic design system",
+    Content: dynamic(
+      () =>
+        import("@/components/case-studies/playhq-design-system").then(
+          (m) => m.PlayhqDesignSystemContent,
+        ),
+      { loading: Pending },
+    ),
+  },
+};
 
 /* ---- Unlock state, shared by every lock on the page and across tabs ---- */
 
@@ -64,30 +81,18 @@ async function hash(password: string): Promise<string | null> {
 /**
  * Password gate for a case study (see content/locked-studies.ts).
  *
- * On a full page, pass only `route`: the study loads from the panel registry
- * after the password is right, so its text is never in the page's HTML. In
- * the side sheet, the sheet passes its already-lazy content as `children`.
+ * The study loads only after the password is right, so its text is never in
+ * the page's HTML.
  *
  * Nothing renders until the browser has said whether this visitor already
  * unlocked, so a returning reader never sees the lock flash before the study.
  */
-export function StudyLock({
-  route,
-  children,
-}: {
-  route: string;
-  children?: ReactNode;
-}) {
+export function StudyLock({ route }: { route: string }) {
   const unlocked = useSyncExternalStore(subscribe, readUnlocked, () => null);
-  const entry = panelRegistry[route];
+  const { title, Content } = locked[route];
 
-  if (unlocked === null) return <div className="study-lock-pending" />;
-  if (unlocked) {
-    if (children) return <>{children}</>;
-    const Content = entry?.load;
-    return Content ? <Content /> : null;
-  }
-  return <LockForm title={entry?.title ?? "Case study"} />;
+  if (unlocked === null) return <Pending />;
+  return unlocked ? <Content /> : <LockForm title={title} />;
 }
 
 /** How long the frown lasts before the face goes back to waiting. */

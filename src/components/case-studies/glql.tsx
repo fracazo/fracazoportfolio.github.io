@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { CaseStudyLayout } from "@/components/case-study-layout";
 import { ExternalLinkIcon } from "@/components/icons";
+import { OpeningVideo } from "@/components/opening-video";
 import { TanukiMark } from "@/components/scene-marks";
 
 /**
@@ -38,9 +39,13 @@ export function GlqlContent({
       ]}
       link={{ href: "https://docs.gitlab.com/user/glql/", label: "docs.gitlab.com/user/glql" }}
       hero={
-        <video autoPlay muted loop playsInline preload="metadata" poster="/images/glql-duo-result.png" aria-label="Duo embed: a plain-language prompt becomes a live embedded view">
-          <source src="/images/glql-duo-embed.mp4" type="video/mp4" />
-        </video>
+        <OpeningVideo
+          src="/images/glql-duo-embed.mp4"
+          poster="/images/glql-duo-result.png"
+          width={1948}
+          height={1584}
+          label="Duo embed: a plain-language prompt becomes a live embedded view"
+        />
       }
     >
       <section className="section case-study-content">
@@ -166,7 +171,7 @@ export function GlqlContent({
                 </div>
                 <div className="glql-ba-col">
                   <div className="glql-ba-label">After</div>
-                  <div className="glql-ba-desc">Shows &quot;0&quot; for empty results</div>
+                  <div className="glql-ba-desc">Shows “0” for empty results</div>
                   <div className="glql-ba-shot">
                     <img src="/images/shipping-into-code-after.png" alt="The same empty GLQL embedded view now showing a 0 count badge next to the title" />
                   </div>

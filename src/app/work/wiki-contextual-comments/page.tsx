@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function WikiContextualComments() {
   return (
-    <CaseStudyShell wide>
+    <CaseStudyShell wide study="/work/wiki-contextual-comments">
       <WikiContextualCommentsContent />
     </CaseStudyShell>
   );

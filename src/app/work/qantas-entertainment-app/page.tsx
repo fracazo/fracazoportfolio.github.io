@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function QantasEntertainmentApp() {
   return (
-    <CaseStudyShell wide>
+    <CaseStudyShell wide study="/work/qantas-entertainment-app">
       <QantasEntertainmentAppContent />
     </CaseStudyShell>
   );

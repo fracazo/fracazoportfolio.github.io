@@ -1,5 +1,5 @@
 /**
- * Case studies that ask for a password before they show.
+ * The password for case studies that ask for one (listed in study-lock.tsx).
  *
  * This is a polite gate, not encryption: the site is static files on GitHub
  * Pages, so the check runs in the visitor's browser. It keeps a locked study
@@ -11,9 +11,6 @@
  * browser until the password changes.
  */
 
-/** Routes of the locked studies, as keyed in panel-registry.ts. */
-export const lockedStudies: string[] = ["/work/playhq-design-system"];
-
 /**
  * SHA-256 of the password, so the password itself never sits in the code.
  * To change it, run:  node tools/hash-study-password.mjs "new password"
@@ -24,7 +21,3 @@ export const studyPasswordHash =
 
 /** Salt mixed into the hash, so a lookup table of common passwords is no use. */
 export const studyPasswordSalt = "fracazo-study:";
-
-export function isLockedStudy(route: string | null | undefined): boolean {
-  return !!route && lockedStudies.includes(route);
-}

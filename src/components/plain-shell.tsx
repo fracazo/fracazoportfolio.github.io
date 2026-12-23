@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
+import { Enter } from "./enter";
 import { PageTransition } from "./page-transition";
 import { PhoneTabBar } from "./phone-tab-bar";
 import { ThemeToggle } from "./theme-toggle";
@@ -17,6 +18,8 @@ export function PlainShell({
   wide = false,
   back,
   themeToggle = false,
+  className = "",
+  still = false,
 }: {
   children: ReactNode;
   /** The page's floating way back (BackToSite), on wide screens. Every
@@ -27,11 +30,17 @@ export function PlainShell({
   /* Drops the 1200px cap so a child can bleed to the pane edge. Only for
      pages whose sections each carry their own max width (the landing page). */
   wide?: boolean;
+  /** Lets a page set its own colours (the landing page does). */
+  className?: string;
+  /** Leaves the page change to study-travel.tsx. */
+  still?: boolean;
 }) {
+  const Transition = still ? Fragment : PageTransition;
   return (
     <>
-      <PageTransition>
-        <div className="relative min-h-dvh">
+      <Enter />
+      <Transition>
+        <div className={`relative min-h-dvh ${className}`}>
           {themeToggle && (
             <div className="fixed top-4 end-4 z-50">
               <ThemeToggle side="bottom" className="glass glass-interactive" />
@@ -52,7 +61,7 @@ export function PlainShell({
             {children}
           </main>
         </div>
-      </PageTransition>
+      </Transition>
       {/* Outside the page transition: the tab bar stays put while the page
         beneath it changes. */}
       <PhoneTabBar />

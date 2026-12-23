@@ -1,0 +1,379 @@
+/* The work page. Colours, top bar and footer come from the home page's
+   styles (home.module.css). */
+
+/* ---- Intro ---- */
+.intro {
+  padding: 96px 0 0;
+}
+.work .intro h1 {
+  font-size: 84px;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.work .intro p {
+  max-width: 760px;
+  margin-top: 32px;
+  color: var(--soft);
+  font-size: 22px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.actions {
+  display: flex;
+  gap: 32px;
+  margin-top: 28px;
+}
+.work .actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+.actions svg {
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---- Timeline ----
+   work-timeline.tsx, in this page's colours: the names it reads, answered
+   here. Its geometry and the magnification are in globals.css. */
+.line {
+  --accent: var(--ink);
+  --border: var(--line);
+  --border-muted: color-mix(in srgb, var(--line) 45%, transparent);
+  --text-body: var(--ink);
+  --bg: var(--page-colour);
+  margin: 72px 0 160px;
+  line-height: 1.4;
+}
+
+/* ---- A role and its projects ---- */
+.role {
+  display: grid;
+  grid-template-columns: 320px 816px;
+  align-items: start;
+  justify-content: space-between;
+  margin-bottom: 160px;
+  scroll-margin-top: 48px;
+}
+.about {
+  position: sticky;
+  top: 48px;
+}
+.dates {
+  color: var(--soft);
+  font-size: 16px;
+}
+.work .about h2 {
+  margin: 8px 0 6px;
+  font-size: 32px;
+  line-height: 1.15;
+}
+.work .about h2:first-child {
+  margin-top: 0;
+}
+.work .context {
+  max-width: 300px;
+  margin-top: 16px;
+  color: var(--soft);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px 32px;
+}
+.tile {
+  position: relative;
+  scroll-margin-top: 48px;
+}
+.work .tile h3 {
+  margin-top: 20px;
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.work .tile p {
+  margin-top: 4px;
+  padding-right: 16px;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.work .tile .result {
+  margin-top: 8px;
+  color: var(--ink);
+}
+.picture {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 392 / 262;
+  border-radius: 12px;
+}
+.picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+:global(:root.light) .picture::after {
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+}
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* No screen to show yet: the client's logo, on the tiles' own pale ground. */
+.brand {
+  display: grid;
+  place-items: center;
+  background: #eaf2f3;
+}
+.brand span {
+  width: 150px;
+  height: 41px;
+  background: #111;
+  mask: var(--mark) center / contain no-repeat;
+}
+.lead {
+  grid-column: 1 / -1;
+}
+.lead .picture {
+  aspect-ratio: auto;
+  padding: 24px;
+  /* The product's own page grey, in both modes: it is a screenshot. */
+  background: #dfe3e8;
+}
+.lead .picture img {
+  height: auto;
+}
+.lead p {
+  max-width: 560px;
+}
+.alone {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+.work .alone h3 {
+  margin-top: 0;
+}
+
+/* The whole tile or row is the target. */
+.target {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.target::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.work .target:focus-visible {
+  outline: 0;
+}
+.target:focus-visible::after {
+  border-radius: 12px;
+  outline: 2px solid var(--ink);
+  outline-offset: 8px;
+}
+
+/* Reached from the timeline: a ring marks the project, then fades. */
+.tile:target .picture,
+.tile[data-arrived] .picture {
+  outline: 2px solid transparent;
+  outline-offset: 4px;
+  animation: arrived 2.4s ease-out;
+}
+@keyframes arrived {
+  0%,
+  50% {
+    outline-color: var(--ink);
+  }
+}
+
+/* ---- Smaller things, one per line ---- */
+.rows {
+  border-bottom: 1px solid var(--line);
+}
+.grid + .rows {
+  margin-top: 64px;
+}
+.rows li {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.work .rows h3 {
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.rows small {
+  margin-left: 10px;
+  color: var(--soft);
+  font-size: 16px;
+  font-weight: 400;
+}
+.rows p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.rows svg {
+  flex: none;
+  transition: color 0.15s, transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rows .target:focus-visible::after {
+  border-radius: 4px;
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .tile:hover .target svg {
+    color: var(--ink);
+    transform: translateX(4px);
+  }
+  .rows li:hover svg {
+    color: var(--ink);
+    transform: translateX(4px);
+  }
+  .rows li:hover .out,
+  .actions a:hover .out {
+    transform: translate(2px, -2px);
+  }
+  .actions a:hover svg:not(.out) {
+    transform: translateY(2px);
+  }
+}
+.work :is(.target, .actions a):active {
+  opacity: 0.6;
+}
+
+@media (max-width: 1300px) {
+  .role {
+    grid-template-columns: minmax(200px, 280px) minmax(0, 816px);
+    gap: 48px;
+  }
+  .work .intro h1 {
+    font-size: clamp(46px, 6.2vw, 84px);
+  }
+}
+@media (max-width: 900px) {
+  .intro {
+    padding: 48px 0 0;
+  }
+  .work .intro h1 {
+    font-size: 46px;
+  }
+  .work .intro p {
+    margin-top: 20px;
+    font-size: 19px;
+    text-wrap: pretty;
+  }
+  .actions {
+    gap: 28px;
+    margin-top: 20px;
+  }
+  .line {
+    display: none;
+  }
+  .role {
+    display: block;
+    margin-bottom: 112px;
+  }
+  .line + .role {
+    margin-top: 88px;
+  }
+  .about {
+    position: static;
+    margin-bottom: 32px;
+  }
+  .work .about h2 {
+    font-size: 28px;
+  }
+  .work .context {
+    max-width: none;
+  }
+  .grid {
+    gap: 48px 24px;
+  }
+  .work .tile h3 {
+    margin-top: 16px;
+    font-size: 20px;
+  }
+  .work .alone h3 {
+    margin-top: 0;
+  }
+  .grid + .rows {
+    margin-top: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+  .alone {
+    gap: 20px;
+  }
+  .work .tile p {
+    padding: 0;
+  }
+  .picture {
+    border-radius: 8px;
+  }
+  /* The lead shot shows one readable card instead of shrinking whole. */
+  .lead .picture {
+    height: 200px;
+    padding: 12px;
+  }
+  .lead .picture img {
+    width: 190%;
+    max-width: none;
+  }
+  /* Nothing to open: a small picture beside the text keeps the page short. */
+  .still {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .still .picture {
+    aspect-ratio: 4 / 3;
+    margin-top: 4px;
+  }
+  .work .still h3 {
+    margin-top: 0;
+    font-size: 18px;
+  }
+  .brand span {
+    width: 72px;
+    height: 20px;
+  }
+  .rows li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 18px 0;
+  }
+}
+
+/* The home styles stop all animation; keep the ring, without the fade. */
+@media (prefers-reduced-motion: reduce) {
+  .tile:target .picture,
+  .tile[data-arrived] .picture {
+    outline-color: var(--ink);
+  }
+}

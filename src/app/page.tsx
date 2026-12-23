@@ -1,401 +1,330 @@
 import Link from "next/link";
-import { Avatar } from "@/components/avatar";
-import { BrandStrip } from "@/components/brand-strip";
-import { PlainShell } from "@/components/plain-shell";
+import type { ReactNode } from "react";
+import { AgenticDemo } from "@/components/home/agentic-demo";
+import { Arrow } from "@/components/home/arrow";
+import { CopyAction } from "@/components/home/copy-action";
+import { TitleWithArrow } from "@/components/home/title-with-arrow";
+import { HomeFace } from "@/components/home/face";
+import { GlqlDemo } from "@/components/home/glql-demo";
+import s from "@/components/home/home.module.css";
+import { TopBar } from "@/components/home/top-bar";
+import { PanelLink } from "@/components/panel-link";
 import { PanelShell } from "@/components/panel-shell";
-import { FeaturedWork, type FeaturedItem } from "@/components/featured-work";
-import { WorkRow } from "@/components/work-row";
-import { RowList } from "@/components/row-list";
-import { LinkRowList } from "@/components/link-row-list";
-import { SiteFooter } from "@/components/site-footer";
-import { TextLink } from "@/components/text-link";
-import { ExternalLinkIcon } from "@/components/icons";
-import { work } from "@/content/work";
-import { WorkTimeline } from "@/components/work-timeline";
-import { earlierTimeline } from "@/components/work-history";
-import { Greeting } from "@/components/greeting";
+import { vars } from "@/components/pixel-face";
+import { PlainShell } from "@/components/plain-shell";
 
-/* The home page drops the years from each card's meta line ("Qantas · 2016"
-   becomes "Qantas"); /work keeps them. */
-function withoutYears<T extends { meta: string }>(entry: T): T {
-  return { ...entry, meta: entry.meta.split(" · ")[0] };
+/* Drawn in one colour through a mask, sized by eye so they weigh the same. */
+const clients = [
+  { name: "GitLab", file: "gitlab.svg", width: 112, height: 24 },
+  { name: "Qantas", file: "qantas.svg", width: 125, height: 25 },
+  { name: "Australian Government", file: "home-affairs.svg", width: 70, height: 53 },
+  { name: "Telstra", file: "telstra.svg", width: 98, height: 26 },
+  { name: "Vodafone", file: "vodafone.png", width: 117, height: 29 },
+  { name: "Hireup", file: "hireup.svg", width: 100, height: 26 },
+];
+
+/* What people I work with say, by role only: no names, no company. */
+const strengths = [
+  {
+    title: "I explain my work clearly",
+    quote:
+      "Super clear communication, really easy to brainstorm and iterate with and his eye for detail is top notch.",
+    by: "Design lead, current project",
+  },
+  {
+    title: "I ask the right questions early",
+    quote: "They’re all the right questions. […] I’m glad somebody’s asking them.",
+    by: "Technical writer, current project",
+  },
+  {
+    title: "I look past the single task",
+    quote:
+      "You’re thinking about it not just as this individual task, but how it connects to everything.",
+    by: "Design lead, current project",
+  },
+  {
+    title: "I set the rules for using AI",
+    quote:
+      "The thought leadership around the skills, along with the governance required for this type of technology, is amazing.",
+    by: "Colleague, agentic design system",
+  },
+];
+
+const moreWork = [
+  {
+    href: "/work/bringing-visibility-to-workers-status",
+    title: "Hireup",
+    text: "Made it clear which support workers are open for work.",
+    result: "46% of inactive workers logged back in",
+  },
+  {
+    href: "/work/gitlab-pages",
+    title: "GitLab Pages",
+    text: "Turned scattered settings into one clear status page.",
+    result: "Built in ten days",
+  },
+  {
+    href: "/work/eta-app",
+    title: "Australian visa app",
+    text: "Replaced a long visa form with a passport scan.",
+    result: "Sydney Design Awards Gold 2021",
+  },
+  {
+    href: "/work/qantas-entertainment-app",
+    title: "Qantas Entertainment",
+    text: "Made the app useful before and after the flight.",
+    result: "Ad revenue from $225k to $675k a year",
+  },
+];
+
+const tools: { title: string; text: string; command?: string; url?: string }[] = [
+  {
+    title: "Jacaranda",
+    text: "A design system with its rules in the linter, so people and AI agents build to the same bar.",
+    command: "pnpm add @fracazo/design-system",
+  },
+  {
+    title: "Flow prototype",
+    text: "Every screen of a prototype on one canvas you can zoom.",
+    command: "npx skills add fracazo/flow-prototype",
+  },
+  {
+    title: "Triage Agent",
+    text: "A support agent where the model suggests and the code decides.",
+    url: "github.com/fracazo/triage-agent",
+  },
+  {
+    title: "Contrast Lab",
+    text: "Colour contrast checks inside Raycast.",
+    url: "raycast.com/fracazo/contrast-lab",
+  },
+];
+
+/** One story: the claim and its proof on the left, the product on the right. */
+function Project({
+  client,
+  title,
+  text,
+  facts,
+  href,
+  note,
+  children,
+}: {
+  client: string;
+  title: string;
+  text: string;
+  facts: [fact: string, detail: string][];
+  href: string;
+  /** A last quiet line under the facts. */
+  note?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className={s.project} aria-label={title}>
+      <div>
+        <p className={s.client}>{client}</p>
+        <h2>
+          <PanelLink href={href} className={s.target}>
+            <TitleWithArrow>{title}</TitleWithArrow>
+          </PanelLink>
+        </h2>
+        <p className={s.quiet}>{text}</p>
+        <div className={s.facts}>
+          {facts.map(([fact, detail]) => (
+            <p key={fact}>
+              <b>{fact}</b> {detail}
+            </p>
+          ))}
+          {note && <p>{note}</p>}
+        </div>
+      </div>
+      {children}
+    </section>
+  );
 }
-
-/* The hero's lead work, in stage order: three case studies. The
-   meta line names the client, so the stage reads as shipped work. Each
-   needs a standalone vignette for the narrow layouts and, ideally, a hero
-   scene (hero-scenes.tsx) for the stage. */
-const featuredWork: FeaturedItem[] = [work.playhq, work.glql, work.hireup].map(
-  withoutYears,
-);
-
-/* The Australian case studies outside Featured, newest first. Everything
-   else, GitLab included, is listed on /work. */
-const caseStudies = [work.eta, work.qantasEntertainment, work.qantasApp].map(
-  withoutYears,
-);
-
-/* Talks and posts published elsewhere; they sit under Writing with the essays. */
-const talks = [
-  {
-    title: "UX Forum: Rich Links",
-    meta: "GitLab · 2026",
-    links: [
-      { href: "https://www.youtube.com/watch?v=wuM58BBGSg0", label: "Video" },
-    ],
-  },
-  {
-    title: "Embedded views: The future of work tracking in GitLab",
-    meta: "GitLab · 2025",
-    links: [
-      {
-        href: "https://about.gitlab.com/blog/embedded-views-the-future-of-work-tracking-in-gitlab/",
-        label: "Blog post",
-      },
-    ],
-  },
-];
-
-const writing = [
-  {
-    href: "/writing/titles-are-a-trap",
-    name: "Titles are a trap",
-    meta: "Essay",
-  },
-  {
-    href: "/writing/effort-and-impact-are-not-the-same-thing",
-    name: "Effort and impact are not the same thing",
-    meta: "Essay",
-  },
-  {
-    href: "/writing/building-birthguide-with-ai",
-    name: "Building BirthGuide with AI",
-    meta: "Essay",
-  },
-];
 
 export default function Home() {
   return (
     <PanelShell>
-      <PlainShell wide themeToggle>
-        {/* Hero */}
-        <section
-          aria-labelledby="hero-title"
-          className="mx-auto w-full max-w-home"
-        >
-          <div className="grid grid-cols-1 items-start gap-6 text-left">
-            <div className="reveal-group">
-              <Avatar />
-              <h1 id="hero-title" className="h1">
-                I take products from idea to working software
+      <PlainShell wide className={s.shell}>
+        <div className={s.home}>
+          <TopBar />
+
+          <section className={s.hero} aria-labelledby="hero-title">
+            <div>
+              <h1 id="hero-title" data-enter="0">
+                <span>I take products </span>
+                <span>from idea to </span>
+                <span>working software</span>
               </h1>
-              {/* Pull against .h1's 32px bottom margin so the greeting reads as
-                part of the headline. One step up from body, in the primary
-                colour, so it stays with the H1 rather than the paragraph. */}
-              <p className="-mt-5 text-subhead text-text-primary">
-                <Greeting />
-                {/* One unit: on a phone it moves under the greeting whole
-                    rather than splitting the name across lines. */}
-                <span className="inline-block">
-                  I&rsquo;m Alex Fracazo, a product designer.
-                </span>
+              <p data-enter="1">
+                I’m Alex Fracazo, a product designer. I work with product teams
+                to design and build the AI tools they need. My latest one lets a
+                product and engineering team turn a spec into a working
+                prototype.
               </p>
-              {/* The explanation of the claim above, at reading size. Its links
-                replace the old About me / Work history / Get in touch buttons.
-                Work history is a full page (it is the index of all the work). */}
-              <div className="mt-5 flex flex-col gap-4 text-body text-text-body">
-                <p>
-                  I sweat the details on every feature and iterate fast on
-                  feedback. I&rsquo;ve designed onboarding flows, navigation and
-                  new features across whole products, and shipped a few of them
-                  on my own.
-                </p>
-                <p>
-                  Read my <TextLink href="/work">work history</TextLink> or{" "}
-                  <TextLink href="https://www.linkedin.com/in/fracazo">
-                    connect on LinkedIn
-                  </TextLink>
-                  .
-                </p>
-              </div>
             </div>
-          </div>
-        </section>
+            <HomeFace />
+          </section>
 
-        {/* Client marks, edge to edge of the page (or of the index pane when a
-          panel is open), outside the 1040px column. -mx-6 cancels main's
-          gutter; the strip's own px-6 keeps the marks off the edge. Hairlines
-          in the faintest border token mark the bleed as deliberate without
-          boxing the marks in. -my-6 tightens main's 64px section gap to 40px
-          outside the rules; py-6 is the air inside them. No side padding: the
-          strip pads its static row itself and lets the rolling one run to the
-          edges. */}
-        <BrandStrip className="reveal-after -mx-6 -my-6 border-y border-border-muted py-6" />
-
-        {/* Featured: the lead case studies get a list-and-stage hero. */}
-        <section
-          aria-labelledby="featured-title"
-          className="reveal-after @container mx-auto w-full max-w-home"
-        >
-          <h2
-            id="featured-title"
-            className="m-0 mb-4 text-meta font-medium leading-none tracking-[0.06em] text-muted uppercase"
-          >
-            Featured
-          </h2>
-          <FeaturedWork items={featuredWork} />
-        </section>
-
-        <div className="reveal-after mx-auto grid w-full max-w-home gap-22">
-          <section
-            id="Work"
-            aria-labelledby="case-studies-title"
-            /* Containment context for the work cards, so they size off this
-             column rather than the window (it halves when the panel opens). */
-            className="@container w-full"
-          >
-            <h2
-              id="case-studies-title"
-              className="m-0 mb-4 text-meta font-medium leading-none tracking-[0.06em] text-muted uppercase"
-            >
-              Case studies
-            </h2>
-            <ul role="list" className="m-0 flex list-none flex-col gap-1 p-0">
-              {caseStudies.map((entry) => (
-                <li key={entry.href}>
-                  <WorkRow {...entry} />
-                </li>
+          <section className={s.clients} aria-label="Clients" data-enter="3">
+            <p>I’ve designed for</p>
+            <ul role="list">
+              {clients.map(({ name, file, width, height }) => (
+                <li
+                  key={name}
+                  role="img"
+                  aria-label={name}
+                  style={{ width, height, ...vars({ "--mark": `url(/images/brands/${file})` }) }}
+                />
               ))}
             </ul>
           </section>
 
-          {/* The years before Hireup as a preview of the work history's
-            timeline: one wave sweeps along it as it comes into view, then
-            the pointer (or thumb) drives it, and each stop opens the work
-            history at that entry. */}
-          <section aria-labelledby="earlier-work-title" className="w-full">
-            <h2
-              id="earlier-work-title"
-              className="m-0 mb-2 text-meta font-medium leading-none tracking-[0.06em] text-muted uppercase"
-            >
-              Earlier work
-            </h2>
-            <WorkTimeline
-              stops={earlierTimeline.stops}
-              employers={earlierTimeline.employers}
-              hrefBase="/work"
-              sweep
-              label="Earlier work timeline"
+          <Project
+            client="Agentic design system"
+            title="A design system AI agents can build from"
+            text="Teams can prototype their own specs with the product’s real parts. When the AI makes something up, the system flags it, and a designer decides what happens next."
+            facts={[
+              ["4 products", "including the mobile apps"],
+              ["9 to 70 minutes", "to build each of four prototypes"],
+            ]}
+            href="/work/playhq-design-system"
+            note="Password protected"
+          >
+            <AgenticDemo />
+          </Project>
+
+          <Project
+            client="GitLab"
+            title="A query language anyone can read"
+            text="SQL was the natural pick. I made the case for plain language, so anyone can read a query and fix it, even one written by AI."
+            facts={[
+              ["+33% adoption", "after general availability"],
+              ["My fixes in production", "merged in the engineers’ own codebase"],
+            ]}
+            href="/work/glql"
+          >
+            <div data-study-picture="/work/glql">
+              <GlqlDemo />
+            </div>
+          </Project>
+
+          <Project
+            client="GitLab"
+            title="Putting people back in control of AI summaries"
+            text="People didn’t trust the AI summary, even when it was right. I moved it from the reviewer to the author, who can edit it, redo it or delete it."
+            facts={[["3 shipped versions", "and we switched off what didn’t work"]]}
+            href="/work/mr-summary-ai"
+          >
+            <div className={s.crop} data-study-picture="/work/mr-summary-ai">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/home-ai-summary.jpg"
+                alt="The new merge request form. An AI summary sits in the description, with buttons to delete, regenerate or save it."
+                width={1294}
+                height={530}
+                loading="lazy"
+              />
+            </div>
+          </Project>
+
+          <Project
+            client="BirthGuide"
+            title="A digital birth plan, live with paying users"
+            text="Made for a labour ward at 2am, with the partner holding the phone. I designed it and wrote the specs, and an AI agent wrote the code."
+            facts={[["10 days", "to ship the first version, on Next.js, Supabase and Stripe"]]}
+            href="/work/birthguide"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className={s.shot}
+              data-study-picture="/work/birthguide"
+              src="/images/home-birthguide.jpg"
+              alt="The BirthGuide home page, which starts a birth plan from a due date"
+              width={1183}
+              height={1311}
+              loading="lazy"
             />
-            <p className="text mt-6 max-w-[620px] text-body text-text-body max-md:hidden">
-              Before Hireup and GitLab, I designed for Qantas, Telstra, Vodafone
-              and the Australian Government. Before that, the first versions of
-              startups in Brazil. It&rsquo;s all in my{" "}
-              <TextLink href="/work">work history</TextLink>.
-            </p>
-            {/* Phones have no timeline (it needs the width), so the section
-                says what is behind it and offers one clear way there. */}
-            <div className="md:hidden">
-              <p className="text mt-2 text-body text-text-body">
-                I&rsquo;ve designed for airlines, telcos, government, public
-                transport, health and e&#8209;commerce, in Australia and Brazil.
+          </Project>
+
+          <section className={s.section} aria-labelledby="strengths-title">
+            <h2 id="strengths-title">What it’s like to work with me</h2>
+            {strengths.map(({ title, quote, by }) => (
+              <div key={title} className={`${s.item} ${s.strength}`}>
+                <h3>{title}</h3>
+                <blockquote>“{quote}”</blockquote>
+                <p>{by}</p>
+              </div>
+            ))}
+          </section>
+
+          <section className={`${s.section} ${s.quote}`} aria-label="Recommendation">
+            <blockquote>
+              “On GitLab Query Language (GLQL) he thought through how every
+              decision impacts customers and built for long-term scale, not just
+              the immediate need.”
+            </blockquote>
+            <div className={s.person}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/testimonial-matthew-macfarlane.jpg"
+                alt=""
+                width={44}
+                height={44}
+                loading="lazy"
+              />
+              <p>
+                Matthew Macfarlane
+                <span>Senior Product Manager at GitLab</span>
               </p>
-              <Link
-                href="/work"
-                className="btn mt-5 inline-flex w-full items-center justify-center px-4 py-2.5 no-underline hover:no-underline"
-              >
-                See my work history
-              </Link>
             </div>
           </section>
-        </div>
 
-        {/* Working with Alex */}
-        <section
-          aria-labelledby="testimonials-title"
-          className="mx-auto w-full max-w-home pt-12 pb-12"
-        >
-          <h2
-            id="testimonials-title"
-            className="h3 mb-6 font-medium text-muted"
-          >
-            Working with me
-          </h2>
-          <div className="flex flex-col gap-10">
-            <blockquote className="m-0 border-s-2 border-border ps-4">
-              <p className="m-0 mb-2 text-body text-text-body">
-                &ldquo;He led the design for a new feature, GLQL, showcasing a
-                deft approach to greenfield design. As the only designer working
-                directly in his feature area, Alex was a consistent advocate for
-                UX, collaborating with product and engineering but pushing back
-                when needed to ensure quality outcomes.&rdquo;
-              </p>
-              <footer className="m-0 flex items-center gap-2.5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/testimonial-nick-leonard.jpg"
-                  alt=""
-                  width={36}
-                  height={36}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-9 w-9 flex-none rounded-full object-cover"
-                />
-                <cite className="text-meta not-italic">
-                  <span className="block font-medium text-text">
-                    Nick Leonard
-                  </span>
-                  <span className="block text-muted opacity-70">
-                    Product Designer at GitLab
-                  </span>
-                </cite>
-              </footer>
-            </blockquote>
-            <blockquote className="m-0 border-s-2 border-border ps-4">
-              <p className="m-0 mb-2 text-body text-text-body">
-                &ldquo;Alex consistently demonstrated strong design leadership
-                and strategic thinking. He translated complex technical
-                constraints into clear, user-centred direction that directly
-                shaped product decisions.&rdquo;
-              </p>
-              <footer className="m-0 flex items-center gap-2.5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/testimonial-caitlin-steele.jpg"
-                  alt=""
-                  width={36}
-                  height={36}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-9 w-9 flex-none rounded-full object-cover"
-                />
-                <cite className="text-meta not-italic">
-                  <span className="block font-medium text-text">
-                    Caitlin Steele
-                  </span>
-                  <span className="block text-muted opacity-70">
-                    Design Manager at GitLab
-                  </span>
-                </cite>
-              </footer>
-            </blockquote>
-            <blockquote className="m-0 border-s-2 border-border ps-4">
-              <p className="m-0 mb-2 text-body text-text-body">
-                &ldquo;Alex is the best designer I&rsquo;ve worked with. On
-                GitLab Query Language (GLQL) he thought through how every
-                decision impacts customers and built for long-term scale, not
-                just the immediate need.&rdquo;
-              </p>
-              <footer className="m-0 flex items-center gap-2.5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/testimonial-matthew-macfarlane.jpg"
-                  alt=""
-                  width={36}
-                  height={36}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-9 w-9 flex-none rounded-full object-cover"
-                />
-                <cite className="text-meta not-italic">
-                  <span className="block font-medium text-text">
-                    Matthew Macfarlane
-                  </span>
-                  <span className="block text-muted opacity-70">
-                    Senior Product Manager at GitLab
-                  </span>
-                </cite>
-              </footer>
-            </blockquote>
-            <blockquote className="m-0 border-s-2 border-border ps-4">
-              <p className="m-0 mb-2 text-body text-text-body">
-                &ldquo;Alex is at his best on hard, open-ended problems. He
-                grounds his decisions in research and took on technical work
-                like the visual builder and tokenized filtering for our query
-                language, GLQL.&rdquo;
-              </p>
-              <footer className="m-0 flex items-center gap-2.5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/testimonial-armin-pasalic.jpg"
-                  alt=""
-                  width={36}
-                  height={36}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-9 w-9 flex-none rounded-full object-cover"
-                />
-                <cite className="text-meta not-italic">
-                  <span className="block font-medium text-text">
-                    Armin Pašalić
-                  </span>
-                  <span className="block text-muted opacity-70">
-                    Engineering Manager at GitLab
-                  </span>
-                </cite>
-              </footer>
-            </blockquote>
-            <blockquote className="m-0 border-s-2 border-border ps-4">
-              <p className="m-0 mb-2 text-body text-text-body">
-                &ldquo;What excellent luck to have encountered such a mentor.
-                He&rsquo;s got sharp analytical skills and a broad body of
-                knowledge in the UX domain. With his help both in my learning
-                and job-search coaching, I ended up receiving multiple job
-                offers.&rdquo;
-              </p>
-              <footer className="m-0 flex items-center gap-2.5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/testimonial-cherie-k.jpg"
-                  alt=""
-                  width={36}
-                  height={36}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-9 w-9 flex-none rounded-full object-cover"
-                />
-                <cite className="text-meta not-italic">
-                  <span className="block font-medium text-text">Cherie K.</span>
-                  <span className="block text-muted opacity-70">
-                    Product Designer
-                  </span>
-                </cite>
-              </footer>
-            </blockquote>
-          </div>
-          <p className="text mt-2">
-            <a
-              href="https://www.linkedin.com/in/fracazo/details/recommendations/"
-              target="_blank"
-              rel="noopener"
-              className="-my-3 inline-flex items-center gap-1.5 py-3 text-meta text-muted hover:text-brand active:text-brand"
-            >
-              Read full recommendations on LinkedIn
-              <ExternalLinkIcon size={13} className="opacity-70" />
-            </a>
-          </p>
-        </section>
+          <section className={s.section} aria-labelledby="more-title">
+            <h2 id="more-title">More work</h2>
+            {moreWork.map(({ href, title, text, result }) => (
+              <div key={href} className={`${s.item} ${s.work}`}>
+                <h3>
+                  <PanelLink href={href} className={s.target}>
+                    <TitleWithArrow>{title}</TitleWithArrow>
+                  </PanelLink>
+                </h3>
+                <p>{text}</p>
+                <p className={s.result}>{result}</p>
+              </div>
+            ))}
+          </section>
 
-        {/* Writing */}
-        <section
-          aria-labelledby="writing-title"
-          className="mx-auto w-full max-w-home"
-        >
-          <div className="grid gap-4">
-            <h2 id="writing-title" className="h2">
-              Writing and talks
-            </h2>
-            <div>
-              <RowList items={writing} />
-              <LinkRowList items={talks} />
+          <section className={s.section} aria-labelledby="tools-title">
+            <h2 id="tools-title">Tools I’ve published</h2>
+            {tools.map(({ title, text, command, url }) => (
+              <div key={title} className={s.item}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                {command && <CopyAction command={command} />}
+                {url && (
+                  <a className={s.action} href={`https://${url}`}>
+                    <span>{url}</span>
+                    <Arrow to="out" className={s.out} />
+                  </a>
+                )}
+              </div>
+            ))}
+          </section>
+
+          <footer className={s.contact}>
+            <h2>Get in touch</h2>
+            <p>Hybrid or remote, on Australian east coast time.</p>
+            <div className={s.links}>
+              <a href="mailto:fracazo@duck.com">Email</a>
+              <a href="https://www.linkedin.com/in/fracazo">LinkedIn</a>
+              <a className={s.phoneLink} href="https://github.com/fracazo">
+                GitHub
+              </a>
+              <Link href="/work">Work history</Link>
             </div>
-          </div>
-        </section>
-
-        {/* SiteFooter centres its own 700px column; here it sits on the home
-          column's left edge instead. */}
-        <div className="mx-auto w-full max-w-home">
-          <SiteFooter className="!ml-0" />
+          </footer>
         </div>
       </PlainShell>
     </PanelShell>

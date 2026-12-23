@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function FlowPrototype() {
   return (
-    <CaseStudyShell wide>
+    <CaseStudyShell wide study="/tools/flow-prototype">
       <FlowPrototypeContent />
     </CaseStudyShell>
   );
