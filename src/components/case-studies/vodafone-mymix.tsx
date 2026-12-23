@@ -19,8 +19,10 @@ export function VodafoneMymixContent({
   return (
     <CaseStudyLayout
       icon={<VodafoneAppIcon />}
-      title="Vodafone MyMix"
-      subtitle="Letting prepaid customers design their own recharge"
+      client="Vodafone MyMix"
+      title="The sponsor wanted sliders. We tested them against buttons."
+      contribution="I sketched the first concepts and coded a button prototype with the real price list behind it, so the team could test it against the sponsor’s sliders."
+      result="MyMix launched with the buttons and stayed on sale for more than two years. Vodafone named it in its annual results."
       meta={[
         { label: "Role", value: "Senior UX Designer" },
         { label: "Project type", value: "Zero to one" },
@@ -31,11 +33,11 @@ export function VodafoneMymixContent({
         { value: "2+ yrs", label: "in market" },
       ]}
       chapters={[
-        { id: "mm-challenge", label: "The challenge" },
-        { id: "mm-two-ways", label: "Two ways to build a plan" },
-        { id: "mm-testing", label: "Testing the hypotheses" },
+        { id: "mm-challenge", label: "72 combinations, one screen" },
+        { id: "mm-two-ways", label: "The sponsor wanted sliders" },
+        { id: "mm-testing", label: "People kept asking for 1GB" },
         { id: "mm-shipped", label: "What shipped" },
-        { id: "mm-launch", label: "Launch and outcome" },
+        { id: "mm-learned", label: "A control is a promise" },
       ]}
       hero={
         <div className="cs-hero-phone">
@@ -50,7 +52,7 @@ export function VodafoneMymixContent({
         <p className="cs-intro">Prepaid customers build their own recharge from a menu of data, voice and international inclusions. Four taps, one price.</p>
 
         <div className="case-study-section">
-          <h2 id="mm-challenge">The Challenge</h2>
+            <h2 id="mm-challenge">72 combinations, one phone screen</h2>
           <p>
             Prepaid recharges were fixed combinations. If you wanted more data
             you also paid for voice minutes you never used, and the plan names
@@ -93,19 +95,9 @@ export function VodafoneMymixContent({
         </div>
 
         <div className="case-study-section">
-          <h2 id="mm-two-ways">Two Ways to Build a Plan</h2>
-          <p>
-            Sliders had a champion before they had a prototype. The
-            project&rsquo;s sponsor was a senior executive who sat a floor
-            above the team and joined us for showcases; he had seen
-            build-your-own plans sold with sliders by an overseas operator and
-            was certain customers would find sliding easy. My read was the
-            opposite: our offer was a set of fixed combinations, and a slider
-            promises a kind of control the pricing could never give. A
-            showcase is a bad place to settle conviction against conviction,
-            so each hypothesis became a working prototype we could put in
-            front of customers.
-          </p>
+            <h2 id="mm-two-ways">The sponsor wanted sliders</h2>
+            <p>The project’s sponsor had seen build-your-own plans sold with sliders overseas, and was sure customers would find sliding easy. I disagreed. A slider says you can pick any amount, and we had 72 fixed combinations.</p>
+            <p>So we made a working prototype of each idea and put both in front of customers.</p>
 
           <h3>Hypothesis one: sliders</h3>
           <p>
@@ -120,11 +112,7 @@ export function VodafoneMymixContent({
           />
 
           <h3>Hypothesis two: buttons</h3>
-          <p>
-            A grid of buttons, one row per inclusion. Less spectacular in a
-            demo, but honest about what the offer really was: a set of fixed
-            options, not a continuous range.
-          </p>
+            <p>A grid of buttons, one row per inclusion. It was less spectacular in a demo, but it showed what the offer really was: a set of fixed options.</p>
           <p>
             For the test to mean anything the prototype had to enforce the real
             pricing rules, so I coded it in AngularJS with the actual price
@@ -150,7 +138,7 @@ export function VodafoneMymixContent({
         </div>
 
         <div className="case-study-section">
-          <h2 id="mm-testing">Testing the Hypotheses</h2>
+            <h2 id="mm-testing">People kept asking for 1GB</h2>
           <p>
             We ran two rounds of moderated sessions: three prepay customers
             aged 18 to 27 recharging with a voucher and with a credit card,
@@ -185,28 +173,12 @@ export function VodafoneMymixContent({
           />
           <blockquote>This view instantly tells me what I can and cannot choose</blockquote>
           <blockquote>There is no point showing me options that I cannot have</blockquote>
-          <p>
-            The lesson wasn&rsquo;t that sliders are bad. It&rsquo;s that a
-            control is a promise about the data behind it. The slider pattern
-            carries a convention of control, of tuning a value to exactly
-            where you want it, and Pick &amp; Mix had 72 fixed combinations to
-            sell. Buttons made the constraint legible instead of apologising
-            for it.
-          </p>
+            <p>A control makes a promise about what’s behind it. A slider promises every value in between.</p>
 
-          <h3>Bringing the users to the sponsor</h3>
-          <p>
-            The findings were obvious in the room and invisible outside it.
-            The sponsor wasn&rsquo;t part of the sessions, and another
-            showcase slide from the team he&rsquo;d been pushing back on
-            wasn&rsquo;t going to move him. So we made the evidence do the
-            travelling: every session was recorded, and we cut the moments
-            where participants fought the sliders into short clips he could
-            hear for himself. Customers saying it did what us saying it never
-            could. The sliders were retired without another debate.
-          </p>
+          <h3>How do you change a sponsor’s mind?</h3>
+            <p>The sponsor wasn’t in the sessions. We recorded each one and cut short clips of people struggling with the sliders, so the sponsor could hear it from customers. The sliders were dropped without another debate.</p>
 
-          <h3>Testing also changed the launch conversation</h3>
+          <h3>The voucher problem no button could fix</h3>
           <p>
             The voucher scenario surfaced a harder problem than the controls.
             A fixed-value voucher fights a build-your-own product: a $30
@@ -227,7 +199,7 @@ export function VodafoneMymixContent({
         </div>
 
         <div className="case-study-section">
-          <h2 id="mm-shipped">What Shipped</h2>
+            <h2 id="mm-shipped">What shipped</h2>
           <p>
             The shipped builder is the button hypothesis with the testing
             recommendations applied. The price panel starts at $0, shows an
@@ -282,7 +254,7 @@ export function VodafoneMymixContent({
         </div>
 
         <div className="case-study-section">
-          <h2 id="mm-launch">Launch and outcome</h2>
+          <h3>Launch</h3>
           <figure className="mb-8">
             <img
               src="/images/vodafone/mymix-campaign.webp"
@@ -328,19 +300,11 @@ export function VodafoneMymixContent({
             alt="Vodafone staff training course explaining the four inclusions and what every recharge includes"
           />
 
-          <h3>What I took from it</h3>
-          <p>
-            This project settled a habit I still have: when two ideas both
-            have believers, build both and let users break one. The slider
-            prototype cost us days and saved us a launch, and the coded
-            prototype made the test honest, because it argued with the real
-            pricing rules instead of a happy path. It also taught me how
-            evidence moves people that opinion can&rsquo;t: thirty seconds of
-            a customer fighting a slider ended a debate that showcases
-            couldn&rsquo;t. And I stopped treating controls as styling
-            decisions. The control is the promise; pick the one your data can
-            keep.
-          </p>
+        </div>
+
+        <div className="case-study-section">
+            <h2 id="mm-learned">A control is a promise</h2>
+            <p>I stopped choosing controls by how they look in a demo. The sliders demoed well. They also promised something our prices couldn’t give.</p>
         </div>
         </div>
       </section>

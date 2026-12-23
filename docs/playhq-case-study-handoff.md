@@ -38,8 +38,8 @@ Input came from the session where Alex prepared a five minute talk for Netwealth
 - The purple button turned up while Alex set up the PMs' machines in the last week, the day before the handover meeting, not after handover.
 - Never say engineers ship a prototype instead of rebuilding it. Prototype branches are blocked from merging by design.
 - Numbers on the page and their counting rules:
-  - 9 to 70 minutes: build time of each of the four handover prototypes (final check-in deck, Dec 2026).
-  - $1 to $4 US per prototype by job size; measured runs $1.22 and $3.12 (final check-in deck).
+  - 38% fewer AI tokens: guide in the code (DESIGN.md v2) against the instructions the AI had to load (skill v1.1). Rule: all tokens (input, output, cache reads and writes, from `modelUsage` in the last result) of the 6 valid runs a side, 2 e-scoring jobs x 3, same prompts and model, 1 to 2 Nov 2026. 46.5M against 28.6M, 38.5% less; by job 41% and 37%. It is not "against no design system": there one job was level and the other swung on a single run.
+  - Removed on 24 Dec 2026 at Alex's request: 9 to 70 minutes, and every dollar figure.
   - 0 differences across 216 style values rebuilt from the code (round-trip test, 29 Oct 2026).
   - 4 of 4 checks on the e-scoring brief, 8 of 8 in the admin portal.
   - 591 uses of retired parts across the three web products (scan, 27 Oct 2026).

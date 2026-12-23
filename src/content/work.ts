@@ -47,7 +47,7 @@ export const work = {
     title: "GLQL: Embedded Views for Work Tracking",
     tagline:
       "Making a query language work for people who had only ever used filters, through research that changed the team’s direction.",
-    outcome: "+33% adoption post-GA",
+    outcome: "+33% adoption in the first weeks after launch",
     vignette: "glql",
   },
   wiki: {
@@ -55,7 +55,7 @@ export const work = {
     meta: "GitLab · 2025",
     title: "GitLab Wiki: Contextual Comments",
     tagline:
-      "Tying a discussion to the exact line it refers to, closing a competitive gap against Confluence and Notion.",
+      "Tying a discussion to the exact words it refers to, closing a competitive gap against Confluence and Notion.",
     vignette: "wiki",
   },
   pages: {
@@ -118,7 +118,7 @@ export const work = {
     title: "Increasing App Adoption Through Entertainment",
     tagline:
       "Using entertainment features to pull travellers into the main Qantas app.",
-    outcome: "+70% downloads",
+    outcome: "Yearly download growth up from 58% to 70%",
     image: {
       src: "/images/62dc1d83920df32baae28d6b_work2-p-1080.png",
       alt: "Qantas Airways App",
@@ -149,7 +149,7 @@ export const work = {
     title: "BirthGuide",
     tagline:
       "Birth plans had to be printed. I made one that lives online and goes to the hospital on your phone.",
-    outcome: "Live with paying users · Sole builder",
+    outcome: "Live with paying users",
     vignette: "birthguide",
   },
   flow: {

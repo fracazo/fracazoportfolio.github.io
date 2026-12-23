@@ -26,8 +26,12 @@ export type CaseStudyChapter = { id: string; label: string };
  */
 export function CaseStudyLayout({
   icon,
+  client,
   title,
   subtitle,
+  contribution,
+  result,
+  resultNote,
   meta,
   stats,
   statsNote,
@@ -39,12 +43,21 @@ export function CaseStudyLayout({
   /** Square company mark, set in a tile. Optional: a tool can let its name
    *  (e.g. a slash command) stand for it instead. */
   icon?: ReactNode;
-  /** Product name; the page's h1. */
+  /** Who or what the work was for, above the title. */
+  client?: string;
+  /** The page's h1: what was done, as a claim. A tool can use its name. */
   title: ReactNode;
-  subtitle: string;
+  /** A quieter second line, for a title that is only a name. */
+  subtitle?: string;
+  /** What Alex did, and what came of it: the ten second version, shown
+   *  before the picture so a reader who leaves early still has both. */
+  contribution?: string;
+  result?: string;
+  /** A line under the result, e.g. that figures are changed to protect the client. */
+  resultNote?: string;
   meta: CaseStudyMeta[];
   stats?: CaseStudyStat[];
-  /** A line under the numbers, e.g. that the client had them adjusted. */
+  /** A line under the numbers, e.g. that they are changed to protect the client. */
   statsNote?: string;
   /** The story's chapters, in order; each id is a section in `children`. */
   chapters: CaseStudyChapter[];
@@ -109,13 +122,14 @@ export function CaseStudyLayout({
         <div className="cs-rail">
           <div className="cs-id">
             {icon && <span className="cs-icon">{icon}</span>}
+            {client && <p className="cs-client">{client}</p>}
             <h1 className="cs-title">{title}</h1>
-            <p className="cs-subtitle">{subtitle}</p>
+            {subtitle && <p className="cs-subtitle">{subtitle}</p>}
           </div>
 
           <div className="cs-lead">
             {facts}
-            {numbers}
+            {!result && numbers}
           </div>
 
           <nav className="cs-nav" aria-label="Chapters">
@@ -142,6 +156,19 @@ export function CaseStudyLayout({
         </div>
 
         <div className="cs-body">
+          {contribution && result && (
+            <dl className="cs-summary">
+              <div>
+                <dt>My contribution</dt>
+                <dd>{contribution}</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>{result}</dd>
+                {resultNote && <dd className="cs-summary-note">{resultNote}</dd>}
+              </div>
+            </dl>
+          )}
           <div className="cs-hero">{hero}</div>
           <div className="cs-story">{children}</div>
           <footer className="cs-credits">

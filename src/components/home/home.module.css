@@ -340,7 +340,7 @@
   width: 100%;
 }
 
-/* What the AI built, then what it made up */
+/* The idea, the build, then the result */
 .views {
   display: flex;
   gap: 24px;
@@ -357,24 +357,67 @@
   border-color: var(--ink);
   color: var(--ink);
 }
+/* The request, then a camera on PlayHQ's admin home page
+   (components/playhq-screen.tsx), which is drawn at its own size and scaled.
+   The page keeps the product's colours in both modes. */
 .screen {
-  display: grid;
+  position: relative;
   overflow: hidden;
-  padding: 24px;
+  aspect-ratio: 816 / 470;
   border-radius: 12px;
-  outline: 1px solid var(--img-outline);
-  outline-offset: -1px;
-  /* The product's own page grey, in both modes: it is a screenshot. */
-  background: #dfe3e8;
+  background: var(--panel-2);
 }
-.screen img {
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--img-outline);
+}
+.ask {
+  top: 50%;
+  left: 50%;
+}
+.page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1660px;
+  height: 960px;
+  transform-origin: 0 0;
+  background: #e6e7ee;
+  color: #12122a;
+  font-family: var(--font-sans);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.page b {
+  font-weight: 700;
+}
+/* The logo, at its size in the product. */
+.page img {
+  display: block;
+  flex: none;
+  width: 139px;
+  max-width: none;
+  height: 62px;
+}
+.page :global(.phf-tabs) {
+  flex: none;
+}
+
+/* What is happening, under the screen. Every note keeps its place, so the page
+   never moves as they change. */
+.notes {
+  display: grid;
+  margin-top: 12px;
+}
+.home .notes > * {
   grid-area: 1 / 1;
-  width: 100%;
-  visibility: hidden;
+  margin: 0;
 }
-/* A straight cut: the boxes move the cards a little, so a fade would ghost. */
-.screen [data-shown] {
-  visibility: visible;
+.notes > :not([data-shown]) {
+  visibility: hidden;
 }
 
 /* GLQL query and table, framed like the pictures. Less room above and below
@@ -784,12 +827,8 @@
     display: none;
   }
   .screen {
-    padding: 16px 0 16px 16px;
+    aspect-ratio: 1;
     border-radius: 8px;
-  }
-  .screen img {
-    width: 190%;
-    max-width: none;
   }
   .crop {
     position: relative;

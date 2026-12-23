@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { CaseStudyShell } from "@/components/case-study-shell";
 import { EtaAppContent } from "@/components/case-studies/eta-app";
 
-const title =
-  "Replacing a visa form with a passport scan - Alex Fracazo";
+const title = "We replaced a visa form with a passport scan - Alex Fracazo";
 const description =
-  "An app that reads the passport chip, so travellers to Australia stop typing their details into a long form.";
+  "Travellers made mistakes typing passport details. We let the phone read the chip. Gold at the Sydney Design Awards.";
 
 export const metadata: Metadata = {
   title,

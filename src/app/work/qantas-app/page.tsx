@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { CaseStudyShell } from "@/components/case-study-shell";
 import { QantasAppContent } from "@/components/case-studies/qantas-app";
 
-const title =
-  "Qantas Airways app: putting entertainment on the flight card - Alex Fracazo";
+const title = "I told travellers about the entertainment app before they boarded - Alex Fracazo";
 const description =
-  "Travellers didn’t know the Qantas Entertainment app existed until they boarded. An aircraft-aware notice on the flight card got 27k download taps in its first day.";
+  "A notice on the Qantas flight card that knows your aircraft. 27k people tapped Download in the first 24 hours.";
 
 export const metadata: Metadata = {
   title,

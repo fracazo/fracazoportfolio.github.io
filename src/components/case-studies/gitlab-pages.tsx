@@ -19,19 +19,21 @@ export function GitlabPagesContent({
   return (
     <CaseStudyLayout
       icon={<TanukiMark size={36} />}
-      title="GitLab Pages"
-      subtitle="Shipping a redesign without a team"
+      client="GitLab Pages"
+      title="I shipped a redesign without a team"
+      contribution="I found the problem, wrote the diagnosis and designed the fix. When the Pages team couldn’t build it, I got another team to take it on."
+      result="Shipped in one monthly release. The deployment limit is visible for the first time, with a warning before a pipeline fails."
       meta={[
         { label: "Role", value: "Product Designer" },
         { label: "Project type", value: "Redesign" },
         { label: "Platform", value: ["GitLab SaaS", "Self-managed"] },
       ]}
       chapters={[
-        { id: "gp-problem", label: "Four blocks, one question" },
-        { id: "gp-engineering", label: "Working with engineering" },
-        { id: "gp-design", label: "The design" },
-        { id: "gp-shipping", label: "Shipping without a team" },
-        { id: "gp-revenue", label: "A new revenue point" },
+        { id: "gp-problem", label: "Three lookups for one answer" },
+        { id: "gp-engineering", label: "The argument I chose to lose" },
+        { id: "gp-design", label: "The answer comes first" },
+        { id: "gp-shipping", label: "Who builds it?" },
+        { id: "gp-revenue", label: "Showing the limit" },
       ]}
       link={{ href: "https://docs.gitlab.com/user/project/pages/", label: "docs.gitlab.com/user/project/pages" }}
       hero={
@@ -43,10 +45,12 @@ export function GitlabPagesContent({
 
         {breadcrumb}
 
-          <p className="cs-intro">GitLab Pages spread your site&rsquo;s status across four blocks and two pages, and DNS and SSL problems stayed hidden until something broke. I found the problem, designed the fix, and with no team assigned to Pages, got it built and shipped in a single release.</p>
+          <div className="cs-intro">
+            <p>You publish a site on GitLab Pages and want to know one thing: is it live? The answer was spread across four blocks and two pages. If your domain had a problem, you found out when your visitors did.</p>
+          </div>
 
           <div className="case-study-section">
-            <h2 id="gp-problem">Four blocks, one question</h2>
+            <h2 id="gp-problem">It took three lookups to know if your site was live</h2>
             <p>I was the product designer for the Knowledge group, which owned Wiki, GLQL and Pages. Nobody had asked for Pages work. I ran GitLab&rsquo;s UX scorecard on it, a structured walk through a product&rsquo;s main jobs, then wrote a diagnosis and a proposal in an issue and asked the Pages engineers and the PM to critique it.</p>
             <p>The settings page was a stack of unrelated sections, and deployments lived on another page altogether.</p>
               <BeforeAfterToggle
@@ -69,13 +73,13 @@ export function GitlabPagesContent({
           </div>
 
           <div className="case-study-section">
-            <h2 id="gp-engineering">Working with engineering</h2>
+            <h2 id="gp-engineering">The argument I chose to lose</h2>
             <p>I argued every proposal in the open, against three questions: what problem it solves, how it affects the user, and why it beats the alternative. When an engineer had a better answer, the design changed. Ports stayed in every URL because self-managed instances use them, and a setting I had renamed kept its name with clearer copy instead.</p>
             <p>I also lost an argument on purpose. I wanted Pages deployments and GitLab&rsquo;s other deployments list in one place: same word, two places. The engineers had good reasons against it, and making the redesign depend on winning would have stalled it. So I recorded it as a future step and fixed what I could: every label now says &ldquo;Pages deployment&rdquo;, so people know which system they&rsquo;re in.</p>
           </div>
 
           <div className="case-study-section">
-            <h2 id="gp-design">The design</h2>
+            <h2 id="gp-design">The answer comes first</h2>
             <p>The final design organises Pages around what people come to find out. The Overview tab opens with &ldquo;Your Pages site is live at&rdquo;, the address, the deploy job behind it and a Visit site button. Pages deployments get their own tab, and every domain sits in one list on Domain &amp; settings, with its DNS check inline.</p>
             <p>I covered the states the engineers would need, not just the happy path: each tier, each domain state, the deployment limit, the menus behind every row, and the loading, empty and error states.</p>
             <BeforeAfterToggle
@@ -134,16 +138,16 @@ export function GitlabPagesContent({
           </div>
 
           <div className="case-study-section">
-            <h2 id="gp-shipping">Shipping without a team</h2>
+            <h2 id="gp-shipping">Who builds it when the team can’t?</h2>
             <p>When I marked the designs final, the senior backend engineer&rsquo;s reply was honest. They loved the design, but the team was spending too much of its time on Pages, wanted to move on to Wiki, and was short on exactly the front-end skills this needed. Their suggestion was to find a minimal slice and open it to community contributors. That would have left the design in the backlog indefinitely.</p>
             <p>I kept the issue warm, resolving every open thread and folding in a duplicate issue about the deployment limit, and looked for another way to get it built. UX Paper Cuts is a small team that ships focused interface fixes each milestone without needing roadmap time, and the design fit their brief: reviewed, scoped and easy to split. When their leadership asked whether it was ready, I asked the Pages engineers and the PM directly for a final sign-off, so the Paper Cuts team wasn&rsquo;t walking into an open debate. The PM approved it, citing its strategic value, and the engineers signed off.</p>
             <p>I split the redesign into slices that could each be reviewed and merged on their own. Because every state was already specified, none came back with a design question. A Paper Cuts engineer built it in ten days, and it shipped in one monthly release. It&rsquo;s the same instinct I use on my own products: find the problem, fix it, ship it in pieces, just inside a company with a release train.</p>
           </div>
 
           <div className="case-study-section">
-            <h2 id="gp-revenue">A new revenue point</h2>
-            <p>The PM had framed a coherent Pages page as the foundation for anything GitLab might charge for in Pages. That turned out to be literal. The redesign made the deployment limit visible for the first time. At 80% the deployments block turns amber and says which merge request previews are about to expire, so you can clean up before a pipeline fails. At 100% it turns red, says the pipeline is blocked and when the next previews expire, and shows a full usage bar.</p>
-            <p>Its &ldquo;Manage deployment limit&rdquo; link opens a page that didn&rsquo;t exist before, where a project at its limit can buy more deployment space. I designed that page and the flow through it. It&rsquo;s a new revenue point, built on a settings page that nobody had a roadmap slot for six months earlier. The work is confidential, so it isn&rsquo;t shown here.</p>
+            <h2 id="gp-revenue">Showing the limit before it breaks something</h2>
+            <p>The redesign showed the deployment limit for the first time. At 80% the block turns amber and says which previews are about to expire. At 100% it says the pipeline is blocked and when space frees up.</p>
+            <p>I also designed the page where a project at its limit can buy more deployment space.</p>
           </div>
 
           <div className="case-study-section">

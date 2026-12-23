@@ -2,7 +2,7 @@ import { HoverJoke } from "@/components/hover-joke";
 import { WritingArticle } from "@/components/writing-article";
 import type { ReactNode } from "react";
 
-const title = "Building BirthGuide as a solo designer using AI";
+const title = "Building BirthGuide with AI";
 
 
 /** Body of the building-birthguide-with-ai essay, without the route chrome. */
@@ -10,7 +10,7 @@ export function BuildingBirthguideWithAiContent({ back }: { back?: ReactNode } =
   return (
       <WritingArticle
         back={back}
-        tags={["AI", "Design engineering", "BirthGuide", "Solo building"]}
+        tags={["AI", "Design engineering", "BirthGuide"]}
         title={title}
         meta="7 min read"
       >
@@ -30,7 +30,7 @@ export function BuildingBirthguideWithAiContent({ back }: { back?: ReactNode } =
           time, long enough to have a strong opinion about craft, and skeptical
           enough about AI to not just hand things over blindly. I built{" "}
           <a href="https://birthguide.com.au">BirthGuide</a>{" "}
-          solo this year, from zero to production, and my position shifted in
+          this year, from zero to production, and my position shifted in
           ways I didn&rsquo;t expect.
         </p>
 
@@ -371,7 +371,7 @@ pnpm design:compare baseline.json after.json   `}
         <p>
           I built BirthGuide with no budget. At a bigger company I&rsquo;d run
           proper user research, recruiting people, sitting in on sessions, and
-          paying for the tools that make it work. On a solo project I don&rsquo;t have any of
+          paying for the tools that make it work. On this project I don&rsquo;t have any of
           that, so I watch how people use the product instead.
         </p>
 

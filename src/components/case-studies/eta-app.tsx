@@ -19,22 +19,24 @@ export function EtaAppContent({
   return (
     <CaseStudyLayout
       icon={<HomeAffairsCrest />}
-      title="Electronic Travel Authority"
-      subtitle="Replacing a visa form with a passport scan"
+      client="Australian visa app (ETA)"
+      title="We replaced a visa form with a passport scan"
+      contribution="I was the lead product designer. I traced the mistakes to people typing, worked with the legal team to turn five consent screens into one, and rewrote the instructions until people got the scan right."
+      result="Six steps, from passport photo to payment. Gold at the Sydney Design Awards, shared by Home Affairs, SITA and Arq Group."
       meta={[
         { label: "Role", value: "Lead Product Designer" },
         { label: "Project type", value: "Zero to one" },
         { label: "Platform", value: ["iOS", "Android"] },
       ]}
       chapters={[
-        { id: "eta-context", label: "Context" },
-        { id: "eta-typing", label: "The typing was the problem" },
+        { id: "eta-typing", label: "The mistakes came from typing" },
         { id: "eta-legal", label: "Five legal screens to one" },
         { id: "eta-words", label: "Words over layouts" },
         { id: "eta-sdk", label: "Where the SDK won" },
         { id: "eta-fonts", label: "Native fonts" },
-        { id: "eta-steps", label: "Six steps" },
+        { id: "eta-steps", label: "An app that behaves as expected" },
         { id: "eta-award", label: "Gold award" },
+        { id: "eta-learned", label: "What I took from it" },
       ]}
       hero={
         <img src="/images/62dc274f132cbe543717e126_work1-p-2000.jpg" width={2000} height={1085} alt="A face outline being scanned, with the Australian Government Department of Home Affairs crest" />
@@ -52,12 +54,10 @@ export function EtaAppContent({
           />
 
         <div className="case-study-section">
-          <h2 id="eta-context">Context</h2>
-          <p>An ETA is Australia&rsquo;s e-visa for short tourist and business trips. Approval could take a week or two months.</p>
+            <h2 id="eta-typing">The mistakes came from typing</h2>
+            <p>An ETA is Australia’s e-visa for short tourist and business trips. Approval could take anywhere from a week to two months.</p>
           <p>Australia expected visitor numbers to grow from about 9 million a year toward 14 million within a decade. Every typo and every slow approval would grow with them. That is why Home Affairs started this work.</p>
           <p>I was the lead product designer at Arq Group. We worked with the Department of Home Affairs and SITA, the company behind the border systems.</p>
-
-          <h2 id="eta-typing">The form wasn&rsquo;t the problem. The typing was.</h2>
           <p>I spent time with Home Affairs and SITA staff and went through a year of their processing data. The mistakes came from people typing passport details by hand. Every mismatch meant staff chasing airlines and gates to fix it.</p>
           <p>The passport already held all of that data on its chip. So the question changed. Why ask people to type what their phone can read?</p>
           <p>The app became six steps. Photograph the passport, scan the chip with NFC, take a selfie, check the details, pay and submit.</p>
@@ -87,7 +87,7 @@ export function EtaAppContent({
           <p>The colours stayed with the Home Affairs brand, so the app looked like the government service people already knew. That matters when you&rsquo;re asking for someone&rsquo;s passport.</p>
           <img src="/images/62ca98319e6ac4a404da4d49_Screen-Shot-2022-07-10-at-7.13.01-pm.png" alt="Type and colour details" className="img-small" />
 
-          <h2 id="eta-steps">Six steps, on iOS and Android</h2>
+            <h2 id="eta-steps">An app that behaves the way people expect</h2>
           <img src="/images/62caa63e33c6504c2ebe850c_Android--iPhone.png" alt="The ETA app on Android and iPhone" />
           <p>I worked alongside the engineers through the build. A government app should behave the way people expect, so I kept the flow standard.</p>
           <p>The personality went into loading states and feedback animations, where it couldn&rsquo;t cost clarity.</p>
@@ -105,8 +105,7 @@ export function EtaAppContent({
           </ul>
 
           <h2 id="eta-learned">What I took from it</h2>
-          <p>Bring legal into the room early. Once they saw where people struggled, they helped us cut five steps down to one.</p>
-          <p>And when a vendor&rsquo;s screen can&rsquo;t change, the words around it still can.</p>
+            <p>When a screen can’t change, the words around it still can.</p>
 
         </div>
 

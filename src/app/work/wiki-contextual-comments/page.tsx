@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { CaseStudyShell } from "@/components/case-study-shell";
 import { WikiContextualCommentsContent } from "@/components/case-studies/wiki-contextual-comments";
 
-const title = "Wiki contextual comments: tying discussion to the text - Alex Fracazo";
+const title = "I designed wiki comments that stay beside the words they’re about - Alex Fracazo";
 const description =
-  "Comments on GitLab Wiki pages had no link to the text they discussed. I designed contextual comments without the clutter, from problem to engineering handoff.";
+  "One panel that holds every comment beside the page, without the clutter Confluence users complain about.";
 
 export const metadata: Metadata = {
   title,

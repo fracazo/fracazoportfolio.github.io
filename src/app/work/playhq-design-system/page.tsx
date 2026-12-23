@@ -11,9 +11,9 @@ const DRAFT = false;
 
 const HIDDEN = DRAFT && process.env.NODE_ENV === "production";
 
-const title = "PlayHQ: a design system AI coding agents can build from - Alex Fracazo";
+const title = "Product managers can now prototype in the real product - Alex Fracazo";
 const description =
-  "I rebuilt PlayHQ's design system so AI prototypes with the product's real components, not HTML that engineers have to rebuild.";
+  "I rebuilt PlayHQ’s design system around the product’s own code, so an idea in plain English becomes a working screen.";
 
 export const metadata: Metadata =
   HIDDEN

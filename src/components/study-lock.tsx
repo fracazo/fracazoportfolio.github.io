@@ -23,7 +23,7 @@ const Pending = () => <div className="study-lock-pending" data-study-loading />;
 /** The locked studies themselves, loaded only once unlocked. */
 const locked: Record<string, { title: string; Content: ComponentType }> = {
   "/work/playhq-design-system": {
-    title: "Agentic design system",
+    title: "Product managers can now prototype in the real product",
     Content: dynamic(
       () =>
         import("@/components/case-studies/playhq-design-system").then(

@@ -52,28 +52,22 @@ const strengths = [
 
 const moreWork = [
   {
-    href: "/work/bringing-visibility-to-workers-status",
-    title: "Hireup",
-    text: "Made it clear which support workers are open for work.",
-    result: "46% of inactive workers logged back in",
-  },
-  {
     href: "/work/gitlab-pages",
     title: "GitLab Pages",
-    text: "Turned scattered settings into one clear status page.",
-    result: "Built in ten days",
+    text: "Nobody was assigned to build it, so I found a team that could.",
+    result: "Shipped in one release",
   },
   {
     href: "/work/eta-app",
     title: "Australian visa app",
-    text: "Replaced a long visa form with a passport scan.",
+    text: "People made mistakes typing passport details. We let the phone read the chip.",
     result: "Sydney Design Awards Gold 2021",
   },
   {
     href: "/work/qantas-entertainment-app",
     title: "Qantas Entertainment",
-    text: "Made the app useful before and after the flight.",
-    result: "Ad revenue from $225k to $675k a year",
+    text: "The app did nothing on the ground. I made it useful before and after the flight.",
+    result: "Ad revenue from AUD 225k to AUD 675k a year",
   },
 ];
 
@@ -158,10 +152,11 @@ export default function Home() {
                 <span>working software</span>
               </h1>
               <p data-enter="1">
-                I’m Alex Fracazo, a product designer. I work with product teams
-                to design and build the AI tools they need. My latest one lets a
-                product and engineering team turn a spec into a working
-                prototype.
+                I’m Alex Fracazo, a product designer. I work out what’s worth
+                building, then design it and build it with AI agents. Right now
+                I’m helping product teams turn ideas into working prototypes.
+                Before that, I designed for GitLab, Hireup, Qantas and the
+                Australian Government.
               </p>
             </div>
             <HomeFace />
@@ -183,11 +178,11 @@ export default function Home() {
 
           <Project
             client="Agentic design system"
-            title="A design system AI agents can build from"
-            text="Teams can prototype their own specs with the product’s real parts. When the AI makes something up, the system flags it, and a designer decides what happens next."
+            title="Product managers can now prototype in the real product"
+            text="I rebuilt PlayHQ’s design system around the product’s own code, then tested it until AI could build a screen without my help. Now a product manager can describe an idea in plain English and get a working prototype, made from the same parts customers use."
             facts={[
-              ["4 products", "including the mobile apps"],
-              ["9 to 70 minutes", "to build each of four prototypes"],
+              ["4 products covered", "including the mobile apps"],
+              ["38% fewer AI tokens", "for the same tasks, after I moved the design rules into the code"],
             ]}
             href="/work/playhq-design-system"
             note="Password protected"
@@ -196,11 +191,32 @@ export default function Home() {
           </Project>
 
           <Project
+            client="Hireup"
+            title="Helping clients reach support workers who reply"
+            text="Clients kept messaging workers who had stopped using the app. I proposed switching a worker’s availability off after 30 days without activity, even though clients would see fewer people."
+            facts={[["46% of inactive workers", "logged back in"]]}
+            href="/work/bringing-visibility-to-workers-status"
+            note="Figure changed to protect Hireup’s data"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className={s.shot}
+              data-study-picture="/work/bringing-visibility-to-workers-status"
+              src="/images/hireup-status-badge.webp"
+              alt="The worker home screen with a status badge beside the avatar: not open for work on the left, open for work on the right"
+              width={1862}
+              height={836}
+              style={{ aspectRatio: "1862 / 836" }}
+              loading="lazy"
+            />
+          </Project>
+
+          <Project
             client="GitLab"
             title="A query language anyone can read"
             text="SQL was the natural pick. I made the case for plain language, so anyone can read a query and fix it, even one written by AI."
             facts={[
-              ["+33% adoption", "after general availability"],
+              ["+33% adoption", "in the first weeks after launch"],
               ["My fixes in production", "merged in the engineers’ own codebase"],
             ]}
             href="/work/glql"
@@ -214,7 +230,7 @@ export default function Home() {
             client="GitLab"
             title="Putting people back in control of AI summaries"
             text="People didn’t trust the AI summary, even when it was right. I moved it from the reviewer to the author, who can edit it, redo it or delete it."
-            facts={[["3 shipped versions", "and we switched off what didn’t work"]]}
+            facts={[["Three versions released", "and we switched off what didn’t work"]]}
             href="/work/mr-summary-ai"
           >
             <div className={s.crop} data-study-picture="/work/mr-summary-ai">
@@ -233,7 +249,7 @@ export default function Home() {
             client="BirthGuide"
             title="A digital birth plan, live with paying users"
             text="Made for a labour ward at 2am, with the partner holding the phone. I designed it and wrote the specs, and an AI agent wrote the code."
-            facts={[["10 days", "to ship the first version, on Next.js, Supabase and Stripe"]]}
+            facts={[["10 days", "to ship the first version"]]}
             href="/work/birthguide"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}

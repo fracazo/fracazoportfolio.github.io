@@ -3802,10 +3802,11 @@
   display: contents;
 }
 .cs-id { order: 1; }
-.cs-lead { order: 2; }
-.cs-hero { order: 3; }
-.cs-story { order: 4; }
-.cs-link { order: 5; }
+.cs-summary { order: 2; }
+.cs-lead { order: 3; }
+.cs-hero { order: 4; }
+.cs-story { order: 5; }
+.cs-link { order: 6; }
 .cs-nav,
 .cs-credits {
   display: none;
@@ -3874,6 +3875,41 @@
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--text);
+}
+/* Who the work was for, a small line over the claim. */
+.cs-client {
+  margin: 20px 0 0;
+  font-size: var(--text-meta-size);
+  line-height: 1.45;
+  color: var(--muted);
+}
+.cs-client + .cs-title {
+  margin-top: 4px;
+  text-wrap: balance;
+}
+/* What Alex did and what came of it, side by side once there is room. */
+.cs-summary {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+}
+.cs-summary dt {
+  font-size: var(--text-meta-size);
+  line-height: 1.45;
+  color: var(--muted);
+}
+.cs-summary dd {
+  margin: 4px 0 0;
+  font-size: var(--text-body-size);
+  line-height: 1.55;
+  color: var(--text);
+  text-wrap: pretty;
+}
+.cs-summary .cs-summary-note {
+  margin-top: 8px;
+  font-size: var(--text-meta-size);
+  line-height: 1.45;
+  color: var(--muted);
 }
 .cs-subtitle {
   margin: 2px 0 0;
@@ -4215,6 +4251,16 @@
   }
   .cs-lead {
     display: none;
+  }
+  .cs-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+  .cs-client {
+    margin-top: 16px;
+  }
+  .cs-client + .cs-title {
+    margin-top: 4px;
   }
   .cs-body {
     display: flex;

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { CaseStudyShell } from "@/components/case-study-shell";
 import { GlqlContent } from "@/components/case-studies/glql";
 
-const title = "GLQL (GitLab Query Language): Embedded Views for Work Tracking - Alex Fracazo";
+const title = "I argued for a query language anyone can read - Alex Fracazo";
 const description =
-  "GitLab Query Language (GLQL) was powerful, but you had to write queries by hand to use it. I made it work for people who had only ever used filters, without taking any power away from the experts.";
+  "SQL was the natural pick. I made the case for testing the syntax with the people we wanted to reach, and plain language won.";
 
 export const metadata: Metadata = {
   title,

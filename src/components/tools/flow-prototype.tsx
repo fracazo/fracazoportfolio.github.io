@@ -22,7 +22,7 @@ export function FlowPrototypeContent() {
       }
       subtitle="Every screen of a prototype on one canvas"
       meta={[
-        { label: "Role", value: ["Product designer", "Sole builder"] },
+        { label: "Role", value: "Product designer" },
         { label: "Project type", value: ["Agent skill", "Open source"] },
         { label: "Works with", value: ["Claude Code", "Cursor", "Codex"] },
       ]}

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { CaseStudyShell } from "@/components/case-study-shell";
 import { MrSummaryAiContent } from "@/components/case-studies/mr-summary-ai";
 
-const title = "Merge request summaries: moving AI from the reviewer to the author - Alex Fracazo";
+const title = "I moved AI from the reviewer to the author - Alex Fracazo";
 const description =
-  "Three shipped versions and a survey showed the AI was in the wrong role. The fix was helping authors write the description, with the author in control.";
+  "People didn’t trust the AI summary, even when it was right. I recommended giving the feature to the author, who can edit, redo or delete it.";
 
 export const metadata: Metadata = {
   title,

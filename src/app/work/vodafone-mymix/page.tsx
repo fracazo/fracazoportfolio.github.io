@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { CaseStudyShell } from "@/components/case-study-shell";
 import { VodafoneMymixContent } from "@/components/case-studies/vodafone-mymix";
 
-const title =
-  "Letting Prepaid Customers Design Their Own Recharge - Alex Fracazo";
+const title = "The sponsor wanted sliders. We tested them against buttons - Alex Fracazo";
 const description =
-  "Two prototypes, one user test: how Vodafone MyMix let prepaid customers build their own recharge in four taps.";
+  "Vodafone prepaid customers wanted 1GB, and the sliders couldn’t give it. The buttons shipped and stayed on sale for more than two years.";
 
 export const metadata: Metadata = {
   title,

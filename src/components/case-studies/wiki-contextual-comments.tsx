@@ -18,20 +18,23 @@ export function WikiContextualCommentsContent({
   return (
     <CaseStudyLayout
       icon={<TanukiMark size={36} />}
-      title="Wiki contextual comments"
-      subtitle="Tying discussion to the text, without the clutter"
+      client="GitLab Wiki comments"
+      title="I designed wiki comments that stay beside the words they’re about"
+      contribution="I got this onto the roadmap, compared how other tools handle comments, and designed one panel that holds every comment beside the page."
+      result="Designs approved by the PM and handed to engineering."
       meta={[
         { label: "Role", value: "Product Designer" },
         { label: "Project type", value: "New feature" },
         { label: "Platform", value: ["GitLab SaaS", "Self-managed"] },
       ]}
       chapters={[
-        { id: "wk-problem", label: "Comments with no context" },
-        { id: "wk-research", label: "What others got wrong" },
-        { id: "wk-approaches", label: "The layout problem" },
-        { id: "wk-solution", label: "A hybrid sidebar" },
-        { id: "wk-critique", label: "Decisions in critique" },
-        { id: "wk-handoff", label: "Through to handoff" },
+        { id: "wk-problem", label: "Which paragraph did they mean?" },
+        { id: "wk-research", label: "Why not copy Confluence?" },
+        { id: "wk-approaches", label: "Three ideas that failed" },
+        { id: "wk-solution", label: "One more click" },
+        { id: "wk-critique", label: "“Just everything is a comment”" },
+        { id: "wk-handoff", label: "What we left for later" },
+        { id: "wk-learned", label: "What I’d say sooner" },
       ]}
       hero={
         <img src="/images/wiki-comments-sidebar.png" width={2896} height={2000} alt="A GitLab wiki page with contextual comments: highlighted passages in the text link to threaded discussions in a comments panel on the right" />
@@ -45,18 +48,19 @@ export function WikiContextualCommentsContent({
           <p className="cs-intro">GitLab Wiki had comments, but they sat at the bottom of the page with no link to the text they discussed, so the real conversations happened in Slack. I designed a way to tie a discussion to the exact passage it refers to, without the cluttered pages Confluence users complain about, and took it from problem to engineering handoff.</p>
 
           <div className="case-study-section">
-            <h2 id="wk-problem">Comments with no context</h2>
+            <h2 id="wk-problem">Which paragraph did they mean?</h2>
             <p>I put this problem on the roadmap. My UX scorecard run on Wiki, GitLab&rsquo;s structured check of how well a product&rsquo;s main jobs hold up, showed how hard it was to follow comments on long pages, and a scan of the main competitors showed every one of them already had contextual comments. I took both to the PM, who opened a design spike, and I owned the design from there: the constraints, the research, the architecture and the alignment, working asynchronously with the PM and two senior engineers.</p>
             <ul>
               <li><strong>No context.</strong> A note like &ldquo;the third paragraph is unclear&rdquo; left the author hunting for what it meant.</li>
               <li><strong>Decisions lived elsewhere.</strong> Real discussions happened in Slack or email, cut off from the document they shaped.</li>
               <li><strong>No status.</strong> Nothing showed whether feedback had been dealt with, so comments sat at the bottom forever.</li>
             </ul>
-            <p>The team&rsquo;s goal was to make Wiki a real Confluence alternative for teams already in GitLab, and contextual comments were table stakes for that. The question wasn&rsquo;t whether to build them, but how to build them without the problem Confluence users report most: inline comments piling up until the page is a mess to read.</p>
+            <p>The team&rsquo;s goal was to make Wiki a real Confluence alternative for teams already in GitLab, and contextual comments were table stakes for that.</p>
+            <p>Teams moving from Confluence would expect these comments. They would also remember what goes wrong there: inline comments pile up until the page is a mess to read.</p>
           </div>
 
           <div className="case-study-section">
-            <h2 id="wk-research">What the others got wrong</h2>
+            <h2 id="wk-research">Why not copy Confluence?</h2>
             <p>The first scan only asked whether competitors had contextual comments. Before sketching, I looked at how they handle contextual and general comments together.</p>
             <ul>
               <li><strong>Google Docs and Notion</strong> have excellent inline comments: highlight text and a thread opens in a side panel. But neither has page-level comments, and GitLab Wiki already had them in wide use.</li>
@@ -67,7 +71,7 @@ export function WikiContextualCommentsContent({
           </div>
 
           <div className="case-study-section">
-            <h2 id="wk-approaches">Three approaches, one layout problem</h2>
+            <h2 id="wk-approaches">All three ideas failed for the same reason</h2>
             <p>I recorded a walkthrough of the research and three directions for the team to review asynchronously.</p>
             <div className="wiki-cc-video">
               <div className="wiki-cc-video-embed">
@@ -84,7 +88,7 @@ export function WikiContextualCommentsContent({
           </div>
 
           <div className="case-study-section">
-            <h2 id="wk-solution">A hybrid sidebar</h2>
+            <h2 id="wk-solution">One more click, for a page you can read</h2>
             <p>The proposal restructured the page around a comments panel on the right:</p>
             <ul>
               <li><strong>Navigation moves left,</strong> freeing the right side without a third column or a narrower reading area.</li>
@@ -96,7 +100,7 @@ export function WikiContextualCommentsContent({
           </div>
 
           <div className="case-study-section">
-            <h2 id="wk-critique">Decisions in critique</h2>
+            <h2 id="wk-critique">“Just everything is a comment”</h2>
             <p>I ran a design critique with a clear agenda: how to start a comment, floating versus sidebar, duplication, and resolved threads.</p>
             <div className="wiki-cc-video">
               <div className="wiki-cc-video-embed">
@@ -114,10 +118,15 @@ export function WikiContextualCommentsContent({
           </div>
 
           <div className="case-study-section">
-            <h2 id="wk-handoff">Through to handoff</h2>
+            <h2 id="wk-handoff">What we left for later</h2>
             <p>Two senior engineers shaped the work. The frontend engineer arrived at the critique having reached a layout idea close to mine on their own, which settled the layout quickly. When the other asked whether the new comment box should open in the sidebar or a modal, the frontend engineer answered in the thread that a modal was slightly easier but a shared store was the better long-term investment. It was settled in the issue without a meeting, on the long-term experience rather than short-term convenience.</p>
             <p>To keep the first version focused, the scope was the comments panel, the markers on highlighted text, the single feed, resolved threads and orphaned comments. Floating comments were scoped out with the PM and the lead engineer. Editing in both the markdown and rich text editors went into its own linked issue, so it was tracked without slowing the first version.</p>
-            <p>The PM reviewed the complete designs, I iterated on their comments and added the final files to the issue, and the PM closed the spike with the designs handed to engineering. Looking back, I&rsquo;d have named the scope change sooner. Solving this well meant changing the page layout, and saying that plainly at the start would have got us aligned faster than discovering it halfway through.</p>
+            <p>The PM reviewed the complete designs, I iterated on their comments and added the final files to the issue, and the PM closed the spike with the designs handed to engineering.</p>
+          </div>
+
+          <div className="case-study-section">
+            <h2 id="wk-learned">What I’d say sooner</h2>
+            <p>This looked like a comments feature. It was a layout change. I found that halfway through, and saying it at the start would have got us to agreement faster.</p>
           </div>
 
           <div className="case-study-section">

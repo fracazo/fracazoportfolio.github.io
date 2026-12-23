@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { CaseStudyShell } from "@/components/case-study-shell";
 import { BringingVisibilityToWorkersStatusContent } from "@/components/case-studies/bringing-visibility-to-workers-status";
 
-const title =
-  "Changing booking behaviour by making worker status visible - Alex Fracazo";
+const title = "I took inactive workers out of search so clients could reach people who reply - Alex Fracazo";
 const description =
-  "Clients kept messaging support workers who had stopped using Hireup. I redesigned how workers see and change their availability on iOS and Android.";
+  "Clients on Hireup kept messaging workers who had stopped using the app. I proposed switching availability off after 30 days without activity.";
 
 export const metadata: Metadata = {
   title,

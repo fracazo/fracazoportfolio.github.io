@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { CaseStudyShell } from "@/components/case-study-shell";
 import { BirthguideContent } from "@/components/case-studies/birthguide";
 
-const title =
-  "BirthGuide: a digital birth plan - Alex Fracazo";
+const title = "I designed a birth plan for the person holding the phone - Alex Fracazo";
 const description =
-  "Traditional birth plans are PDFs you download, fill in and print. I built a digital one that lives on your phone.";
+  "A birth plan that lives at a link, designed for a partner in a labour ward at 2am. First version live in 10 days.";
 
 export const metadata: Metadata = {
   title,

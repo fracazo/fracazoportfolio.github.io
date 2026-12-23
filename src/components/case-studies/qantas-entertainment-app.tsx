@@ -16,8 +16,10 @@ export function QantasEntertainmentAppContent({
   return (
     <CaseStudyLayout
       icon={<img className="cs-app-icon" src="/images/qantas-entertainment-icon.webp" width={256} height={256} alt="" />}
-      title="Qantas Entertainment"
-      subtitle="Tripling ad revenue by making in-flight entertainment work before the flight"
+      client="Qantas Entertainment"
+      title="I made an in-flight app worth opening before the flight"
+      contribution="I redesigned the app to be useful on the ground. I saw that the approved offers design needed a new back-end service, and moved offers into a spot people already used."
+      result="App Store rating from 2.1 to 4.5. Partner ad revenue from AUD 225k to AUD 675k a year after launch."
       meta={[
         { label: "Role", value: "Lead Designer" },
         { label: "Project type", value: "Redesign" },
@@ -28,12 +30,13 @@ export function QantasEntertainmentAppContent({
         { value: "3×", label: "ad revenue from partner offers, AUD 225k to 675k a year" },
       ]}
       chapters={[
-        { id: "qe-problem", label: "Only worked on board" },
+        { id: "qe-problem", label: "Why open it at home?" },
         { id: "qe-research", label: "Before, during and after" },
         { id: "qe-offers", label: "Offers without a new back end" },
         { id: "qe-aircraft", label: "Five kinds of aircraft" },
         { id: "qe-icon", label: "An icon Qantas adopted" },
-        { id: "qe-results", label: "Results" },
+        { id: "qe-results", label: "What changed" },
+        { id: "qe-learned", label: "What I took from it" },
       ]}
       hero={
         <img src="/images/62dbf18c99bfd636c45d7ceb_Experience-2.webp" width={3224} height={1856} alt="The redesigned home screen in three states: no trip booked with the latest movies, before a flight with personal device options and partner offers, and on board" />
@@ -47,7 +50,7 @@ export function QantasEntertainmentAppContent({
           <p className="cs-intro">The Qantas Entertainment app streamed movies and shows to your own phone or tablet on board, and did nothing on the ground. People installed it and forgot about it. I redesigned it to be useful before and after the flight, and after launch, advertising revenue from partner offers in the app tripled.</p>
 
           <div className="case-study-section">
-            <h2 id="qe-problem">An app that only worked on board</h2>
+            <h2 id="qe-problem">Why would you open it at home?</h2>
             <p>The app only worked when you were on the plane and connected to the Qantas network. Open it anywhere else and there was nothing to do, so most people who had it installed rarely opened it.</p>
             <img src="/images/62db95b70af0c632dbf50130_Screen-Shot-2022-07-23-at-4.29.49-pm.webp" alt="The old app, which needed the on-board network to show anything" className="img-small" />
             <img src="/images/62db960e9e2cf8f5ed8f3cc0_Screen-Shot-2022-07-23-at-4.29.55-pm.webp" alt="More screens from the old app" className="img-small" />
@@ -55,10 +58,9 @@ export function QantasEntertainmentAppContent({
 
           <div className="case-study-section">
             <h2 id="qe-research">Before, during and after the flight</h2>
-            <p>I mapped the whole trip with travellers: before the flight, on board and after landing. I ran workshops with stakeholders, interviewed travellers and tested early ideas with them face to face. One goal guided the work: get travellers to their entertainment with as little effort as possible.</p>
+            <p>I mapped the trip with travellers and tested ideas with them, including on real flights. One goal guided the work: get travellers to their entertainment with as little effort as possible.</p>
             <img src="/images/62dbb2f91599635a246c14ba_Sketch.webp" alt="Concept sketches from the workshops" />
             <img src="/images/62ddc453f0156d74347ac1cf_IMG_8141.webp" alt="Testing printed mockups with a traveller" />
-            <p>We kept testing as the design took shape, including on board, with travellers using the app during real flights.</p>
             <img src="/images/62ddc62adc69f994be51a3a8_IMG_8117.webp" alt="A user research session with a traveller" className="img-small" />
             <img src="/images/62ddc5e63b3a73d76a254359_IMG_8124.webp" alt="A traveller trying the prototype" className="img-xs" />
             <img src="/images/62ddc5473b3a732620253c07_IMG_4772.webp" alt="Testing the app on board a Qantas flight" className="img-small" />
@@ -99,10 +101,15 @@ export function QantasEntertainmentAppContent({
           </div>
 
           <div className="case-study-section">
-            <h2 id="qe-results">Results</h2>
+            <h2 id="qe-results">What changed</h2>
             <p>After launch, the app&rsquo;s App Store rating went from 2.1 to 4.5. Advertising revenue from partner offers went from AUD 225k to AUD 675k a year.</p>
             <img src="/images/62ddc84c1ae3453b107eac6d_effedb79-f8b4-48eb-8219-395614866761.webp" alt="Presenting the results at a Qantas showcase" className="img-small" />
             <p className="img-caption">Presenting the results at a Qantas showcase.</p>
+          </div>
+
+          <div className="case-study-section">
+            <h2 id="qe-learned">What I took from it</h2>
+            <p>The approved design would have taken six months. The better place was already on the screen. Asking the back-end engineer early is what showed us.</p>
           </div>
 
         </div>
