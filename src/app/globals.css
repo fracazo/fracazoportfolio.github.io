@@ -2547,21 +2547,16 @@
   }
   .writing-tag {
     font-size: var(--text-meta-size);
-    font-family: var(--font-mono);
     background: var(--panel-2);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    padding: 3px 8px;
-    border-radius: 4px;
-    letter-spacing: -0.01em;
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 8px;
   }
-  /* Writing article title: Young Serif page-title face */
   .writing-article-title {
-    font-family: var(--font-display);
-    font-size: clamp(26px, 4vw, 34px);
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
     text-wrap: balance;
     margin: 0 0 12px 0;
     color: var(--text);
@@ -2609,7 +2604,7 @@
     color: var(--text);
   }
   .writing-callout {
-    border-left: 2px solid var(--brand);
+    border-left: 2px solid var(--text);
     padding: 2px 0 2px 20px;
     margin: 28px 0;
     color: var(--text-body);
@@ -2618,8 +2613,8 @@
   }
   .writing-code-block {
     background: var(--panel-2);
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    box-shadow: var(--shadow-border);
+    border-radius: 16px;
     padding: 20px 24px;
     margin: 24px 0;
     overflow-x: auto;
@@ -2648,8 +2643,8 @@
     color: #4ade80;
   }
   .writing-stack {
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    box-shadow: var(--shadow-border);
+    border-radius: 16px;
     overflow: hidden;
     margin: 24px 0;
   }
@@ -2692,7 +2687,7 @@
     background: color-mix(in srgb, var(--accent) 12%, transparent);
     color: var(--accent);
     padding: 2px 7px;
-    border-radius: 3px;
+    border-radius: 6px;
     flex-shrink: 0;
   }
   .writing-tools {
@@ -2723,8 +2718,8 @@
   .writing-flow {
     margin: 28px 0;
     background: var(--panel-2);
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    box-shadow: var(--shadow-border);
+    border-radius: 16px;
     padding: 20px 24px;
     font-family: var(--font-mono);
     font-size: var(--text-meta-size);
@@ -2799,8 +2794,8 @@
   .writing-closing-box {
     margin-top: 52px;
     padding: 28px 32px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    box-shadow: var(--shadow-border);
+    border-radius: 16px;
     background: var(--panel);
     color: var(--text-body);
     line-height: 1.85;

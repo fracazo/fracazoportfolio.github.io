@@ -10,9 +10,10 @@ const tabs = [
   { href: "/work", label: "Work", Icon: WorkIcon },
 ] as const;
 
-/** Case studies live under the work, so their pages light the Work tab. */
+/** Case studies and essays are listed under the work, so their pages light
+    the Work tab. */
 function activeTab(pathname: string) {
-  return /^\/(work|tools)(\/|$)/.test(pathname) ? "/work" : "/";
+  return /^\/(work|tools|writing)(\/|$)/.test(pathname) ? "/work" : "/";
 }
 
 /**

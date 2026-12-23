@@ -22,6 +22,8 @@ type Go = () => void;
 
 /** Longest the screen may hold still for the next page before it just swaps. */
 const PATIENCE = 800;
+/** Longest to keep listening for it after that. */
+const SLOW = 10_000;
 
 const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
@@ -63,9 +65,9 @@ async function drawn(picture: HTMLElement) {
 /** The page change under way; a second one cuts it short and takes over. */
 let latest: ViewTransition | undefined;
 
-async function until(ready: () => boolean) {
+async function until(ready: () => boolean, patience = PATIENCE) {
   // Timers, not frames: the browser draws no frames while it holds the screen.
-  for (const end = Date.now() + PATIENCE; !ready() && Date.now() < end; ) {
+  for (const end = Date.now() + patience; !ready() && Date.now() < end; ) {
     await pause(10);
   }
   return ready();
@@ -86,6 +88,8 @@ function travel(
     go();
     const there = await until(arrived);
     if (there) settle?.();
+    // Slow to load: the screen stops waiting, but the way back is still kept.
+    else if (settle) void until(arrived, SLOW).then((late) => late && settle());
     return there;
   };
   if (!document.startViewTransition) {

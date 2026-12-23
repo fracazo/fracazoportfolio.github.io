@@ -24,20 +24,23 @@ export function WritingArticle({
       {back}
 
       <article className="mx-auto w-full max-w-content pt-24 max-md:pt-20">
-        <div className="writing-tags">
-          {tags.map((tag) => (
-            <span key={tag} className="writing-tag">
-              {tag}
-            </span>
-          ))}
+        <header data-enter="0">
+          <div className="writing-tags">
+            {tags.map((tag) => (
+              <span key={tag} className="writing-tag">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <h1 className="writing-article-title">{title}</h1>
+          <p className="writing-article-meta">{meta}</p>
+        </header>
+
+        <div data-enter="1">
+          <hr className="writing-rule" />
+          <div className="writing-body">{children}</div>
         </div>
-
-        <h1 className="writing-article-title">{title}</h1>
-        <p className="writing-article-meta">{meta}</p>
-
-        <hr className="writing-rule" />
-
-        <div className="writing-body">{children}</div>
       </article>
     </>
   );

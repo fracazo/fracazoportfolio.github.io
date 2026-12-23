@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { BackToSite } from "@/components/back-to-site";
 import { EffortAndImpactContent } from "@/components/writing/effort-and-impact-are-not-the-same-thing";
-import { PlainShell } from "@/components/plain-shell";
+import { WritingShell } from "@/components/writing-shell";
 
 export const metadata: Metadata = {
   title: "Effort and impact are not the same thing Alex Fracazo",
@@ -25,8 +24,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PlainShell back={<BackToSite column="var(--container-content)" />}>
+    <WritingShell essay="/writing/effort-and-impact-are-not-the-same-thing">
       <EffortAndImpactContent />
-    </PlainShell>
+    </WritingShell>
   );
 }

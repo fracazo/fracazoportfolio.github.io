@@ -4,8 +4,8 @@ import dynamic from "next/dynamic";
  * Everything that can open in the side panel, keyed by the route it mirrors.
  *
  * Each entry is a lazy import, so a click pulls only the content it needs
- * rather than shipping it all in the home page bundle. Case studies are not
- * here: they open as pages (`studyPages`, below). Content components render the body alone: no shell, no breadcrumb, no footer, since
+ * rather than shipping it all in the home page bundle. Case studies and
+ * essays are not here: they open as pages (`studyPages`, below). Content components render the body alone: no shell, no breadcrumb, no footer, since
  * the panel supplies its own chrome.
  */
 export const panelRegistry: Record<
@@ -34,37 +34,13 @@ export const panelRegistry: Record<
       import("@/components/about-content").then((m) => m.AboutContent),
     ),
   },
-  "/writing/titles-are-a-trap": {
-    title: "Titles are a trap",
-    load: dynamic(() =>
-      import("@/components/writing/titles-are-a-trap").then(
-        (m) => m.TitlesAreATrapContent,
-      ),
-    ),
-  },
-  "/writing/effort-and-impact-are-not-the-same-thing": {
-    title: "Effort and impact are not the same thing",
-    load: dynamic(() =>
-      import("@/components/writing/effort-and-impact-are-not-the-same-thing").then(
-        (m) => m.EffortAndImpactContent,
-      ),
-    ),
-  },
-  "/writing/building-birthguide-with-ai": {
-    title: "Building BirthGuide with AI",
-    load: dynamic(() =>
-      import("@/components/writing/building-birthguide-with-ai").then(
-        (m) => m.BuildingBirthguideWithAiContent,
-      ),
-    ),
-  },
 };
 
 /**
- * Case studies. They open as a page, the project's picture growing into place
+ * Case studies and essays. They open as a page, the project's picture growing into place
  * (study-travel.tsx), instead of in the sheet. `poster` is the picture that
- * opens the study, loaded ahead of the click; a study without one opens on
- * something drawn or hosted elsewhere.
+ * opens the study, loaded ahead of the click; one without it opens on
+ * something drawn or hosted elsewhere, or is an essay, with no picture.
  */
 export const studyPages: Record<string, { poster?: string }> = {
   "/work/playhq-design-system": {},
@@ -85,6 +61,9 @@ export const studyPages: Record<string, { poster?: string }> = {
   "/work/vodafone-mymix": { poster: "/images/vodafone/mymix-hero-phone.webp" },
   "/work/birthguide": { poster: "/images/home-birthguide.jpg" },
   "/tools/flow-prototype": { poster: "/images/flow-demo-poster.jpg" },
+  "/writing/titles-are-a-trap": {},
+  "/writing/effort-and-impact-are-not-the-same-thing": {},
+  "/writing/building-birthguide-with-ai": {},
 };
 
 export function isPanelTarget(href: string) {

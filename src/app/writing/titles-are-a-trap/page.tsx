@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { BackToSite } from "@/components/back-to-site";
 import { TitlesAreATrapContent } from "@/components/writing/titles-are-a-trap";
-import { PlainShell } from "@/components/plain-shell";
+import { WritingShell } from "@/components/writing-shell";
 
 export const metadata: Metadata = {
   title: "Titles are a trap. And the inner critic knows it. Alex Fracazo",
@@ -25,8 +24,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PlainShell back={<BackToSite column="var(--container-content)" />}>
+    <WritingShell essay="/writing/titles-are-a-trap">
       <TitlesAreATrapContent />
-    </PlainShell>
+    </WritingShell>
   );
 }

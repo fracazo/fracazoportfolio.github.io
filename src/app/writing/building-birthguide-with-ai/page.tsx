@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { BackToSite } from "@/components/back-to-site";
 import { BuildingBirthguideWithAiContent } from "@/components/writing/building-birthguide-with-ai";
-import { PlainShell } from "@/components/plain-shell";
+import { WritingShell } from "@/components/writing-shell";
 
 export const metadata: Metadata = {
   title: "Building BirthGuide as a solo designer using AI, Alex Fracazo",
@@ -25,8 +24,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PlainShell back={<BackToSite column="var(--container-content)" />}>
+    <WritingShell essay="/writing/building-birthguide-with-ai">
       <BuildingBirthguideWithAiContent />
-    </PlainShell>
+    </WritingShell>
   );
 }
