@@ -93,7 +93,7 @@
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
-.work .tile p {
+.work .tile :is(h3 + p, .result) {
   margin-top: 4px;
   padding-right: 16px;
   color: var(--soft);
@@ -137,20 +137,34 @@
   background: #111;
   mask: var(--mark) center / contain no-repeat;
 }
-.lead {
+/* A story from the home page: the picture across both columns, then the claim
+   and its proof under one column each. */
+.lead,
+.words {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+.words {
+  align-items: start;
+  margin-top: 24px;
+}
+.lead > :first-child {
   grid-column: 1 / -1;
 }
-.lead .picture {
-  aspect-ratio: auto;
-  padding: 24px;
-  /* The product's own page grey, in both modes: it is a screenshot. */
-  background: #dfe3e8;
+.work .words h3 {
+  margin-top: 0;
 }
-.lead .picture img {
-  height: auto;
+.work .words h3 + p {
+  margin-top: 8px;
 }
-.lead p {
-  max-width: 560px;
+.client {
+  margin-bottom: 4px;
+  color: var(--soft);
+  font-size: 16px;
+}
+.work .words > div:last-child {
+  margin-top: 3px;
 }
 .alone {
   grid-column: 1 / -1;
@@ -187,6 +201,18 @@
   outline: 2px solid transparent;
   outline-offset: 4px;
   animation: arrived 2.4s ease-out;
+}
+/* A story's picture keeps its own outline once the ring has gone. */
+.lead:target [data-study-picture],
+.lead[data-arrived] [data-study-picture] {
+  animation: arrived-story 2.4s ease-out;
+}
+@keyframes arrived-story {
+  0%,
+  50% {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
 }
 @keyframes arrived {
   0%,
@@ -313,7 +339,7 @@
     margin-top: 16px;
     font-size: 20px;
   }
-  .work .alone h3 {
+  .work :is(.alone, .words) h3 {
     margin-top: 0;
   }
   .grid + .rows {
@@ -329,20 +355,14 @@
   .alone {
     gap: 20px;
   }
-  .work .tile p {
+  .work .tile :is(h3 + p, .result) {
     padding: 0;
+  }
+  .work .words > div:last-child {
+    margin-top: 20px;
   }
   .picture {
     border-radius: 8px;
-  }
-  /* The lead shot shows one readable card instead of shrinking whole. */
-  .lead .picture {
-    height: 200px;
-    padding: 12px;
-  }
-  .lead .picture img {
-    width: 190%;
-    max-width: none;
   }
   /* Nothing to open: a small picture beside the text keeps the page short. */
   .still {

@@ -305,7 +305,7 @@
 /* The demos' controls sit above the story's link, their whole line included, so
    a near miss does not open the case study. The picture or table under them is
    part of the link. */
-.project :is(.views, .code) {
+.home :is(.views, .code) {
   position: relative;
   z-index: 2;
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Arrow } from "./home/arrow";
+import { Facts, stories, type Story } from "./home/stories";
 import { TitleWithArrow } from "./home/title-with-arrow";
 import { PanelButton } from "./panel-button";
 import { PanelLink } from "./panel-link";
@@ -14,6 +15,8 @@ const RESUME_PDF = "/files/Alex Fracazo - Resume.pdf";
    to it. */
 type Project = {
   id: string;
+  /** One of the home page's stories: its words and picture come from there. */
+  story?: Story;
   title: string;
   /** Shorter name for the timeline. */
   dot?: string;
@@ -21,7 +24,7 @@ type Project = {
   result?: string;
   /** A real screen in /images/work/tiles, 784 x 524. Without one, the logo. */
   image?: string;
-  alt: string;
+  alt?: string;
   /** Case study page. */
   href?: string;
   /** Short write-up with no page of its own (see panel-registry). */
@@ -50,6 +53,14 @@ type Role = {
   rows?: Row[];
 };
 
+/** A home page story, told here in the same words and picture. */
+const fromHome = (story: Story) => ({
+  story,
+  title: story.title,
+  text: story.text,
+  href: story.href,
+});
+
 /* In page order: jobs newest first, then my own products. */
 const allRoles: Role[] = [
   {
@@ -64,12 +75,8 @@ const allRoles: Role[] = [
     projects: [
       {
         id: "playhq-design-system",
-        title: "A design system AI agents can build from",
+        ...fromHome(stories.playhq),
         dot: "Agentic system",
-        text: "Product managers can now prototype in the real product. I rebuilt the design system around its own code, so AI builds with the parts customers use.",
-        result: "38% fewer AI tokens for the same work",
-        alt: "Two dashboard cards an AI agent built from the design system",
-        href: "/work/playhq-design-system",
       },
     ],
   },
@@ -82,7 +89,19 @@ const allRoles: Role[] = [
       "Took GLQL from research to general availability, shipped production code, and mentored designers across the design org.",
     short: "GitLab",
     years: "2022–26",
+    oldestFirst: ["mr-summary", "glql", "gitlab-pages", "gitlab-wiki"],
     projects: [
+      {
+        id: "glql",
+        ...fromHome(stories.glql),
+        dot: "GLQL",
+      },
+      {
+        id: "mr-summary",
+        ...fromHome(stories.mrSummary),
+        dot: "AI summaries",
+        logo: { file: "gitlab.svg", w: 78, h: 17 },
+      },
       {
         id: "gitlab-wiki",
         title: "Wiki comments",
@@ -101,27 +120,6 @@ const allRoles: Role[] = [
         alt: "GitLab Pages showing the live site and its recent deployments",
         href: "/work/gitlab-pages",
       },
-      {
-        id: "glql",
-        title: "GitLab Query Language",
-        dot: "GLQL",
-        text: "Made the case for plain language, so anyone can read a query and fix it.",
-        result: "+33% adoption in the first weeks after launch",
-        image: "glql",
-        alt: "A table of issues made from a GLQL query",
-        href: "/work/glql",
-      },
-      {
-        id: "mr-summary",
-        title: "AI merge request summaries",
-        dot: "AI summaries",
-        text: "People didn’t trust it, so I moved it to the author, who can edit or delete it.",
-        result: "Three versions released",
-        image: "mr",
-        alt: "A new merge request with an AI summary the author can redo or save",
-        href: "/work/mr-summary-ai",
-        logo: { file: "gitlab.svg", w: 78, h: 17 },
-      },
     ],
   },
   {
@@ -136,12 +134,8 @@ const allRoles: Role[] = [
     projects: [
       {
         id: "hireup-worker-status",
-        title: "Worker status",
-        text: "Clients kept messaging workers who had stopped using the app. I proposed switching those workers off in search after 30 days.",
-        result: "46% of inactive workers logged back in",
-        image: "hireup",
-        alt: "A support worker’s account with the open for work switch on",
-        href: "/work/bringing-visibility-to-workers-status",
+        ...fromHome(stories.hireup),
+        dot: "Worker status",
         logo: { file: "hireup.svg", w: 69, h: 18 },
       },
     ],
@@ -363,12 +357,8 @@ const allRoles: Role[] = [
     projects: [
       {
         id: "birthguide",
-        title: "BirthGuide",
-        text: "A birth plan that lives online and goes to the hospital on your phone.",
-        result: "Live with paying users",
-        image: "bg",
-        alt: "The BirthGuide home page",
-        href: "/work/birthguide",
+        ...fromHome(stories.birthguide),
+        dot: "BirthGuide",
       },
       {
         id: "flow-prototype",
@@ -479,6 +469,39 @@ const stops = line.flatMap((role) =>
   })),
 );
 
+/** A home page story: the same picture, full width, with the claim and its
+    proof side by side under it. */
+function StoryTile({
+  id,
+  story,
+  company,
+}: {
+  id: string;
+  story: Story;
+  company: string;
+}) {
+  return (
+    <article id={id} className={`${s.tile} ${s.lead}`}>
+      {story.picture}
+      <div className={s.words}>
+        <div>
+          {/* The company is already named beside it. */}
+          {story.client !== company && (
+            <p className={s.client}>{story.client}</p>
+          )}
+          <h3>
+            <PanelLink href={story.href} className={s.target}>
+              <TitleWithArrow>{story.title}</TitleWithArrow>
+            </PanelLink>
+          </h3>
+          <p>{story.text}</p>
+        </div>
+        <Facts facts={story.facts} note={story.note} />
+      </div>
+    </article>
+  );
+}
+
 function Tile({
   project: { id, title, text, result, image, alt, href, stub, logo },
   alone,
@@ -486,17 +509,16 @@ function Tile({
   project: Project;
   alone: boolean;
 }) {
-  const lead = id === "playhq-design-system";
   return (
     <article
       id={id}
       className={[
         s.tile,
-        lead ? s.lead : alone ? s.alone : "",
+        alone ? s.alone : "",
         href || stub ? "" : s.still,
       ].join(" ")}
     >
-      {!image && !lead && logo ? (
+      {!image && logo ? (
         <div className={`${s.picture} ${s.brand}`} role="img" aria-label={alt}>
           <span style={mark(logo.file)} />
         </div>
@@ -504,16 +526,12 @@ function Tile({
         <div className={s.picture} data-study-picture={href}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={
-              lead
-                ? "/images/home-agentic-built.png"
-                : `/images/work/tiles/${image}.jpg`
-            }
-            alt={alt}
+            src={`/images/work/tiles/${image}.jpg`}
+            alt={alt ?? ""}
             // The size holds its place, so coming back lands on the same spot.
-            width={lead ? 1107 : 784}
-            height={lead ? 444 : 524}
-            loading={lead ? "eager" : "lazy"}
+            width={784}
+            height={524}
+            loading="lazy"
           />
         </div>
       )}
@@ -621,13 +639,22 @@ export function WorkHistory() {
           </div>
           <div>
             <div className={s.grid}>
-              {projects.map((project) => (
-                <Tile
-                  key={project.id}
-                  project={project}
-                  alone={projects.length === 1}
-                />
-              ))}
+              {projects.map((project) =>
+                project.story ? (
+                  <StoryTile
+                    key={project.id}
+                    id={project.id}
+                    story={project.story}
+                    company={company}
+                  />
+                ) : (
+                  <Tile
+                    key={project.id}
+                    project={project}
+                    alone={projects.filter(({ story }) => !story).length === 1}
+                  />
+                ),
+              )}
             </div>
             {rows && <Rows rows={rows} />}
           </div>
