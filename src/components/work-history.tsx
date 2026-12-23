@@ -53,12 +53,13 @@ type Role = {
 /* In page order: jobs newest first, then my own products. */
 const allRoles: Role[] = [
   {
-    id: "playhq",
-    company: "Agentic design system",
+    id: "propel",
+    company: "Propel Ventures",
     role: "Design System Lead",
     dates: "2026 to now",
-    context: "Built for a sports administration platform, across four products.",
-    short: "Agentic",
+    context:
+      "A consultancy that works inside client teams. I built an agentic design system for a sports administration platform, across four products.",
+    short: "Propel",
     years: "2026",
     projects: [
       {
