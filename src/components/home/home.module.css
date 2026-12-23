@@ -377,7 +377,14 @@
   visibility: visible;
 }
 
-/* GLQL query and table */
+/* GLQL query and table, framed like the pictures. Less room above and below
+   than beside: the first line and the last row bring their own. */
+.sheet {
+  padding: 18px 24px 8px;
+  border-radius: 12px;
+  outline: 1px solid var(--img-outline);
+  outline-offset: -1px;
+}
 .code {
   font: 400 18px/1.75 var(--font-mono);
 }
@@ -392,8 +399,8 @@
   text-decoration: line-through 1.5px;
 }
 .table {
-  margin-top: 40px;
-  border-top: 1px solid var(--ink);
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
 }
 .row {
   --state: 130px;
@@ -406,6 +413,9 @@
   border-bottom: 1px solid var(--line);
   font-size: 16px;
   transition: grid-template-columns 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.row:last-child {
+  border-bottom: 0;
 }
 .rowHead {
   height: 48px;
@@ -643,10 +653,21 @@
     font-size: 15px;
   }
   .row {
-    --state: 92px;
-    --health: 132px;
-    --updated: 98px;
+    --state: 68px;
+    --health: 122px;
+    --updated: 94px;
     font-size: 15px;
+  }
+  /* A title wraps rather than being cut short, and its row grows with it. */
+  .row:not(.rowHead) {
+    height: auto;
+    min-height: 60px;
+    padding: 10px 0;
+  }
+  .row > .title {
+    padding-right: 12px;
+    line-height: 1.3;
+    white-space: normal;
   }
 }
 
@@ -786,10 +807,14 @@
   .shot {
     border-radius: 8px;
   }
+  .sheet {
+    padding: 10px 16px 4px;
+    border-radius: 8px;
+  }
   .rowHead {
     display: none;
   }
-  .row {
+  .row:not(.rowHead) {
     height: auto;
     padding: 14px 0;
     grid-template-columns: auto auto 1fr;

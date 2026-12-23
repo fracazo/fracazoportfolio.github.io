@@ -205,7 +205,7 @@ export default function Home() {
             ]}
             href="/work/glql"
           >
-            <div data-study-picture="/work/glql">
+            <div className={s.sheet} data-study-picture="/work/glql">
               <GlqlDemo />
             </div>
           </Project>
